@@ -71,6 +71,8 @@
 
     /* ── Form ── */
     .form-field { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .role-opt { display: flex; gap: .6rem; align-items: center; font-size: .95rem; cursor: pointer; }
+    .role-help { font-size: .85rem; opacity: .65; line-height: 1.5; }
     .form-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(243,239,231,0.5); }
     .form-input {
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
@@ -213,6 +215,12 @@
           <label class="form-label" for="buyerEmail">Your email</label>
           <input class="form-input" type="email" id="buyerEmail" name="buyerEmail" placeholder="jane@company.com" required />
         </div>
+        <div class="form-field">
+          <span class="form-label">Who are the codes for?</span>
+          <label class="role-opt"><input type="radio" name="role" value="owner" checked /> Managers in my own business</label>
+          <label class="role-opt"><input type="radio" name="role" value="recruiter" /> Clients I've placed someone with (recruiter)</label>
+          <span class="role-help">You'll get a private overview link either way. Recruiters see which codes are used and how many nudges are done, never how a hire is going.</span>
+        </div>
         <button type="submit" class="btn-primary" id="submitBtn">Generate My Codes →</button>
         <div class="error-msg" id="errorMsg"></div>
       </form>
@@ -224,6 +232,8 @@
       <p class="page-sub">Share one code with each manager. They'll use it to set up their employee's onboarding in under 2 minutes.</p>
 
       <div class="codes-list" id="codesList"></div>
+
+      <p class="page-sub" style="display:none"><a id="overviewLink" href="#" style="color:inherit;text-decoration:underline">Open your team overview →</a> to see which codes are used and how each programme is going. We've emailed you this link too.</p>
 
       <div class="divider-line"></div>
 
@@ -318,7 +328,7 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
         const res = await fetch(`${API_BASE}/api/codes`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId: SESSION_ID, buyerName, buyerEmail }),
+          body: JSON.stringify({ sessionId: SESSION_ID, buyerName, buyerEmail, role: (document.querySelector('input[name="role"]:checked') || {}).value || 'owner' }),
         });
 
         const data = await res.json();
@@ -337,6 +347,11 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
         }
 
         renderCodes(data.codes, buyerName);
+        if (data.overviewUrl && /^https:\/\/app\.halpcraft\.com\//.test(data.overviewUrl)) {
+          const ov = document.getElementById('overviewLink');
+          ov.href = data.overviewUrl;
+          ov.parentElement.style.display = '';
+        }
         document.getElementById('step1').style.display = 'none';
         document.getElementById('step2').classList.remove('step-hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });

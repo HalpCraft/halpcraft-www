@@ -715,7 +715,6 @@
               <p>Ask one person: &ldquo;What&rsquo;s one thing you&rsquo;ve come across that you&rsquo;re not sure about, but haven&rsquo;t asked about yet?&rdquo; The real answer comes after the pause.</p>
               <div class="slip-foot">
                 <span id="slipStatus">Onboarding Nudges &middot; Day 12</span>
-                <button class="slip-done" id="slipDone" type="button" aria-pressed="false">Mark done</button>
               </div>
             </article>
           </div>
@@ -772,7 +771,6 @@
       <article class="spread spread--btm" id="between-two-minds" aria-label="Between Two Minds">
         <div class="wrap split split--rev">
           <div class="comic" aria-label="Example match-up: The Forge versus The Fog">
-            <p class="stamp"><span>In development</span></p>
             <figure>
               <img loading="lazy" decoding="async" src="/concept/btm-forge.webp" alt="Comic illustration of The Forge, one of the heroes" width="640" height="640" />
               <figcaption><small>Hero</small>The Forge</figcaption>
@@ -960,16 +958,6 @@
       });
       document.querySelectorAll('#navLinks a').forEach(function (a) {
         a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; });
-      });
-    })();
-    (function () {
-      var slip = document.getElementById('heroSlip'), b = document.getElementById('slipDone'), st = document.getElementById('slipStatus');
-      if (!slip) return;
-      b.addEventListener('click', function () {
-        var done = slip.classList.toggle('is-done');
-        b.setAttribute('aria-pressed', done ? 'true' : 'false');
-        b.textContent = done ? 'Done' : 'Mark done';
-        st.textContent = done ? 'That’s it. Next one lands on Day 25.' : 'Onboarding Nudges · Day 12';
       });
     })();
   </script>

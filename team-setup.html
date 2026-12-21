@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Team Setup — HalpCraft</title>
+  <title>Team Setup | HalpCraft</title>
   <meta name="robots" content="noindex,nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -199,7 +199,7 @@
 
     <!-- ── STEP 1: Details form ── -->
     <div id="step1">
-      <div class="confirm-badge">Purchase confirmed</div>
+      <div class="confirm-badge" id="confirmBadge" style="display:none">Purchase confirmed</div>
       <h1 class="page-headline">Your team pack is ready.</h1>
       <p class="page-sub">Enter your details below and we'll generate your unique setup codes immediately.</p>
 
@@ -280,6 +280,7 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
         const res  = await fetch(`${API_BASE}/api/codes?session_id=${encodeURIComponent(SESSION_ID)}`);
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'We could not confirm your purchase.');
+        document.getElementById('confirmBadge').style.display = '';
         const n = data.entitlements;
         document.querySelector('#step1 .page-headline').textContent = `Your ${data.label} pack is ready.`;
         document.querySelector('#step1 .page-sub').textContent = `Enter your details below and we'll generate your ${n} unique setup code${n === 1 ? '' : 's'} immediately.`;

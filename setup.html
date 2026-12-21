@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Set Up Your Onboarding — HalpCraft</title>
+  <title>Set Up Your Onboarding | HalpCraft</title>
   <meta name="robots" content="noindex,nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -258,7 +258,7 @@
 
     <!-- ── STEP 1: Setup form ── -->
     <div id="step1">
-      <div class="confirm-badge">Purchase confirmed</div>
+      <div class="confirm-badge" id="confirmBadge">Purchase confirmed</div>
       <h1 class="page-headline">Let's set up your new hire's onboarding.</h1>
       <p class="page-sub">Fill in the details below and we'll send your personalised nudge calendar straight to your inbox.</p>
 
@@ -310,7 +310,7 @@
     <div id="step2" class="step-hidden">
       <div class="confirm-badge">You're all set</div>
       <h1 class="page-headline">Your nudges are on their way.</h1>
-      <p class="page-sub">Check your inbox — your personalised calendar file will arrive within a few minutes.</p>
+      <p class="page-sub">Check your inbox. Your personalised calendar file will arrive within a few minutes.</p>
 
       <a href="#" class="btn-download" id="downloadBtn">Download Calendar Now →</a>
       <p class="compat-note">The calendar file works with Google Calendar, Outlook, and Apple Calendar.</p>
@@ -326,7 +326,7 @@
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
-            <div class="step-text">Your calendar app asks to import — tap yes. All 10 nudges land instantly.</div>
+            <div class="step-text">Your calendar app asks to import, so tap yes. All 10 nudges land instantly.</div>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
@@ -360,6 +360,7 @@
     // Phase 10B: Stripe sends buyers here with ?session_id={CHECKOUT_SESSION_ID}.
     const SESSION_ID = new URLSearchParams(window.location.search).get('session_id') || '';
     if (!SESSION_ID) {
+      document.getElementById('confirmBadge').style.display = 'none';
       document.getElementById('submitBtn').disabled = true;
       showError('We could not find your purchase. Please use the link from your Stripe checkout.');
     }

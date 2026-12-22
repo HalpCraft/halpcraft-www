@@ -23,944 +23,189 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/site.css" />
   <style>
-    /* =====================================================================
-       HalpCraft storytelling modules (reusable on other pages)
-       .label      small uppercase section label
-       .display    oversized statement type
-       .split      asymmetric two-column layout (wide / narrow)
-       .slip       a "real moment": one calendar item, printed-paper feel
-       .note       handwritten-style annotation (Fraunces italic + drawn stroke)
-       .band       full-bleed colour band (ink | azure)
-       .spread     a product spread in the portfolio
-       .rows       numbered editorial rows (steps, next actions)
-       ===================================================================== */
-    :root {
-      --ink: #171714; --paper: #F3EFE7; --azure: #096977; --moss: #66745D; --clay: #B86F52;
-      --azure-dk: #07535E;
-      --sheet: #FBF9F4;
-      --ink-soft: rgba(23,23,20,0.76);
-      --ink-mute: rgba(23,23,20,0.62);
-      --rule: rgba(23,23,20,0.16);
-      --on-ink: rgba(243,239,231,0.8);
-      --on-ink-mute: rgba(243,239,231,0.62);
-      --rule-on-ink: rgba(243,239,231,0.18);
-      --serif: 'Fraunces', Georgia, serif;
-      --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-      --wrap: 1280px;
-      --gutter: clamp(20px, 4.5vw, 64px);
-      --space: clamp(88px, 12vw, 176px);
+    .opener { min-height: min(calc(100svh - 84px), 820px); display: flex; overflow: clip; --rib: #096977; }
+    .opener > .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding-block: 24px 80px; position: relative; z-index: 1; }
+    .opener .lead { margin: 26px 0 32px; }
+    .fan { position: relative; height: clamp(380px, 46vw, 560px); perspective: 1400px; }
+    .fan .wide { --w: min(34vw, 420px); } .fan .tall { --w: min(17vw, 215px); }
+    .why { padding-block: clamp(80px, 12vw, 170px); }
+    .why h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); max-width: 15em; }
+    .why .lead { margin-top: 28px; }
+    .index { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; }
+    .index .wrap { display: flex; gap: 8px 26px; }
+    .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
+    .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
+    .founder { display: flex; align-items: center; }
+    .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
+    .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+    .founder h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); margin-bottom: 22px; }
+    .founder p { max-width: 34em; margin-bottom: 18px; color: var(--ink-soft); }
+    .coast { position: relative; z-index: 3; min-height: 86svh; display: flex; align-items: flex-end; color: #fff; background: #171714; border-radius: var(--round) var(--round) 0 0; margin-top: calc(-1 * var(--round)); overflow: clip; }
+    .coast img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .coast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,15,13,.92), rgba(15,15,13,.55) 45%, rgba(15,15,13,.12)); }
+    .coast .wrap { position: relative; z-index: 1; padding-block: 60px 72px; }
+    .coast h2 { font-size: clamp(2.4rem, 6vw, 5.2rem); max-width: 12em; }
+    .coast p { font-size: 1.2rem; margin: 18px 0 28px; }
+    .coast .btn { background: #fff; border-color: #fff; color: #171714; }
+    @media (max-width: 860px) {
+      .opener > .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px 40px; }
+      .fan { height: clamp(270px, 72vw, 440px); } .fan .wide { --w: min(62vw, 400px); } .fan .tall { --w: min(33vw, 215px); }
+      .index { display: none; }
+      .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
-    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; font: 600 14px var(--sans); text-decoration: none; }
-    .skip:focus { top: 12px; }
-    :focus-visible { outline: 2px solid var(--azure); outline-offset: 3px; }
-    .band--ink :focus-visible, .spread--btm :focus-visible, .turn :focus-visible, footer :focus-visible, .band--azure :focus-visible { outline-color: var(--paper); }
-    [id] { scroll-margin-top: 90px; }
-
-    /* type */
-    h1, h2, h3, .display { font-family: var(--serif); font-weight: 400; letter-spacing: -0.018em; font-variation-settings: "opsz" 72; }
-    .label { font: 600 12px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-mute); }
-    .label b { color: var(--azure); font-weight: 600; }
-    .display { font-size: clamp(2.8rem, 7.4vw, 7rem); line-height: 0.98; letter-spacing: -0.025em; }
-    .lead { font-size: clamp(1.05rem, 1.35vw, 1.2rem); color: var(--ink-soft); max-width: 34em; }
-    .link { color: var(--azure); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(9,105,119,0.35); padding-bottom: 1px; }
-    .link:hover { border-bottom-color: var(--azure); }
-    .btn { display: inline-block; font: 600 15px/1 var(--sans); text-decoration: none; padding: 17px 26px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
-    .btn:hover { background: transparent; color: var(--ink); }
-    .btn--azure { background: var(--azure); border-color: var(--azure); }
-    .btn--azure:hover { background: var(--azure-dk); border-color: var(--azure-dk); color: var(--paper); }
-    .btn--line { background: transparent; color: var(--ink); }
-    .btn--line:hover { background: var(--ink); color: var(--paper); }
-    .btn, .btn--buy { border-radius: 10px; }
-
-    /* module: split */
-    .split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 104px); }
-    .split--rev { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-
-    /* module: slip */
-    .slip { position: relative; background: var(--sheet); border: 1px solid var(--ink); padding: 22px 24px 20px; max-width: 420px; }
-    .slip::after { content: ""; position: absolute; inset: 8px -8px -8px 8px; border: 1px solid var(--rule); z-index: -1; background: var(--paper); }
-    .slip-when { display: flex; align-items: center; gap: 10px; font: 600 12px var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--azure); }
-    .slip-when::before { content: ""; width: 9px; height: 9px; background: var(--azure); border-radius: 50%; }
-    .slip h3 { font-size: clamp(1.6rem, 2.3vw, 2rem); line-height: 1.1; margin-top: 12px; }
-    .slip p { margin-top: 10px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; }
-    .slip-foot { margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-mute); }
-    .slip-done { font: 600 13px var(--sans); color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
-    .slip-done:hover { background: var(--ink); color: var(--paper); }
-    .slip.is-done h3 { text-decoration: line-through; text-decoration-color: var(--azure); text-decoration-thickness: 2px; color: var(--ink-mute); }
-    .slip.is-done .slip-done { background: var(--azure); border-color: var(--azure); color: var(--paper); }
-
-    /* module: note (handwritten-style annotation) */
-    .note { position: absolute; font: italic 400 1.15rem/1.25 var(--serif); color: var(--azure); font-variation-settings: "opsz" 24; pointer-events: none; }
-    .note svg { display: block; overflow: visible; }
-    .note path { fill: none; stroke: var(--azure); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-    /* module: band */
-    .band { padding: var(--space) 0; }
-    .band--ink { background: var(--ink); color: var(--paper); }
-    .band--azure { background: var(--azure); color: var(--paper); }
-
-    /* module: rows */
-    .rows { list-style: none; border-top: 2px solid currentColor; }
-    .rows > li { display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr); gap: 24px 40px; padding: clamp(28px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--rule); align-items: start; }
-    .rows .n { font: 400 clamp(1.3rem, 2vw, 1.6rem)/1 var(--serif); color: var(--azure); font-variant-numeric: oldstyle-nums; padding-top: 6px; }
-    .rows h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.08; }
-    .rows p { color: var(--ink-soft); }
-
-    /* ── NAV ───────────────────────────────────────── */
-    .nav { position: sticky; top: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid var(--rule); }
-    .nav .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo img { height: 46px; width: auto; }
-    .nav ul { list-style: none; display: flex; align-items: center; gap: 30px; }
-    .nav ul a { text-decoration: none; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
-    .nav ul a:hover { color: var(--ink); }
-    .nav ul .btn { padding: 11px 18px; font-size: 14px; color: var(--paper); }
-    .nav ul .btn:hover { color: var(--ink); }
-    .nav-cta { display: none; }
-    .nav-toggle { display: none; background: none; border: 1.5px solid var(--ink); border-radius: 8px; font: 600 14px var(--sans); padding: 8px 14px; color: var(--ink); cursor: pointer; }
-    .nav ul .group { font: 600 11px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); display: none; }
-    .nav .sep { width: 1px; height: 18px; background: var(--rule); }
-
-    /* ── 01 RECOGNITION ────────────────────────────── */
-    .hero { padding: clamp(40px, 5vw, 72px) 0 var(--space); position: relative; }
-    .masthead { display: flex; align-items: center; gap: 14px; font: 600 12px var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
-    .masthead::before { content: ""; width: 40px; height: 2px; background: var(--azure); }
-    .masthead i { font-style: normal; color: var(--azure); }
-    .hero h1 { margin-top: clamp(36px, 5vw, 64px); font-size: clamp(2.6rem, 5.9vw, 6rem); }
-    .hero h1 .l2 { display: block; color: var(--ink-mute); }
-    .hero h1 .l2 em { font-style: italic; color: var(--ink); }
-    .hero-below { margin-top: clamp(48px, 6vw, 88px); align-items: start; }
-    .positioning { font: 400 clamp(1.5rem, 2.4vw, 2.1rem)/1.2 var(--serif); letter-spacing: -0.01em; max-width: 18em; }
-    .hero-below .lead { margin-top: 18px; }
-    .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
-    .hero-moment { position: relative; justify-self: end; width: 100%; max-width: 420px; transform: rotate(1.2deg); margin-top: -12px; }
-    .hero-moment .slip { max-width: none; }
-    .hero-moment .note { left: -150px; top: 58%; width: 150px; transform: rotate(-1.2deg); }
-    .hero-moment .note span { display: block; margin-bottom: 6px; }
-
-    /* ── 02 BELIEF ─────────────────────────────────── */
-    .belief .label { color: var(--on-ink-mute); }
-    .belief .display { margin-top: 24px; max-width: 12ch; }
-    .pile { list-style: none; margin-top: clamp(56px, 7vw, 104px); }
-    .pile li { font: 400 clamp(1.9rem, 4.6vw, 4.2rem)/1.08 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; color: rgba(243,239,231,0.44); padding: 0.06em 0; }
-    .pile li:nth-child(2) { padding-left: 8%; }
-    .pile li:nth-child(3) { padding-left: 16%; }
-    .pile li:nth-child(4) { padding-left: 24%; }
-    .pile li:nth-child(5) { padding-left: 28%; color: var(--paper); }
-    @media (min-width: 961px) { .pile li { white-space: nowrap; } }
-    .pile li:nth-child(5) span { background: linear-gradient(var(--azure), var(--azure)) left bottom / 100% 0.14em no-repeat; padding-bottom: 0.04em; }
-    .belief-after { margin-top: clamp(64px, 8vw, 120px); padding-top: 36px; border-top: 1px solid var(--rule-on-ink); }
-    .belief-after p { color: var(--on-ink); font-size: 1.12rem; max-width: 32em; }
-    .belief-after p + p { margin-top: 1em; }
-    .belief-after .claim { font: 400 clamp(1.6rem, 2.6vw, 2.3rem)/1.2 var(--serif); color: var(--paper); max-width: 16em; }
-
-    /* ── 03 APPROACH ───────────────────────────────── */
-    .approach { padding: var(--space) 0; }
-    .approach-head { align-items: end; }
-    .approach-head h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: 1.02; margin-top: 18px; }
-    .stairs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: clamp(56px, 7vw, 96px); }
-    .stairs li { border-top: 2px solid var(--ink); padding-top: 20px; }
-    .stairs li:nth-child(2) { margin-top: clamp(40px, 6vw, 88px); }
-    .stairs li:nth-child(3) { margin-top: clamp(80px, 12vw, 176px); }
-    .stairs p.word { color: var(--ink); font: 400 clamp(2.6rem, 4.8vw, 4.4rem)/1 var(--serif); letter-spacing: -0.025em; font-variation-settings: "opsz" 72; }
-    .stairs .word .dot { color: var(--azure); }
-    .stairs h3 { font: 600 13px/1.3 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); margin-top: 18px; }
-    .stairs p { margin-top: 10px; color: var(--ink-soft); max-width: 22em; }
-    .pull { margin-top: clamp(64px, 8vw, 112px); display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
-    .pull q { quotes: none; font: italic 400 clamp(2rem, 4.2vw, 3.6rem)/1.05 var(--serif); letter-spacing: -0.02em; color: var(--azure); font-variation-settings: "opsz" 72; }
-    .pull span { color: var(--ink-mute); font-size: 15px; max-width: 24em; }
-
-    /* ── 04 PRODUCT WORLD ──────────────────────────── */
-    .world-head { padding: 0 0 clamp(48px, 6vw, 88px); }
-    .world-head h2 { font-size: clamp(2.6rem, 6vw, 5.6rem); line-height: 0.98; letter-spacing: -0.025em; margin-top: 18px; max-width: 13ch; }
-    .world-head .lead { margin-top: 28px; }
-    .maker { display: flex; align-items: center; gap: 16px; margin-top: 36px; font-size: 14px; color: var(--ink-mute); }
-    .maker img { height: 30px; width: auto; }
-    .world-head .label { color: var(--azure); padding-left: 28px; position: relative; }
-    .world-head .label::before { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--azure); transform: translateY(-50%); }
-
-    /* the product index: the HalpCraft tools available now, named plainly */
-    .now { margin-top: clamp(48px, 6vw, 80px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; }
-    .now .now-label { color: var(--ink); padding-left: 0; }
-    .now .now-label::before { display: none; }
-    .now-line { font: italic 400 clamp(1.1rem, 1.6vw, 1.35rem)/1.3 var(--serif); color: var(--ink-soft); }
-    .lineup { list-style: none; margin-top: 16px; border-top: 2px solid var(--ink); }
-    .lineup li { border-bottom: 1px solid var(--rule); }
-    .lineup a { display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr) auto; gap: 8px 40px; align-items: baseline; padding: 22px 0; text-decoration: none; }
-    .lineup .n { font: 400 1.4rem/1 var(--serif); color: var(--azure); font-variant-numeric: oldstyle-nums; }
-    .lineup .nm { font: 400 clamp(1.6rem, 2.6vw, 2.3rem)/1.05 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
-    .lineup li:nth-child(2) .nm { font-weight: 600; font-style: italic; }
-    .lineup .what { color: var(--ink-soft); font-size: 16px; }
-    .lineup .go { font: 600 14px var(--sans); color: var(--azure); white-space: nowrap; }
-    .lineup a:hover .nm { color: var(--azure); }
-
-    .spread { position: relative; }
-    .spread-name { font: 400 clamp(3.4rem, 9vw, 8.4rem)/0.9 var(--serif); letter-spacing: -0.035em; font-variation-settings: "opsz" 72; }
-    .spread-by { display: block; font: 600 12px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 14px; }
-    .spread-tag { font: italic 400 clamp(1.4rem, 2.2vw, 1.9rem)/1.2 var(--serif); margin-top: 18px; }
-    .spread-copy { margin-top: 22px; max-width: 30em; }
-    .facts { list-style: none; margin-top: 26px; }
-    .facts li { padding: 10px 0; border-top: 1px solid var(--rule); font-size: 15px; display: grid; grid-template-columns: 130px 1fr; gap: 16px; }
-    .facts li:last-child { border-bottom: 1px solid var(--rule); }
-    .facts b { font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); padding-top: 3px; }
-    .spread-links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
-    .price { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
-    .price strong { font: 400 clamp(2.4rem, 4vw, 3.2rem)/1 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; }
-    .price span { font-size: 15px; color: var(--ink-mute); }
-    .spread-more { margin-top: 16px; font-size: 14px; color: var(--ink-mute); }
-    .spread-more a { color: var(--ink); font-weight: 600; }
-    .spread--btm .spread-more { color: var(--on-ink-mute); }
-    .spread--btm .spread-more a { color: var(--paper); }
-
-    /* Nudges: calm, paper, practical */
-    .spread--nudges { padding: clamp(40px, 5vw, 72px) 0 clamp(80px, 10vw, 140px); }
-    .spread--nudges .spread-by { color: var(--azure); }
-    .spread--nudges .spread-name { font-size: clamp(3rem, 7.2vw, 7rem); }
-    .spread--nudges .spread-name span, .spread--btm .spread-name span { display: block; }
-    .spread--nudges .spread-tag { color: var(--ink-soft); }
-    .spread--nudges .spread-copy { color: var(--ink-soft); }
-    .fan { position: relative; height: 640px; }
-    .fan .slip { position: absolute; width: min(80%, 380px); }
-    .fan .slip:nth-child(1) { top: 0; left: 4%; transform: rotate(-3deg); }
-    .fan .slip:nth-child(2) { top: 210px; left: 18%; transform: rotate(1.5deg); }
-    .fan .slip:nth-child(3) { top: 420px; left: 8%; transform: rotate(-1deg); }
-    .fan .slip .slip-foot { display: none; }
-    .fan .note { right: -8px; top: 120px; width: 120px; text-align: right; }
-
-    /* Between Two Minds: louder, ink, comic */
-    .spread--btm { background: var(--ink); color: var(--paper); padding: var(--space) 0; overflow: hidden; }
-    .spread--btm .spread-by { color: var(--on-ink-mute); }
-    .spread--btm .spread-tag { color: var(--on-ink); }
-    .spread--btm .spread-copy { color: var(--on-ink); }
-    .spread--btm .facts li { border-color: var(--rule-on-ink); }
-    .spread--btm .facts b { color: var(--on-ink-mute); }
-    .spread--btm .spread-name { font-weight: 600; font-style: italic; letter-spacing: -0.03em; }
-    .spread--btm .spread-name span { display: block; }
-    .spread .split { align-items: center; }
-    .comic { align-items: start; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; transform: rotate(-1.5deg); }
-    .comic figure { border: 6px solid var(--paper); background: var(--paper); position: relative; }
-    .comic figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-    .comic figcaption { position: absolute; left: -6px; bottom: -6px; background: var(--paper); color: var(--ink); padding: 8px 12px 6px; font: 700 13px var(--sans); letter-spacing: 0.08em; text-transform: uppercase; }
-    .comic figcaption small { display: block; font-weight: 600; font-size: 10px; letter-spacing: 0.16em; color: var(--ink-mute); }
-    .comic .vs { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-6deg); background: var(--clay); color: var(--ink); font: italic 700 clamp(1.6rem, 2.6vw, 2.4rem)/1 var(--serif); padding: 12px 16px 14px; border: 4px solid var(--ink); z-index: 2; }
-    .bubble { position: relative; margin-top: 44px; background: var(--paper); color: var(--ink); padding: 20px 24px; max-width: 460px; border: 3px solid var(--ink); transform: rotate(1deg); font: italic 400 1.35rem/1.3 var(--serif); }
-    .bubble::after { content: ""; position: absolute; left: 44px; bottom: -22px; border-width: 22px 22px 0 0; border-style: solid; border-color: var(--paper) transparent transparent transparent; }
-    .bubble small { display: block; font: 600 11px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 6px; font-style: normal; }
-    .spread--btm .btn { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-    .spread--btm .btn:hover { background: transparent; color: var(--paper); }
-
-
-    /* ── 05 HUMAN PROOF ────────────────────────────── */
-    .founder { padding: var(--space) 0; border-top: 1px solid var(--rule); position: relative; }
-    .founder-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
-    .founder .photo { position: relative; max-width: 400px; }
-    .founder .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
-    .founder .display { font-size: clamp(3.2rem, 8vw, 7.4rem); }
-    .founder .story { margin-top: clamp(32px, 4vw, 48px); max-width: 34em; }
-    .founder .story p { color: var(--ink-soft); font-size: 1.1rem; }
-    .founder .story p + p { margin-top: 1em; }
-    .founder .story .strong { color: var(--ink); font: 400 clamp(1.35rem, 2vw, 1.7rem)/1.3 var(--serif); }
-    .founder .sign { position: relative; margin-top: 36px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
-    .founder .sign .name { font: italic 400 1.8rem/1 var(--serif); position: relative; }
-    .founder .sign .name svg { position: absolute; left: -6px; bottom: -14px; width: 130px; height: 18px; }
-    .founder .sign .name path { fill: none; stroke: var(--azure); stroke-width: 2; stroke-linecap: round; }
-
-    /* ── 06 STATEMENT ──────────────────────────────── */
-    .statement { text-align: left; }
-    .statement .label { color: var(--paper); }
-    .statement .display { margin-top: 28px; font-size: clamp(2.6rem, 6.4vw, 6.2rem); max-width: 16ch; }
-    .statement .display .bar { display: inline-block; width: 0.07em; height: 0.82em; background: var(--paper); vertical-align: -0.05em; margin: 0 0.18em; }
-    .statement p { margin-top: 36px; color: var(--paper); font-size: 1.2rem; max-width: 30em; }
-
-    /* ── 07 ACTION ─────────────────────────────────── */
-    .action { padding: var(--space) 0; }
-    .action h2 { font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: 0.98; letter-spacing: -0.025em; margin-top: 18px; }
-    .action .lead { margin-top: 20px; }
-    .action .rows { margin-top: clamp(40px, 5vw, 72px); }
-    .packs { margin-top: 14px; font-size: 14px; color: var(--ink-mute); }
-    .action .rows h3 .prod { display: block; margin-top: 12px; font: 600 12px/1.4 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--azure); }
-    .packs a { color: var(--ink); font-weight: 600; }
-    .contact { margin-top: 40px; font-size: 15px; color: var(--ink-mute); }
-    .contact a { color: var(--ink); }
-
-    .ask { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 6fr); gap: 24px 40px; align-items: start; }
-    .ask h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.08; }
-    .ask .sub { margin-top: 10px; color: var(--ink-soft); font-size: 15px; }
-    .ask .sub a { color: var(--ink); }
-    .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ask input, .ask textarea { font: 400 16px var(--sans); padding: 13px 14px; border: 1.5px solid rgba(23,23,20,0.55); background: var(--sheet); color: var(--ink); border-radius: 10px; width: 100%; }
-    .ask textarea { grid-column: 1 / -1; resize: vertical; min-height: 110px; }
-    .ask input:focus, .ask textarea:focus { border-color: var(--ink); outline: 2px solid var(--azure); outline-offset: 2px; }
-    .ask button { grid-column: 1 / -1; justify-self: start; }
-    .ask .ok { font: 400 1.2rem var(--serif); color: var(--azure); }
-
-    /* ── FOOTER ────────────────────────────────────── */
-    footer { background: var(--ink); color: var(--on-ink-mute); padding: 56px 0 40px; font-size: 14px; }
-    .foot-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; }
-    .foot-logo img { height: 48px; width: auto; }
-    .foot-tag { margin-top: 14px; font: 600 11px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
-    .foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .foot-cols h4 { font: 600 11px var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243,239,231,0.5); margin-bottom: 12px; }
-    .foot-cols ul { list-style: none; }
-    .foot-cols li + li { margin-top: 8px; }
-    .foot-cols a { text-decoration: none; color: rgba(243,239,231,0.85); }
-    .foot-cols a:hover { color: var(--paper); }
-    .foot-base { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(243,239,231,0.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: rgba(243,239,231,0.5); font-size: 13px; }
-
-
-    /* ── Narrative connective tissue (Phase 3C) ─────────
-       .thread   the Dark Azure line that carries the story across chapter changes
-       .bridge   a short connective line of copy between chapters
-       Motion only runs when JS has added html.js and the visitor allows motion. */
-    .thread { position: relative; z-index: 5; }
-    .thread .wrap { position: relative; }
-    .thread-line { position: absolute; left: var(--thread-x, 0); top: 0; width: 2px; height: var(--thread-h, 150px); background: var(--azure); transform-origin: top; }
-    .thread-line::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--azure); }
-    .thread--light .thread-line, .thread--light .thread-line::after { background: var(--paper); }
-    .thread-cap { font: italic 400 clamp(1.25rem, 2vw, 1.7rem)/1.3 var(--serif); font-variation-settings: "opsz" 36; color: var(--azure); padding-left: 28px; max-width: 26em; }
-    .bridge { padding: clamp(72px, 10vw, 150px) 0; }
-    .bridge p { font: 400 clamp(1.9rem, 3.8vw, 3.3rem)/1.12 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; max-width: 22ch; }
-    .bridge p .quiet { color: var(--ink-mute); }
-    .bridge--center { text-align: center; }
-    .bridge--center p { margin: 0 auto; font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-style: italic; color: var(--ink-soft); max-width: 24ch; }
-    .bridge--ink { background: var(--ink); color: var(--paper); }
-
-    /* hero → belief */
-    .hero { padding-bottom: 0; }
-    .hero-exit { margin-top: clamp(72px, 9vw, 128px); padding-bottom: clamp(40px, 5vw, 64px); }
-    .hero-exit .thread-cap { position: relative; }
-    .belief { padding-top: clamp(150px, 16vw, 220px); }
-    .thread--hero .thread-line { top: 0.55em; --thread-h: calc(100% - 0.55em + clamp(150px, 16vw, 220px) - 50px); }
-    .thread-line { width: 3px; }
-    .belief > .wrap > .label:first-child { padding-left: 28px; }
-
-    /* belief → approach */
-    .belief-close { margin-top: clamp(56px, 7vw, 96px); }
-    .belief-close p { font: 400 clamp(1.9rem, 3.8vw, 3.3rem)/1.1 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; color: var(--paper); max-width: 18ch; padding-left: 28px; }
-    .thread--belief .thread-line { top: 0.5em; --thread-h: calc(100% - 0.5em + var(--space) * 2 + clamp(40px, 5vw, 72px) + 4px); }
-    .thread--belief .thread-line::after { display: none; } /* the line runs into the label dot below */
-    .approach { padding-top: calc(var(--space) + clamp(40px, 5vw, 72px)); }
-    .approach-head .label { color: var(--azure); padding-left: 28px; position: relative; }
-    .approach-head .label::before { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--azure); transform: translateY(-50%); }
-
-    /* nudges → btm */
-    .turn { background: var(--ink); color: var(--paper); padding: clamp(96px, 12vw, 176px) 0 0; }
-    .turn p { font: italic 400 clamp(2rem, 4.4vw, 4rem)/1.08 var(--serif); letter-spacing: -0.02em; font-variation-settings: "opsz" 72; max-width: 20ch; }
-    .turn p .from { display: block; font-style: normal; color: var(--on-ink-mute); font-size: 0.55em; margin-bottom: 0.5em; letter-spacing: -0.01em; }
-    .spread--btm { padding-top: clamp(64px, 8vw, 112px); }
-    .nudges-exit { padding-top: clamp(24px, 4vw, 56px); }
-    .nudges-exit p { font: italic 400 clamp(1.6rem, 3vw, 2.6rem)/1.15 var(--serif); letter-spacing: -0.015em; font-variation-settings: "opsz" 72; color: var(--ink-soft); }
-
-    /* btm → founder: a reset */
-    .founder { border-top: 0; padding-top: 0; }
-    .founder-grid { align-items: center; }
-    .founder .photo { z-index: 1; }
-    .founder .headline { position: relative; z-index: 2; margin-left: clamp(-120px, -8vw, 0px); }
-    .founder .headline .display { background: var(--paper); display: inline; padding: 0 0.1em 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-    .founder-exit { margin-top: clamp(72px, 9vw, 128px); }
-    .founder-exit .thread-cap { color: var(--ink-soft); }
-    .founder-exit .thread-cap b { color: var(--azure); font-weight: 400; }
-    .thread--founder .thread-line { top: 0.6em; --thread-h: calc(100% - 0.6em + var(--space)); }
-    .thread--founder .thread-line::after { display: none; }
-    .statement .label { padding-left: 28px; position: relative; }
-    .statement > .wrap { position: relative; }
-    .statement > .wrap::before { content: ""; position: absolute; left: var(--gutter); top: calc(var(--space) * -0.9); width: 3px; height: calc(var(--space) * 0.9 + 0.5em); background: var(--paper); }
-    .statement .label::before { content: ""; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); transform: translateY(-50%); }
-    .action h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); }
-    .statement { padding-top: calc(var(--space) * 0.9); }
-
-    /* action + sign-off */
-    .action h2 .l2 { display: block; color: var(--ink-mute); }
-    .explore-link { display: inline-block; margin-bottom: clamp(28px, 4vw, 48px); font-size: 17px; }
-    .explore { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
-    .signoff { padding: clamp(80px, 11vw, 160px) 0 clamp(64px, 8vw, 112px); border-top: 1px solid var(--rule); }
-    .signoff p { font: 400 clamp(2.6rem, 7.4vw, 7.2rem)/0.98 var(--serif); letter-spacing: -0.028em; font-variation-settings: "opsz" 72; }
-    .signoff p .bar { display: inline-block; width: 0.06em; height: 0.8em; background: var(--azure); vertical-align: -0.04em; margin: 0 0.2em; }
-    .signoff small { display: block; margin-top: 28px; font: 400 clamp(1.1rem, 1.6vw, 1.35rem)/1.4 var(--serif); font-style: italic; color: var(--ink-mute); }
-
-    /* ── Motion (only with JS, only if the visitor allows it) ── */
-    @media (prefers-reduced-motion: no-preference) {
-      .js .hero-moment .slip { animation: slipIn .8s cubic-bezier(.2,.7,.2,1) .35s both; }
-      .js .hero-moment .note { opacity: 0; animation: fadeNote .5s ease 1.2s forwards; }
-      .js .hero-moment .note path { stroke-dasharray: 220; stroke-dashoffset: 220; animation: draw .7s ease 1.3s forwards; }
-      .js [data-motion] .thread-line { transform: scaleY(0); transition: transform .9s cubic-bezier(.3,.6,.2,1); }
-      .js [data-motion].is-in .thread-line { transform: scaleY(1); }
-      .js .pile li { opacity: 0; transform: translateX(-18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
-      .js .pile.is-in li { opacity: 1; transform: none; }
-      .js .pile.is-in li:nth-child(2) { transition-delay: .18s; } .js .pile.is-in li:nth-child(3) { transition-delay: .36s; }
-      .js .pile.is-in li:nth-child(4) { transition-delay: .54s; } .js .pile.is-in li:nth-child(5) { transition-delay: .9s; }
-      .js .pile li:nth-child(5) span { background-size: 0% 0.14em; transition: background-size .8s ease 1.6s; }
-      .js .pile.is-in li:nth-child(5) span { background-size: 100% 0.14em; }
-      .js .stairs li { border-top-color: transparent; position: relative; }
-      .js .stairs li::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .6s ease; }
-      .js .stairs li > * { opacity: 0; transition: opacity .5s ease; }
-      .js .stairs.is-in li::before { transform: scaleX(1); }
-      .js .stairs.is-in li > * { opacity: 1; }
-      .js .stairs.is-in li:nth-child(1)::before { transition-delay: 0s; }   .js .stairs.is-in li:nth-child(1) > * { transition-delay: .35s; }
-      .js .stairs.is-in li:nth-child(2)::before { transition-delay: .5s; }  .js .stairs.is-in li:nth-child(2) > * { transition-delay: .85s; }
-      .js .stairs.is-in li:nth-child(3)::before { transition-delay: 1s; }   .js .stairs.is-in li:nth-child(3) > * { transition-delay: 1.35s; }
-      .js .comic figure { transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .5s ease; opacity: 0; }
-      .js .comic figure:first-child { transform: translateX(-40px) rotate(-4deg); }
-      .js .comic figure:nth-child(2) { transform: translateX(40px) rotate(4deg); }
-      .js .comic.is-in figure { opacity: 1; transform: none; }
-      .js .comic .vs { opacity: 0; transform: translate(-50%, -50%) rotate(-6deg) scale(1.8); transition: transform .35s cubic-bezier(.3,1.6,.5,1) .6s, opacity .2s ease .6s; }
-      .js .comic.is-in .vs { opacity: 1; transform: translate(-50%, -50%) rotate(-6deg) scale(1); }
-      .js .founder-grid .headline { opacity: 0; transform: translateX(24px); transition: opacity .7s ease .45s, transform .9s cubic-bezier(.2,.7,.2,1) .45s; }
-      .js .founder-grid.is-in .headline { opacity: 1; transform: none; }
-    }
-    @keyframes slipIn { from { opacity: 0; transform: translateY(-28px) rotate(5deg); } to { opacity: 1; transform: rotate(0); } }
-    @keyframes fadeNote { to { opacity: 1; } }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-
-    /* ── RESPONSIVE ────────────────────────────────── */
-    @media (max-width: 1100px) {
-      .hero-moment .note { display: none; }
-      .fan .note { display: none; }
-    }
-    @media (max-width: 960px) {
-      .nav ul { display: none; }
-      .nav-toggle { display: block; }
-      .nav .wrap { gap: 12px; }
-      .nav-logo { margin-right: auto; }
-      .nav-cta { display: inline-block; padding: 10px 14px; font-size: 14px; }
-      .nav.open ul { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; position: absolute; top: 76px; left: 0; right: 0; background: var(--paper); padding: 24px var(--gutter) 28px; border-bottom: 1px solid var(--rule); }
-      .nav.open ul .group { display: block; margin-top: 8px; }
-      .nav .sep { display: none; }
-      .split, .split--rev, .founder-grid, .foot-grid { grid-template-columns: 1fr; }
-      .hero-below { margin-top: clamp(28px, 6vw, 48px); }
-      .hero-moment { justify-self: start; margin-top: 0; order: -1; max-width: 460px; }
-      .ask { grid-template-columns: 48px minmax(0, 1fr); }
-      .ask > form, .ask > .ok { grid-column: 2; }
-      .fan { height: auto; display: block; margin-top: 16px; padding: 0 8px 12px 0; }
-      .fan .slip { position: relative; top: auto !important; left: auto !important; width: 92%; max-width: 440px; }
-      .fan .slip + .slip { margin-top: -10px; }
-      .fan .slip:nth-child(1) { transform: rotate(-2deg); }
-      .fan .slip:nth-child(2) { margin-left: 8%; transform: rotate(1.4deg); }
-      .fan .slip:nth-child(3) { margin-left: 2%; transform: rotate(-0.8deg); }
-      .stairs { grid-template-columns: 1fr; gap: 36px; }
-      .stairs li:nth-child(n) { margin-top: 0; }
-      .rows > li { grid-template-columns: 48px minmax(0, 1fr); }
-      .rows > li > :last-child { grid-column: 2; }
-      .lineup a { grid-template-columns: 48px minmax(0, 1fr); }
-      .lineup .what, .lineup .go { grid-column: 2; }
-      .comic { max-width: 560px; margin-top: 8px; }
-      .founder .photo { max-width: 320px; }
-      .founder .headline { margin-left: 0; margin-top: -48px; }
-    }
-    @media (max-width: 620px) {
-      body { font-size: 16px; }
-      .nav .wrap { height: 64px; }
-      .nav-logo img { height: 38px; }
-      .nav.open ul { top: 64px; }
-      .nav-cta { padding: 9px 12px; font-size: 13px; }
-      .nav-toggle { padding: 7px 11px; font-size: 13px; }
-      .masthead { font-size: 11px; letter-spacing: 0.12em; }
-      .masthead::before { width: 22px; }
-      .hero-actions .btn { width: 100%; text-align: center; }
-      .hero-moment { transform: rotate(0.8deg); margin: 4px 6px 8px 0; }
-      .positioning { font-size: 1.5rem; }
-      .pile li:nth-child(n) { padding-left: 0; }
-      .pile li:nth-child(2) { padding-left: 6%; }
-      .pile li:nth-child(3) { padding-left: 12%; }
-      .pile li:nth-child(4) { padding-left: 18%; }
-      .pile li:nth-child(5) { padding-left: 0; }
-      .facts li { grid-template-columns: 1fr; gap: 2px; }
-      .comic { gap: 8px; }
-      .comic figure { border-width: 4px; }
-      .comic figcaption { font-size: 11px; padding: 6px 8px 4px; }
-      .rows > li { grid-template-columns: 1fr; gap: 10px; }
-      .rows > li > :last-child { grid-column: auto; }
-      .spread-links .btn, .explore .btn { width: 100%; text-align: center; }
-      .lineup a { grid-template-columns: 1fr; gap: 6px; }
-      .lineup .what, .lineup .go { grid-column: auto; }
-      .lineup .n { font-size: 1.1rem; }
-      .ask { grid-template-columns: 1fr; gap: 14px; }
-      .ask > form, .ask > .ok { grid-column: auto; }
-      .ask form { grid-template-columns: 1fr; }
-      .ask button { justify-self: stretch; }
-      .founder .photo { max-width: 74%; }
-      .founder .headline { margin-top: 20px; padding-left: 0; }
-      .spread--nudges .spread-name { font-size: clamp(2.8rem, 13vw, 3.6rem); }
-      .foot-cols { grid-template-columns: 1fr 1fr; }
-      .statement .display .bar { display: block; width: 44px; height: 4px; margin: 0.2em 0 0.24em; }
-      .statement .display br { display: none; }
-      .thread-cap, .belief-close p, .approach-head .label { padding-left: 22px; }
-      .signoff p .bar { display: block; width: 44px; height: 4px; margin: 0.18em 0 0.22em; }
-      .signoff p br { display: none; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-
-    /* =====================================================================
-       Homepage (Phase 16): one clear section system, less copy, product in motion
-       ===================================================================== */
-
-    .hero { padding: clamp(40px, 5vw, 72px) 0 clamp(88px, 11vw, 150px); }
-
-    /* section marker: rule + number + name (+ optional aside) */
-    .sec { padding: clamp(88px, 11vw, 150px) 0; position: relative; }
-    .sec--sheet { background: var(--sheet); }
-    .mark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; border-top: 2px solid var(--ink); padding-top: 16px; }
-    .mark .no { font: 400 1.4rem/1 var(--serif); color: var(--azure); font-variant-numeric: lining-nums; }
-    .mark .name { font: 700 14px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
-    .mark .aside { margin-left: auto; font: italic 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.35 var(--serif); color: var(--ink-soft); }
-    .sec-title { font: 400 clamp(2.5rem, 5.2vw, 4.4rem)/1.02 var(--serif); letter-spacing: -.025em; font-variation-settings: "opsz" 72; margin-top: clamp(26px, 3.6vw, 44px); max-width: 16ch; }
-    .sec-lead { margin-top: 22px; font-size: clamp(1.05rem, 1.35vw, 1.2rem); color: var(--ink-soft); max-width: 34em; }
-    .band--ink .mark, .spread--btm .mark { border-top-color: var(--paper); }
-    .band--ink .mark .name { color: var(--paper); }
-    .band--ink .mark .no { color: #6FB1B9; }
-
-    /* photography */
-    /* Photography: offset ink frame, warm grade, editorial caption, scroll reveal */
-    .shot { margin: 0; position: relative; }
-    .shot .frame { position: relative; z-index: 1; overflow: hidden; border-radius: 4px; background: var(--ink); }
-    .shot .frame img { display: block; width: 100%; height: auto; filter: saturate(.86) contrast(1.02) sepia(.06); }
-    .shot::before { content: ""; position: absolute; z-index: 0; top: 18px; left: 18px; right: -18px; bottom: 42px; border: 1px solid var(--ink); border-radius: 4px; pointer-events: none; }
-    .shot--left::before { left: -18px; right: 18px; }
-    .shot figcaption { display: flex; align-items: center; gap: 12px; margin-top: 32px; min-height: 28px; font: 600 11px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-mute); }
-    .shot figcaption::before { content: ""; width: 28px; height: 2px; background: var(--azure); flex: none; }
-    .shot--tall { max-width: 420px; justify-self: end; }
-    .coast { margin: 0; position: relative; overflow: hidden; height: clamp(320px, 50vw, 680px); background: var(--azure); }
-    .coast img { position: absolute; left: 0; top: -9%; width: 100%; height: 118%; object-fit: cover; object-position: 50% 42%; filter: saturate(.92); will-change: transform; }
-    .coast::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; z-index: 1; background: linear-gradient(rgba(9,105,119,0), var(--azure)); pointer-events: none; }
-    .coast figcaption { position: absolute; z-index: 2; left: var(--gutter); bottom: 26px; display: flex; align-items: center; gap: 12px; color: var(--paper); font: 600 12px/1.3 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
-    .coast figcaption::before { content: ""; width: 28px; height: 2px; background: var(--paper); }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .shot .frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
-      .js .shot .frame img { transform: scale(1.12); transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
-      .js .shot::before { opacity: 0; transform: translate(-18px, -18px); transition: opacity .6s ease .7s, transform .9s cubic-bezier(.2,.7,.2,1) .7s; }
-      .js .shot--left::before { transform: translate(18px, -18px); }
-      .js .shot figcaption { opacity: 0; transition: opacity .6s ease 1.1s; }
-      .js .shot.is-in .frame { clip-path: inset(0 0 0 0); }
-      .js .shot.is-in .frame img { transform: none; }
-      .js .shot.is-in::before { opacity: 1; transform: none; }
-      .js .shot.is-in figcaption { opacity: 1; }
-      .js .coast figcaption { opacity: 0; transform: translateY(8px); transition: opacity .7s ease .3s, transform .7s ease .3s; }
-      .js .coast.is-in figcaption { opacity: 1; transform: none; }
-    }
-
-    /* 01 why */
-    .why-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-    .list { list-style: none; margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--rule); }
-    .list li { font: 400 clamp(1.4rem, 2.2vw, 1.9rem)/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink-soft); padding: 12px 0; border-bottom: 1px solid var(--rule); }
-    .list li:last-child { color: var(--ink); }
-    .list li:last-child span { background: linear-gradient(var(--azure), var(--azure)) left bottom / 100% 0.12em no-repeat; padding-bottom: 0.04em; }
-    .why .claim { margin-top: 28px; font-size: 1.12rem; color: var(--ink-soft); max-width: 32em; }
-    .why .claim strong { color: var(--ink); font-weight: 600; }
-
-    /* 02 tools */
-    .tool { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 80px); align-items: center; margin-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(72px, 9vw, 120px); }
-    .tool-name { font: 400 clamp(2.2rem, 3.8vw, 3.2rem)/1 var(--serif); letter-spacing: -.02em; margin-top: 12px; }
-    .tool-tag { font: italic 400 clamp(1.15rem, 1.6vw, 1.35rem)/1.3 var(--serif); color: var(--ink-soft); margin-top: 10px; }
-    .tool-copy { margin-top: 16px; color: var(--ink-soft); max-width: 30em; }
-    .tool .price { margin-top: 24px; }
-    .tool .spread-links { margin-top: 22px; }
-    .tool .packs { margin-top: 14px; }
-    .spread--btm { padding: clamp(80px, 10vw, 130px) 0; }
-    .spread--btm .tool-name { font-weight: 600; font-style: italic; font-size: clamp(2.6rem, 5vw, 4.2rem); color: var(--paper); }
-    .spread--btm .tool-tag, .spread--btm .tool-copy { color: var(--on-ink); }
-    .spread--btm .label { color: var(--on-ink-mute); }
-    .spread--btm .link { color: var(--paper); border-bottom-color: rgba(243,239,231,.45); }
-
-    /* 03 how we build */
-    .how-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-    .stairs { margin-top: clamp(48px, 6vw, 80px); }
-    .stairs p.word { font-size: clamp(2rem, 3vw, 2.6rem); }
-    .stairs li:nth-child(2) { margin-top: clamp(20px, 3vw, 40px); }
-    .stairs li:nth-child(3) { margin-top: clamp(40px, 6vw, 80px); }
-
-    /* 04 founder */
-    .founder { padding: clamp(88px, 11vw, 150px) 0; }
-    .founder-grid { margin-top: clamp(40px, 5vw, 64px); }
-    .founder .headline { margin-left: 0; }
-    .founder .sec-title { margin-top: 0; }
-    .founder .story { margin-top: 24px; }
-
-    /* 05 start here */
-    .start .rows { margin-top: clamp(40px, 5vw, 64px); }
-    .start .rows h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
-    .start .rows .prod { display: block; margin-top: 10px; font: 700 12px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--azure); }
-
-    /* close */
-    .close-band { padding-top: clamp(88px, 11vw, 150px); }
-    .close-band > .wrap::before { display: none; }
-    .close-band .label { padding-left: 0; }
-    .close-band .label::before { display: none; }
-    .close-band .display { margin-top: 20px; font-size: clamp(2.4rem, 5.4vw, 4.8rem); max-width: 17ch; }
-    .close-band p { margin-top: 26px; color: var(--paper); font-size: 1.15rem; max-width: 32em; }
-    .close-band .tag { margin-top: 44px; font: 400 clamp(1.2rem, 1.8vw, 1.5rem)/1.2 var(--serif); }
-    .close-band .tag .bar { display: inline-block; width: 2px; height: 0.9em; background: var(--paper); vertical-align: -0.1em; margin: 0 0.35em; }
-
-    @media (max-width: 960px) {
-      .why-grid, .tool, .how-grid { grid-template-columns: 1fr; }
-      .tool .wt { order: 2; }
-      .shot--tall { justify-self: start; }
-      .shot::before { right: -10px; left: 10px; top: 10px; bottom: 50px; }
-      .shot--left::before { left: -10px; right: 10px; }
-      .mark .aside { margin-left: 0; flex-basis: 100%; }
-      .stairs li:nth-child(n) { margin-top: 0; }
-    }
-
-    /* ── Section titles: framed plates that straddle the section above ── */
-    .sec { --pt: clamp(88px, 11vw, 150px); }
-    .sec > .wrap > .mark { position: relative; z-index: 4; border-top: 0; padding-top: 0; align-items: center; gap: 16px 32px;
-      font-size: clamp(2.3rem, 5.4vw, 5rem); line-height: 1; margin-top: calc(-1 * var(--pt) - .68em); }
-    .mark .name { position: relative; display: inline-flex; line-height: 1; font: inherit; letter-spacing: 0; text-transform: none; }
-    .mark .name::after { content: ""; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--ink); border-radius: 4px; z-index: -1; pointer-events: none; }
-    .mark .t { position: relative; display: inline-flex; align-items: center; gap: .34em; background: var(--paper); border: 1px solid var(--ink); border-radius: 4px;
-      padding: .14em .46em .2em .36em; font: 400 1em/1 var(--serif); letter-spacing: -.025em; font-variation-settings: "opsz" 144; color: var(--ink); white-space: nowrap; }
-    .mark .t::before { content: ""; width: .42em; height: 3px; background: var(--azure); flex: none; }
-    .sec--sheet > .wrap > .mark .t { background: var(--sheet); }
-    .mark .aside { align-self: flex-end; margin-bottom: .2em; }
-    .sec-title { margin-top: clamp(30px, 4vw, 52px); }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .mark .t { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.7,0,.2,1); }
-      .js .mark .name::after { opacity: 0; transform: translate(-12px, -12px); transition: opacity .5s ease .6s, transform .8s cubic-bezier(.2,.7,.2,1) .6s; }
-      .js .mark .aside { opacity: 0; transition: opacity .6s ease .9s; }
-      .js .mark.is-in .t { clip-path: inset(0 0 0 0); }
-      .js .mark.is-in .name::after { opacity: 1; transform: none; }
-      .js .mark.is-in .aside { opacity: 1; }
-    }
-    @media (prefers-reduced-motion: no-preference) and (max-width: 620px) {
-      .js .mark .name::after { transform: translate(-8px, -8px); }
-      .js .mark.is-in .name::after { transform: none; }
-    }
-    @media (max-width: 620px) {
-      .mark .name::after { inset: 8px -8px -8px 8px; }
-      .mark .t { white-space: normal; }
-    }
-
-    /* ── Tools section: product titles up top; Between Two Minds "In development" stamp ── */
-    .mark .aside--stack { align-self: flex-end; margin: 0 0 .15em auto; max-width: 25em; text-align: right; }
-    .mark .aside--stack h2 { font: italic 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink); font-variation-settings: "opsz" 36; }
-    .mark .aside--stack p { margin-top: 6px; font: 400 15px/1.4 var(--sans); color: var(--ink-mute); }
-    #tools .tool { margin-top: clamp(40px, 5vw, 72px); align-items: start; }
-    #tools .tool-name { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: .98; letter-spacing: -.03em; margin-top: 14px; }
-    .comic .stamp { position: absolute; z-index: 3; right: -14px; top: -26px; transform: rotate(9deg); margin: 0; }
-    .comic .stamp span { display: block; padding: 9px 14px 8px; background: var(--paper); color: var(--clay); border: 3px solid var(--clay); outline: 1.5px solid var(--clay); outline-offset: 3px; border-radius: 4px;
-      font: 700 19px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 0 0 4px var(--ink); }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .comic .stamp { opacity: 0; transform: rotate(9deg) scale(1.7); transition: transform .35s cubic-bezier(.3,1.6,.5,1) 1.1s, opacity .15s ease 1.1s; }
-      .js .comic.is-in .stamp { opacity: 1; transform: rotate(9deg) scale(1); }
-    }
-    @media (max-width: 960px) {
-      .mark .aside--stack { margin-left: 0; text-align: left; flex-basis: 100%; }
-      .comic .stamp { right: 6px; top: -20px; }
-    }
-
-
-    /* ── How we build: the story of how the tools are made ── */
-    .how-grid { align-items: center; }
-    .how-copy .sec-lead { max-width: 32em; }
-    .how-copy p:not(.sec-lead):not(.made) { margin-top: 16px; font-size: clamp(1.02rem, 1.25vw, 1.12rem); color: var(--ink-soft); max-width: 32em; }
-    .how-copy .made { margin-top: clamp(28px, 3.4vw, 40px); padding-left: 18px; border-left: 3px solid var(--azure); font: italic 400 clamp(1.3rem, 2vw, 1.65rem)/1.3 var(--serif); color: var(--ink); max-width: 22em; font-variation-settings: "opsz" 36; }
-    .how-works { margin-top: clamp(64px, 8vw, 112px); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding-top: 16px; border-top: 1px solid var(--rule); }
-    .how-works h3 { font: 600 12px/1.4 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
-    .how-works p { font: italic 400 clamp(1.05rem, 1.5vw, 1.25rem)/1.35 var(--serif); color: var(--ink-soft); }
-    .how-works + .stairs { margin-top: clamp(32px, 4vw, 48px); }
   </style>
-  <link rel="stylesheet" href="/concept/walkthrough.css" />
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <nav class="nav" id="nav" aria-label="Main">
+  <header class="site-nav" id="nav">
     <div class="wrap">
-      <a href="/" class="nav-logo" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
-      <a class="btn nav-cta" href="#start">Start small</a>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <ul id="navLinks">
-        <li class="group">Products</li>
-        <li><a href="/onboarding-nudges">Onboarding Nudges</a></li>
-        <li><a href="/between-two-minds">Between Two Minds</a></li>
-        <li class="sep" aria-hidden="true"></li>
-        <li class="group">Company</li>
-        <li><a href="#believe">What we believe</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="#start" class="btn">Start small</a></li>
-      </ul>
+      <a class="logo" href="/" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <a class="btn cta" href="#tools">See the tools</a>
+      <nav id="navLinks" aria-label="Main">
+        <a href="/onboarding-nudges">Onboarding Nudges</a>
+        <a href="/between-two-minds">Between Two Minds</a>
+        <a href="/quiz">Onboarding Score</a>
+        <a href="/#believe">What we believe</a>
+        <a href="/about">About</a>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main id="main">
 
-    <!-- HERO -->
-    <header class="hero">
+    <!-- Opening -->
+    <section class="opener on-paper" data-ribbon="open">
       <div class="wrap">
-        <p class="masthead">Better Leaders <i>|</i> Better Workplaces</p>
-        <h1 class="display">You care about your people.<span class="l2">You&rsquo;re also <em>carrying a lot.</em></span></h1>
-        <div class="split hero-below">
-          <div>
-            <p class="positioning">Helping good leaders do the job a little better.</p>
-            <p class="lead">Practical tools for the real work of leading people, built by someone who has done the job.</p>
-            <div class="hero-actions">
-              <a class="btn" href="#tools">See the tools</a>
-              <a class="link" href="#founder">Who&rsquo;s behind it &rarr;</a>
-            </div>
-          </div>
-          <div class="hero-moment">
-            <div class="note" aria-hidden="true">
-              <span>this is the whole idea, really</span>
-              <svg width="140" height="44" viewBox="0 0 140 44"><path d="M4 8 C 40 40, 90 40, 132 22" /><path d="M120 12 L133 22 L119 30" /></svg>
-            </div>
-            <article class="slip" id="heroSlip" aria-label="An example HalpCraft moment">
-              <p class="slip-when">Tomorrow &middot; 9:00</p>
-              <h3>Ask, then stop talking.</h3>
-              <p>Ask one person: &ldquo;What&rsquo;s one thing you&rsquo;ve come across that you&rsquo;re not sure about, but haven&rsquo;t asked about yet?&rdquo; The real answer comes after the pause.</p>
-              <div class="slip-foot">
-                <span id="slipStatus">Onboarding Nudges &middot; Day 12</span>
-              </div>
-            </article>
-          </div>
+        <div>
+          <h1>You care about your people. You&rsquo;re also <em>carrying a lot.</em></h1>
+          <p class="lead">Practical tools for the real work of leading people, built by someone who has done the job.</p>
+          <div class="actions"><a class="btn" href="#tools">See the tools</a><a class="link" href="#founder">Who&rsquo;s behind it</a></div>
         </div>
-      </div>
-    </header>
-
-    <!-- 01 WHY -->
-    <section class="sec sec--sheet why" id="believe" aria-labelledby="whyTitle">
-      <div class="wrap">
-        <p class="mark"><span class="name"><span class="t">Why HalpCraft</span></span></p>
-        <div class="why-grid">
-          <div>
-            <h2 class="sec-title" id="whyTitle">It&rsquo;s rarely a care problem.</h2>
-            <ul class="list" aria-label="What actually gets in the way">
-              <li>It&rsquo;s the pressure.</li>
-              <li>The inbox.</li>
-              <li>The three things due by Friday.</li>
-              <li><span>The moment that slipped past.</span></li>
-            </ul>
-            <p class="claim"><strong>Good leaders don&rsquo;t stop caring. They get stretched.</strong> HalpCraft exists for the moments that get buried under everything else.</p>
-          </div>
-          <figure class="shot">
-            <div class="frame"><img src="/images/home/mid-week-1200.jpg" srcset="/images/home/mid-week-800.jpg 800w, /images/home/mid-week-1200.jpg 1200w" sizes="(max-width: 960px) 100vw, 40vw" width="1200" height="1500" loading="lazy" decoding="async" alt="A laptop open on a wooden café table beside a small blue coffee, with a large mural of Albert Einstein on the wall behind." /></div>
-            <figcaption>Mid-week, inbox open</figcaption>
-          </figure>
+        <div class="fan" aria-hidden="true">
+          <div class="card wide"><div class="face score"><small>The Onboarding Score</small><h3>How good is your onboarding, really?</h3><small>Free. 5 questions, under 60 seconds.</small></div></div>
+          <div class="card tall"><div class="face book" style="--c:#34558B"><div><small>Between Two Minds</small><span><h3>Two Minds</h3><em>Imposter syndrome</em></span><svg viewBox="0 0 60 40"><circle cx="23" cy="20" r="14"/><circle cx="37" cy="20" r="14"/></svg></div></div></div>
+          <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 THE TOOLS -->
-    <section class="sec" id="tools" aria-labelledby="toolsTitle" style="padding-bottom:0">
+    <!-- What we believe -->
+    <section class="why on-paper" id="believe">
       <div class="wrap">
-        <div class="mark"><span class="name"><span class="t">The tools</span></span><div class="aside aside--stack"><h2 id="toolsTitle">Practical tools for the real work of leading people.</h2><p>Two HalpCraft tools are live today. More are on the way.</p></div></div>
-
-        <span id="how"></span><span id="nudges"></span><span id="sequence"></span>
-        <article class="tool" id="onboarding-nudges" aria-label="Onboarding Nudges">
-          <div>
-            <p class="label"><b>Available now</b> &middot; HalpCraft Onboarding Nudges</p>
-            <h3 class="tool-name">Onboarding Nudges</h3>
-            <p class="tool-tag">A little help, right when you need it.</p>
-            <p class="tool-copy">Onboarding Nudges helps managers give new hires a better start. It puts practical prompts in your calendar at key moments across the first 150 days, so good management doesn&rsquo;t get lost in a busy week.</p>
-            <p class="price"><strong>$49 NZD</strong><span>per new hire, one-time. No subscription.</span></p>
-            <div class="spread-links">
-              <a class="btn btn--azure btn--buy" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
-              <a class="link" href="/onboarding-nudges">Explore Onboarding Nudges &rarr;</a>
-            </div>
-            <p class="packs">Hiring a few? <a href="/onboarding-nudges#pricing">Team packs from $39 per hire</a>.</p>
-          </div>
-          <div class="wt" data-walkthrough aria-label="Animated walkthrough: buying, setting up and receiving Onboarding Nudges"></div>
-        </article>
-      </div>
-
-      <article class="spread spread--btm" id="between-two-minds" aria-label="Between Two Minds">
-        <div class="wrap split split--rev">
-          <div class="comic" aria-label="Example match-up: The Forge versus The Fog">
-            <figure>
-              <img loading="lazy" decoding="async" src="/concept/btm-forge.webp" alt="Comic illustration of The Forge, one of the heroes" width="640" height="640" />
-              <figcaption><small>Hero</small>The Forge</figcaption>
-            </figure>
-            <figure>
-              <img loading="lazy" decoding="async" src="/concept/btm-fog.webp" alt="Comic illustration of The Fog, one of the villains" width="640" height="640" />
-              <figcaption><small>Villain</small>The Fog</figcaption>
-            </figure>
-            <span class="vs" aria-hidden="true">vs</span>
-          </div>
-          <div>
-            <p class="label"><b style="color:#6FB1B9">Available now</b> &middot; Between Two Minds &middot; by HalpCraft</p>
-            <h3 class="tool-name">Between Two Minds</h3>
-            <p class="tool-tag">Same mind. A different outcome.</p>
-            <p class="tool-copy">Between Two Minds helps you think clearly when something keeps replaying: a conversation that didn&rsquo;t go the way you wanted, or a decision you keep circling. It&rsquo;s a short reflection told like a comic: pick the version of you that showed up, name the voice that pushed back, and answer a few honest questions.</p>
-            <p class="bubble"><small>The Fog says</small>&ldquo;You do not know enough yet.&rdquo;</p>
-            <div class="spread-links" style="margin-top:40px">
-              <a class="btn" href="/between-two-minds">Explore Between Two Minds &rarr;</a>
-              <a class="link" href="https://btm.halpcraft.com/">Pick your hero</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 03 HOW WE BUILD -->
-    <section class="sec" id="approach" aria-labelledby="howTitle">
-      <div class="wrap">
-        <p class="mark"><span class="name"><span class="t">How we build</span></span></p>
-        <div class="how-grid">
-          <div class="how-copy">
-            <h2 class="sec-title" id="howTitle">Built from real leadership. Made simple with AI.</h2>
-            <p class="sec-lead">Every HalpCraft tool starts with a moment I&rsquo;ve seen matter across nearly twenty years of leading people: the conversation that helped someone settle in, and the one that slipped past.</p>
-            <p>I partner with AI to design, build and refine each one. It means one experienced leader can turn what works into something simple and practical, without a big software team behind it.</p>
-            <p class="made">My experience decides what to do, what to say and when. AI helps me build it well.</p>
-          </div>
-          <figure class="shot shot--tall shot--left">
-            <div class="frame"><img src="/images/home/quiet-desk-1000.jpg" srcset="/images/home/quiet-desk-600.jpg 600w, /images/home/quiet-desk-1000.jpg 1000w" sizes="(max-width: 960px) 100vw, 420px" width="1000" height="1250" loading="lazy" decoding="async" alt="A takeaway coffee in the morning sun on a desk, with a laptop and green hills blurred behind." /></div>
-            <figcaption>Before the day gets loud</figcaption>
-          </figure>
-        </div>
-        <div class="how-works">
-          <h3>Every tool works the same way</h3>
-          <p>Nothing to install, no dashboard to feed.</p>
-        </div>
-        <ol class="stairs">
-          <li><p class="word">Notice<span class="dot">.</span></p><h3>The right moment</h3><p>We bring it to you, instead of hoping you&rsquo;ll remember it mid-week.</p></li>
-          <li><p class="word">Think<span class="dot">.</span></p><h3>A better question</h3><p>The one worth asking, of your team or of yourself.</p></li>
-          <li><p class="word">Act<span class="dot">.</span></p><h3>One small step</h3><p>Something you can do today, in the time you actually have.</p></li>
-        </ol>
+        <h2>It&rsquo;s rarely a care problem. It&rsquo;s the inbox, and the three things due by Friday.</h2>
+        <p class="lead">Good leaders don&rsquo;t stop caring. They get stretched. HalpCraft exists for the moments that get buried under everything else.</p>
       </div>
     </section>
 
-    <!-- 04 WHO'S BEHIND IT -->
-    <section class="sec sec--sheet founder" id="founder" aria-labelledby="founderTitle">
-      <div class="wrap">
-        <p class="mark"><span class="name"><span class="t">Who&rsquo;s behind it</span></span></p>
-        <div class="founder-grid" data-motion>
-          <figure class="shot photo">
-            <div class="frame"><img loading="lazy" decoding="async" src="/damian.jpg" alt="Damian Sicely, founder of HalpCraft" width="400" height="533" /></div>
-            <figcaption>Damian Sicely &middot; Founder, HalpCraft</figcaption>
-          </figure>
-          <div class="headline">
-            <h2 class="sec-title" id="founderTitle">I&rsquo;ve been there.</h2>
-            <div class="story">
-              <p class="strong">For nearly twenty years I&rsquo;ve watched good leaders let their people down. Not because they didn&rsquo;t care, but because nobody gave them the right support at the right moment.</p>
-              <p>I&rsquo;m an executive leader, not a developer. I built HalpCraft to be the simple thing I wanted: help that turns up when it&rsquo;s needed, then gets out of the way.</p>
-            </div>
-            <div class="sign">
-              <span class="name">Damian<svg viewBox="0 0 130 18" aria-hidden="true"><path d="M3 12 C 30 4, 60 16, 90 8 S 122 6, 127 10" /></svg></span>
-              <a class="link" href="/about">The longer story &rarr;</a>
-            </div>
+    <!-- The tools: each pins to the screen and deals its cards. Empty anchors keep older links working. -->
+    <span id="tools"></span><span id="how"></span><span id="start"></span><span id="pricing"></span><span id="onboarding-nudges"></span>
+    <section class="tool" id="nudges">
+      <div class="stage on-azure" data-ribbon="l">
+        <div class="wrap">
+          <div class="deck" aria-hidden="true">
+            <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
+            <div class="card wide"><div class="face guide"><small>Day 12, The Pace Setter</small><h3 style="margin-top:.3em">The Hidden Question</h3><q>What’s one thing you’ve come across that you’re not sure about, but haven’t asked about yet?</q><small>Then stop talking. The real answer usually comes after the pause.</small></div></div>
+            <div class="card wide"><div class="face "><h3>Ten moments, weighted to the start</h3><div class="dots"><i style="left:2%">1</i><i class="up" style="left:10%">2</i><i style="left:17%">3</i><i class="up" style="left:24%">4</i><i style="left:36%">5</i><i class="up" style="left:50%">6</i><i style="left:62%">7</i><i class="up" style="left:74%">8</i><i style="left:86%">9</i><i class="up" style="left:97%">10</i></div><div class="ends"><small>Week before</small><small>Day 150</small></div></div></div>
           </div>
+          <div class="info">
+            <h2>Onboarding Nudges</h2>
+            <p class="tag">A little help, right when you need it.</p>
+            <ol class="beats">
+              <li class="on"><button type="button">It lands in your calendar</button><div><p>Practical prompts at key moments, so good management doesn&rsquo;t get lost in a busy week.</p></div></li>
+              <li><button type="button">It gives you the words</button><div><p>Each nudge says what to do and the words to use. Most take 10 to 20 minutes.</p></div></li>
+              <li><button type="button">It stays for 150 days</button><div><p>Most of the weight sits early, when a new start is decided. Then the nudges spread out.</p></div></li>
+            </ol>
+            <div class="go"><a class="btn" href="/onboarding-nudges">Explore Onboarding Nudges</a><span><a class="link" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>, $49 NZD per new hire</span></div>
+          </div>
+        </div>
+        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges" aria-current="true">Onboarding Nudges</a><a href="#btm">Between Two Minds</a><a href="#score">Onboarding Score</a></div></nav>
+      </div>
+    </section>
+    <span id="between-two-minds"></span>
+    <section class="tool rev" id="btm">
+      <div class="stage on-ink" data-ribbon="r">
+        <div class="wrap">
+          <div class="deck" aria-hidden="true">
+            <div class="card tall"><div class="face book" style="--c:#34558B"><div><small>Between Two Minds</small><span><h3>Two Minds</h3><em>Imposter syndrome</em></span><svg viewBox="0 0 60 40"><circle cx="23" cy="20" r="14"/><circle cx="37" cy="20" r="14"/></svg></div></div></div>
+            <div class="card tall"><div class="face book" style="--c:#4B785E"><div><small>Between Two Minds</small><span><h3>Look Back</h3><em>Productive reflection</em></span><svg viewBox="0 0 60 40"><path d="M20 12h14a10 10 0 1 1-10 11M27 4l-8 8 8 8"/></svg></div></div></div>
+            <div class="card tall"><div class="face book" style="--c:#A45A3A"><div><small>Between Two Minds</small><span><h3>Blank Pages</h3><em>Free write</em></span><svg viewBox="0 0 60 40"><path d="M14 34c10-4 22-14 32-30-14 4-26 14-28 26M14 34l10-12"/></svg></div></div></div>
+          </div>
+          <div class="info">
+            <h2>Between Two Minds</h2>
+            <p class="tag">Same mind. A different outcome.</p>
+            <ol class="beats">
+              <li class="on"><button type="button">Two Minds</button><div><p>For when a voice says you got lucky. Cast your hero, name the voice pushing back, and answer it.</p></div></li>
+              <li><button type="button">Look Back</button><div><p>Something happened, at work or at home. Write what worked, what you&rsquo;d change and one next step.</p></div></li>
+              <li><button type="button">Blank Pages</button><div><p>No structure and no questions, unless you want a nudge to get going.</p></div></li>
+            </ol>
+            <div class="go"><a class="btn" href="/between-two-minds">Explore Between Two Minds</a><span>Write your own story</span></div>
+          </div>
+        </div>
+        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#btm" aria-current="true">Between Two Minds</a><a href="#score">Onboarding Score</a></div></nav>
+      </div>
+    </section>
+    <section class="tool" id="score">
+      <div class="stage on-sage" data-ribbon="l">
+        <div class="wrap">
+          <div class="deck" aria-hidden="true">
+            <div class="card wide"><div class="face score"><small>The Onboarding Score</small><h3>How good is your onboarding, really?</h3><small>Free. 5 questions, under 60 seconds.</small></div></div>
+            <div class="card wide"><div class="face ask"><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>In their first week, did you have a 1:1 with no agenda, just to check how they were feeling?</h3><div class="yn"><span>Yes</span><span>No</span></div></div></div>
+            <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You’re doing better than most, but there are gaps.</h3></div></div>
+          </div>
+          <div class="info">
+            <h2>Onboarding Score</h2>
+            <p class="tag">Find out where the gaps are.</p>
+            <ol class="beats">
+              <li class="on"><button type="button">Start with a straight question</button><div><p>Most managers think they&rsquo;re doing fine. This is a quick way to check.</p></div></li>
+              <li><button type="button">Answer five, honestly</button><div><p>Yes or no, about your last new hire.</p></div></li>
+              <li><button type="button">See where the gaps are</button><div><p>You get a score, and a plain explanation of what it means.</p></div></li>
+            </ol>
+            <div class="go"><a class="btn" href="/quiz">Take the quiz</a><span>Free, under 60 seconds</span></div>
+          </div>
+        </div>
+        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#btm">Between Two Minds</a><a href="#score" aria-current="true">Onboarding Score</a></div></nav>
+      </div>
+    </section>
+
+    <!-- Who's behind it -->
+    <section class="sec cover founder on-paper" id="founder">
+      <div class="wrap">
+        <img src="/damian.jpg" alt="Damian Sicely, founder of HalpCraft" width="400" height="533" loading="lazy" />
+        <div>
+          <h2>I&rsquo;ve been there.</h2>
+          <p>For nearly twenty years I&rsquo;ve watched good leaders let their people down. Not because they didn&rsquo;t care, but because nobody gave them the right support at the right moment.</p>
+          <p>I&rsquo;m an executive leader, not a developer. I built HalpCraft to be the simple thing I wanted: help that turns up when it&rsquo;s needed, then gets out of the way.</p>
+          <a class="link" href="/about">Damian&rsquo;s longer story</a>
         </div>
       </div>
     </section>
 
-    <!-- 05 START HERE -->
-    <section class="sec start" id="start" aria-labelledby="startTitle">
-      <div class="wrap">
-        <p class="mark"><span class="name"><span class="t">Start here</span></span></p>
-        <h2 class="sec-title" id="startTitle">Start small.</h2>
-        <ol class="rows">
-          <li id="pricing">
-            <span class="n">01</span>
-            <h3>Someone new starting soon? <span class="prod">Onboarding Nudges</span></h3>
-            <div>
-              <div class="spread-links" style="margin-top:0">
-                <a class="btn btn--azure btn--buy" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now, $49 NZD</a>
-                <a class="link" href="/onboarding-nudges">How it works &rarr;</a>
-              </div>
-              <p class="packs">Hiring a few? <a href="https://buy.stripe.com/8x2fZa2jK1mcgxWatG0Ba0d">Team 5, $220 NZD</a> or <a href="https://buy.stripe.com/aFacMYgaA7KA3La45i0Ba0e">Team 10, $390 NZD</a>. Placing candidates? <a href="/agency">Agency programme</a>.</p>
-            </div>
-          </li>
-          <li>
-            <span class="n">02</span>
-            <h3>Something you can&rsquo;t stop turning over? <span class="prod">Between Two Minds</span></h3>
-            <div class="spread-links" style="margin-top:0">
-              <a class="btn btn--line" href="/between-two-minds">Explore Between Two Minds</a>
-            </div>
-          </li>
-          <li id="free-nudge">
-            <span class="n">03</span>
-            <h3>Not ready to buy? <span class="prod">Try one nudge, free</span></h3>
-            <div class="spread-links" style="margin-top:0">
-              <a class="link" href="/onboarding-nudges#sample">Get a free nudge in your calendar &rarr;</a>
-            </div>
-          </li>
-          <li id="contact">
-            <span class="n">04</span>
-            <h3>Not sure which? <span class="prod">Ask a person</span></h3>
-            <div class="spread-links" style="margin-top:0">
-              <a class="link" href="mailto:hello@halpcraft.com">hello@halpcraft.com &rarr;</a>
-              <span style="color:var(--ink-mute);font-size:15px">We reply within 24 hours.</span>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- NEW ZEALAND -->
-    <figure class="coast">
+    <!-- Close -->
+    <section class="coast photo" id="free-nudge">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
-      <figcaption>Made in New Zealand</figcaption>
-    </figure>
-
-    <!-- CLOSE -->
-    <section class="band band--azure statement close-band" aria-label="What HalpCraft stands for">
       <div class="wrap">
-        <p class="label">What HalpCraft stands for</p>
-        <h2 class="display">Good leaders want to show up for their people.</h2>
+        <h2>Good leaders want to show up for their people.</h2>
         <p>HalpCraft helps them know how, and when.</p>
-        <p class="tag">Better Leaders<span class="bar" aria-hidden="true"></span>Better Workplaces</p>
+        <a class="btn" href="/onboarding-nudges#sample">Get a free nudge in your calendar</a>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-foot">
     <div class="wrap">
-      <div class="foot-grid">
-        <div>
-          <a href="/" class="foot-logo"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-        </div>
-        <div class="foot-cols">
-          <div><h4>Products</h4><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/agency">For agencies</a></li><li><a href="/quiz">Onboarding Score</a></li></ul></div>
-          <div><h4>Company</h4><ul><li><a href="#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">Contact</a></li></ul></div>
-          <div><h4>Already bought?</h4><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
-        </div>
-      </div>
-      <div class="foot-base"><span>&copy; 2026 HalpCraft. Made in New Zealand.</span><span>Better Leaders | Better Workplaces</span></div>
+      <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
   </footer>
 
-  <script src="/concept/walkthrough.js" defer></script>
-  <script>
-    document.documentElement.classList.add('js');
-    (function () {
-      var els = document.querySelectorAll('[data-motion], .stairs, .comic, .shot, .coast, .mark');
-      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-      }, { threshold: 0.3, rootMargin: '0px 0px -8% 0px' });
-      els.forEach(function (e) { io.observe(e); });
-    })();
-    (function () {
-      var c = document.querySelector('.coast img');
-      if (!c || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var box = c.parentNode, ticking = false;
-      function move() {
-        ticking = false;
-        var r = box.getBoundingClientRect(), vh = window.innerHeight;
-        if (r.bottom < 0 || r.top > vh) return;
-        var p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
-        c.style.transform = 'translate3d(0,' + (p * 7).toFixed(2) + '%,0)';
-      }
-      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
-      move();
-    })();
-    (function () {
-      var nav = document.getElementById('nav'), btn = document.getElementById('navToggle');
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        btn.textContent = open ? 'Close' : 'Menu';
-      });
-      document.querySelectorAll('#navLinks a').forEach(function (a) {
-        a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menu'; });
-      });
-    })();
-  </script>
+  <script src="/js/site.js" defer></script>
 </body>
 </html>

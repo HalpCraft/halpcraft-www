@@ -192,7 +192,7 @@ h1, .display { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; }
 }
 @media (max-width: 860px) and (max-height: 760px) { .deck { height: 32svh; } .wide { --w: min(70vw, 42svh); } .tall { --w: min(40vw, 21svh); } .info > .tag { display: none; } .info h2 { margin-bottom: 8px; } }
 @media (max-width: 420px) { .site-nav .wrap { gap: 8px; } .site-nav img { height: 32px; } .site-nav .btn { padding-inline: 12px; font-size: 14px; } .nav-toggle { padding: 0 8px; min-width: 62px; } }
-@media (max-width: 350px) { .site-nav .btn { display: none; } }
+@media (max-width: 370px) { .site-nav .btn { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } #trail { display: none; }
   .tool { height: auto; } .tool + .tool, .cover { margin-top: 0 !important; }

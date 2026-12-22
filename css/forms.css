@@ -1,0 +1,44 @@
+/* Buyer pages: redeem, setup and team-setup. Loaded with site.css. */
+.buyer { min-height: 78svh; padding: clamp(28px, 6vw, 84px) 16px clamp(60px, 9vw, 130px); overflow: clip; }
+.page-wrap { position: relative; z-index: 1; max-width: 640px; margin: 0 auto;
+  --ink: #171714; --paper: #F3EFE7; --azure: #096977; --ink-soft: rgba(23,23,20,.76); --ink-mute: rgba(23,23,20,.68); --rule: rgba(23,23,20,.17); }
+.page-headline { font-size: clamp(2rem, 5vw, 3rem); }
+.page-headline + form { margin-top: 26px; }
+.page-sub { color: var(--ink-soft); margin: 14px 0 28px; }
+.step-hidden { display: none; }
+.confirm-badge { display: inline-block; background: #DDE4D1; border-radius: 99px; padding: 5px 14px; font-weight: 600; font-size: 15px; margin-bottom: 18px; }
+.form-field { display: grid; gap: 6px; margin-bottom: 18px; align-content: end; }
+.form-label { font-weight: 600; }
+.form-label-hint, .form-sublabel, .role-help { font-weight: 400; font-size: 15px; color: var(--ink-mute); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-input, .form-select, .code-input { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid rgba(23,23,20,.5); border-radius: 10px; background: #fff; color: var(--ink); font: 400 17px var(--sans); }
+.form-input:focus, .form-select:focus, .code-input:focus { outline: 3px solid rgba(9,105,119,.35); outline-offset: 0; border-color: var(--azure); }
+.form-input::placeholder, .code-input::placeholder { color: rgba(23,23,20,.55); }
+.code-input-wrap { margin-bottom: 16px; }
+.code-input { font: 600 clamp(1.5rem, 6vw, 2rem) ui-monospace, 'Courier New', monospace; letter-spacing: .1em; text-align: center; text-transform: uppercase; min-height: 76px; }
+.role-opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; } .role-opt input { width: 20px; height: 20px; margin-top: 3px; flex: none; accent-color: var(--azure); }
+.btn-primary, .btn-download, .btn-secondary, .btn-copy { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 24px; border: 1.5px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--paper); font: 600 16px/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: transform .25s; }
+.btn-primary, #step2 > .btn-download { width: 100%; }
+.btn-primary:hover:not(:disabled), .btn-download:hover, .btn-secondary:hover, .btn-copy:hover { transform: translateY(-2px); }
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+.btn-secondary, .btn-copy { background: transparent; color: var(--ink); }
+.btn-copy { min-height: 44px; padding-inline: 16px; font-size: 15px; } .btn-copy.copied { background: #DDE4D1; }
+.error-msg { display: none; margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #F8E1DA; color: #7A2413; }
+.download-box, .info-box, .next-hire, .msg-block, .code-row { background: #F3EFE7; border-radius: 14px; padding: 22px 24px; }
+.download-box { display: grid; gap: 16px; justify-items: start; margin-bottom: 14px; }
+.download-box-title, .next-hire-title { font: 400 1.4rem/1.15 var(--serif); }
+.next-hire-body, .info-box-body { color: var(--ink-soft); margin: 8px 0 16px; } .info-box-body { margin-bottom: 0; }
+.small-note, .compat-note { font-size: 15px; color: var(--ink-mute); margin-top: 12px; }
+.divider-line { height: 1px; background: var(--rule); margin: 30px 0; }
+.section-label, .info-box-label, .msg-label { font: 400 1.4rem/1.2 var(--serif); margin-bottom: 14px; }
+.steps-list { display: grid; gap: 14px; }
+.step-item { display: flex; gap: 14px; }
+.step-num { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--azure); color: #fff; font-weight: 600; display: grid; place-items: center; }
+.codes-list { display: grid; gap: 10px; margin-bottom: 24px; }
+.code-row, .info-box-url { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.code-row-left { display: grid; } .code-row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.code-text { font: 600 1.35rem ui-monospace, 'Courier New', monospace; letter-spacing: .06em; }
+.code-hint { font-size: 15px; color: var(--ink-mute); }
+.url-text { overflow-wrap: anywhere; font-weight: 600; }
+.msg-section { margin-top: 28px; } .msg-block { white-space: pre-wrap; margin-bottom: 14px; font-size: 16px; }
+@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; gap: 0; } }

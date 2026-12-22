@@ -11,494 +11,77 @@
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/site.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --ink: #171714; --paper: #F3EFE7; --azure: #096977; --azure-lt: #4F9199; --azure-dk: #07535E;
-      --muted: #6b6660;
-      --serif: 'Fraunces', Georgia, serif;
-      --sans: 'DM Sans', system-ui, sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--sans);
-      background: var(--ink);
-      color: var(--paper);
-      min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── Ambient background ──────────────────────── */
-    .bg-glow {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(ellipse 70% 50% at 50% -10%, rgba(79,145,153,0.14) 0%, transparent 65%),
-        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(79,145,153,0.07) 0%, transparent 55%),
-        radial-gradient(ellipse 30% 40% at 90% 70%, rgba(79,145,153,0.05) 0%, transparent 55%);
-    }
-
-    /* ── Progress bar ────────────────────────────── */
-    .progress-bar-wrap {
-      position: relative; z-index: 20;
-      height: 3px;
-      background: rgba(255,255,255,0.06);
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--azure-lt), var(--azure-lt));
-      width: 0%;
-      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* ── Nav ─────────────────────────────────────── */
-    nav {
-      position: relative; z-index: 10;
-      display: flex; align-items: center;
-      padding: 1.5rem 4rem;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-    .nav-logo { display: inline-flex; align-items: center; text-decoration: none; }
-    .nav-logo img { height: 67px; width: auto; display: block; }
-
-    /* ── Main ────────────────────────────────────── */
-    main { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; }
-
-    /* ════════════════════════════════════════════════
-       HERO
-    ════════════════════════════════════════════════ */
-    .hero {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 5.5rem 2rem 5rem;
-    }
-
-    .hero-ornament {
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 2.25rem;
-      animation: fadeUp 0.5s ease 0.05s both;
-    }
-    .hero-ornament-line { width: 36px; height: 1px; background: rgba(79,145,153,0.4); }
-    .hero-eyebrow {
-      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--azure-lt);
-    }
-
-    .hero h1 {
-      font-family: var(--serif);
-      font-size: clamp(3rem, 6vw, 5rem);
-      font-weight: 600; line-height: 1.06; letter-spacing: -0.025em;
-      color: var(--paper); margin-bottom: 1.75rem;
-      max-width: 14ch;
-      animation: fadeUp 0.6s ease 0.15s both;
-    }
-    .hero h1 em { font-style: italic; color: var(--azure-lt); font-weight: 300; }
-
-    .hero-sub {
-      font-size: 1.1rem; color: rgba(243,239,231,0.45);
-      line-height: 1.8; font-weight: 300;
-      max-width: 42ch; margin: 0 auto 2.75rem;
-      animation: fadeUp 0.6s ease 0.25s both;
-    }
-
-    .hero-cta-group {
-      display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
-      animation: fadeUp 0.6s ease 0.35s both;
-    }
-    .hero-start-btn {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      background: var(--azure); color: var(--paper);
-      padding: 1.1rem 2.5rem;
-      font-family: var(--sans); font-size: 0.9rem;
-      font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none;
-      border: none; border-radius: 10px;
-      cursor: pointer; transition: background 0.2s, transform 0.15s;
-    }
-    .hero-start-btn:hover { background: var(--azure-dk); transform: translateY(-1px); }
-    .hero-start-btn:active { transform: translateY(0); }
-    .hero-start-btn .btn-arrow { font-size: 1.1rem; }
-
-    .hero-trust {
-      display: flex; align-items: center; gap: 1rem;
-      font-size: 0.72rem; color: rgba(255,255,255,0.2);
-      letter-spacing: 0.08em;
-    }
-    .hero-trust-dot { width: 3px; height: 3px; background: rgba(255,255,255,0.15); border-radius: 50%; }
-
-    /* Preview dots */
-    .hero-dots {
-      display: flex; gap: 0.6rem; margin-top: 3.5rem;
-      animation: fadeUp 0.6s ease 0.45s both;
-    }
-    .hero-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: rgba(79,145,153,0.25);
-      border: 1px solid rgba(79,145,153,0.3);
-    }
-
-    /* ════════════════════════════════════════════════
-       QUIZ SECTION
-    ════════════════════════════════════════════════ */
-    .quiz-shell {
-      display: none; flex: 1;
-      flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 4rem 2rem 5rem;
-      min-height: 70vh;
-    }
-    .quiz-shell.active { display: flex; }
-
-    /* Step dots */
-    .step-dots {
-      display: flex; gap: 0.7rem; margin-bottom: 3rem;
-    }
-    .step-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.12);
-      transition: background 0.3s, border-color 0.3s;
-    }
-    .step-dot.active {
-      background: var(--azure-lt);
-      border-color: var(--azure-lt);
-    }
-    .step-dot.done {
-      background: rgba(79,145,153,0.35);
-      border-color: rgba(79,145,153,0.5);
-    }
-
-    /* Question card */
-    .question-wrap {
-      width: 100%; max-width: 680px;
-      text-align: center;
-      animation: fadeUp 0.4s ease both;
-    }
-    .question-wrap.exiting {
-      animation: fadeOut 0.25s ease both;
-    }
-
-    .q-card {
-      background: rgba(255,255,255,0.025);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-top: 1px solid rgba(79,145,153,0.2);
-      padding: 3.5rem 3.5rem 3rem;
-      margin-bottom: 2.25rem;
-      position: relative;
-    }
-    .q-card::before {
-      content: '';
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 60px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--azure-lt), transparent);
-    }
-
-    .q-num {
-      font-family: var(--serif); font-size: 0.8rem; font-weight: 400;
-      letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--azure-lt); opacity: 0.7;
-      margin-bottom: 1.75rem;
-    }
-
-    .q-text {
-      font-family: var(--serif);
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      font-weight: 600; line-height: 1.25; letter-spacing: -0.01em;
-      color: var(--paper);
-    }
-
-    .q-buttons {
-      display: flex; gap: 1rem;
-      justify-content: center;
-    }
-    .q-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.5rem;
-      flex: 1; max-width: 200px;
-      padding: 1.2rem 2rem;
-      font-family: var(--sans); font-size: 0.95rem;
-      font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .q-btn-yes {
-      background: var(--azure); color: var(--paper);
-      border-color: var(--azure);
-    }
-    .q-btn-yes:hover { background: var(--azure-dk); border-color: var(--azure-dk); transform: translateY(-2px); }
-    .q-btn-no {
-      background: rgba(255,255,255,0.04);
-      color: rgba(243,239,231,0.6);
-      border-color: rgba(255,255,255,0.14);
-    }
-    .q-btn-no:hover {
-      border-color: rgba(255,255,255,0.35);
-      color: var(--paper);
-      background: rgba(255,255,255,0.07);
-      transform: translateY(-2px);
-    }
-    .q-btn:active { transform: translateY(0) scale(0.98); }
-
-    .q-hint {
-      margin-top: 1.5rem;
-      font-size: 0.72rem; color: rgba(255,255,255,0.15);
-      letter-spacing: 0.06em;
-    }
-
-    /* ════════════════════════════════════════════════
-       RESULT SECTION
-    ════════════════════════════════════════════════ */
-    .result-shell {
-      display: none; flex: 1;
-      flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 5rem 2rem 5rem;
-    }
-    .result-shell.active { display: flex; animation: fadeUp 0.55s ease both; }
-
-    .result-inner {
-      width: 100%; max-width: 620px;
-      text-align: center;
-    }
-
-    /* Score display */
-    .result-score-block {
-      margin-bottom: 2.5rem;
-    }
-    .result-score-nums {
-      font-family: var(--serif);
-      font-size: clamp(5rem, 14vw, 9rem);
-      font-weight: 300; line-height: 1;
-      color: var(--paper);
-      letter-spacing: -0.04em;
-    }
-    .result-score-nums .score-yes { color: var(--azure-lt); }
-    .result-score-nums .score-sep { color: rgba(243,239,231,0.15); font-size: 0.6em; margin: 0 0.05em; }
-    .result-score-nums .score-total { color: rgba(243,239,231,0.2); }
-    .result-score-caption {
-      font-family: var(--serif); font-size: 1.05rem;
-      font-style: italic; font-weight: 300;
-      color: rgba(243,239,231,0.4);
-      margin-top: 0.4rem;
-    }
-
-    /* Result card */
-    .result-card {
-      background: rgba(255,255,255,0.025);
-      border: 1px solid rgba(255,255,255,0.08);
-      padding: 2.75rem 3rem 3rem;
-      margin-bottom: 2rem;
-      position: relative;
-    }
-
-    .result-label {
-      display: inline-block;
-      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.22em;
-      text-transform: uppercase;
-      padding: 0.4rem 1.1rem; border-radius: 100px;
-      margin-bottom: 1.5rem;
-    }
-    .result-label.strong  { background: rgba(168,197,160,0.12); color: #a8c5a0; border: 1px solid rgba(168,197,160,0.3); }
-    .result-label.gaps    { background: rgba(79,145,153,0.12); color: var(--azure-lt); border: 1px solid rgba(79,145,153,0.3); }
-    .result-label.at-risk { background: rgba(220,140,60,0.12); color: #e09050; border: 1px solid rgba(220,140,60,0.3); }
-    .result-label.critical{ background: rgba(200,80,80,0.12); color: #e08080; border: 1px solid rgba(200,80,80,0.3); }
-
-    .result-headline {
-      font-family: var(--serif);
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
-      font-weight: 600; line-height: 1.15; letter-spacing: -0.015em;
-      color: var(--paper); margin-bottom: 1.25rem;
-    }
-
-    .result-rule {
-      width: 50px; height: 1px;
-      background: rgba(79,145,153,0.3);
-      margin: 0 auto 1.5rem;
-    }
-
-    .result-body {
-      font-size: 0.97rem; color: rgba(243,239,231,0.45);
-      line-height: 1.85; font-weight: 300;
-      max-width: 48ch; margin: 0 auto;
-    }
-
-    /* CTAs */
-    .result-ctas {
-      display: flex; flex-direction: column; align-items: center; gap: 1rem;
-    }
-    .cta-primary {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: var(--azure); color: var(--paper);
-      padding: 1.1rem 2.5rem;
-      font-family: var(--sans); font-size: 0.88rem;
-      font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; text-decoration: none;
-      border-radius: 10px; transition: background 0.2s, transform 0.15s;
-      width: 100%; max-width: 400px;
-      justify-content: center;
-    }
-    .cta-primary:hover { background: var(--azure-dk); transform: translateY(-1px); }
-
-    .cta-secondary {
-      font-size: 0.82rem; color: rgba(243,239,231,0.3);
-      text-decoration: none;
-    }
-    .cta-secondary a { color: rgba(79,145,153,0.7); text-decoration: none; transition: color 0.2s; }
-    .cta-secondary a:hover { color: var(--azure-lt); }
-
-    .retake-link {
-      display: inline-block; margin-top: 0.75rem;
-      font-size: 0.72rem; color: rgba(255,255,255,0.18);
-      letter-spacing: 0.1em; text-transform: uppercase;
-      cursor: pointer; background: none; border: none;
-      font-family: var(--sans);
-      transition: color 0.2s;
-    }
-    .retake-link:hover { color: rgba(255,255,255,0.45); }
-
-    /* ── Email gate ───────────────────────────────── */
-    .gate-form {
-      display: flex; gap: 0.75rem;
-      justify-content: center;
-      max-width: 440px; margin: 2rem auto 0;
-    }
-    .gate-input {
-      flex: 1;
-      font-family: var(--sans); font-size: 0.95rem; font-weight: 300;
-      color: var(--paper);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 10px;
-      padding: 1rem 1.25rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .gate-input::placeholder { color: rgba(243,239,231,0.25); }
-    .gate-input:focus { border-color: var(--azure-lt); }
-    .gate-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      background: var(--azure); color: var(--paper);
-      padding: 1rem 1.75rem;
-      font-family: var(--sans); font-size: 0.82rem;
-      font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border: none; border-radius: 10px;
-      cursor: pointer; transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .gate-btn:hover { background: var(--azure-dk); }
-    .gate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    /* ── Footer ───────────────────────────────────── */
-    footer {
-      position: relative; z-index: 1;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 1.75rem 4rem;
-      text-align: center;
-    }
-    .footer-text {
-      font-size: 0.74rem; color: rgba(255,255,255,0.17);
-      letter-spacing: 0.06em;
-    }
-    .footer-text a { color: rgba(255,255,255,0.22); text-decoration: none; transition: color 0.2s; }
-    .footer-text a:hover { color: var(--azure-lt); }
-
-    /* ── Animations ───────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeOut {
-      from { opacity: 1; transform: translateY(0); }
-      to   { opacity: 0; transform: translateY(-16px); }
-    }
-    @keyframes countUp {
-      from { opacity: 0; transform: scale(0.85); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-    .result-score-nums { animation: countUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both; }
-
-    /* ── Mobile ───────────────────────────────────── */
-    @media (max-width: 700px) {
-      nav { padding: 1.25rem 1.5rem; }
-      .nav-logo img { height: 50px; }
-      .hero { padding: 4rem 1.5rem 4rem; }
-      .quiz-shell { padding: 2.5rem 1.25rem 4rem; min-height: 60vh; }
-      .q-card { padding: 2.25rem 1.5rem 2rem; }
-      .q-buttons { flex-direction: column; align-items: stretch; }
-      .q-btn { max-width: 100%; }
-      .result-shell { padding: 3rem 1.25rem 4rem; }
-      .result-card { padding: 2rem 1.5rem 2.25rem; }
-      .gate-form { flex-direction: column; }
-      footer { padding: 1.75rem 1.5rem; }
-    }
+    .quiz { min-height: calc(100svh - 84px); overflow: clip; display: grid; align-items: center; }
+    .quiz > .wrap { position: relative; z-index: 1; padding-block: clamp(28px, 6vw, 80px); }
+    .progress-bar-wrap { position: absolute; top: 0; left: 0; right: 0; height: 6px !important; background: rgba(23,23,20,.14); }
+    .progress-bar-fill { height: 100%; width: 0; background: #171714; transition: width .5s; }
+    .q-hero { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+    .q-hero .lead { margin: 24px 0 30px; } .q-note { margin-top: 16px; }
+    .q-deck { position: relative; height: clamp(300px, 34vw, 460px); }
+    .q-deck .wide { --w: min(40vw, 500px); }
+    .q-deck .card:first-child { transform: translate(-46%, -62%) rotate(6deg); } .q-deck .card:last-child { transform: translate(-54%, -42%) rotate(-3deg); }
+    .quiz-shell, .result-shell { display: none; } .quiz-shell.active, .result-shell.active { display: grid; justify-items: center; animation: up .4s ease both; }
+    .step-dots { display: flex; gap: 8px; margin-bottom: 22px; }
+    .step-dot { width: 44px; height: 6px; border-radius: 6px; background: rgba(23,23,20,.2); transition: background .3s; } .step-dot.active, .step-dot.done { background: #171714; }
+    .question-wrap { width: 100%; max-width: 760px; animation: deal .45s cubic-bezier(.2,.7,.2,1) both; }
+    .question-wrap.exiting { animation: gone .26s ease-in both; }
+    .q-card, .result-card { background: #FBF9F4; border-radius: 20px; padding: clamp(26px, 5vw, 56px); box-shadow: 0 30px 60px -24px rgba(0,0,0,.45); }
+    .q-card { min-height: 280px; display: flex; flex-direction: column; gap: 18px; }
+    .q-num { font-weight: 500; color: var(--ink-mute); }
+    .q-text { font: 400 clamp(1.6rem, 3.6vw, 2.6rem)/1.15 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+    .q-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .q-btn { min-height: 62px; border: 1.5px solid #171714; border-radius: 12px; background: #171714; color: #F3EFE7; font: 600 18px var(--sans); cursor: pointer; transition: transform .25s; } .q-btn-no { background: transparent; color: #171714; } .q-btn:hover { transform: translateY(-2px); }
+    .q-hint { margin-top: 18px; text-align: center; }
+    .result-inner { width: 100%; max-width: 760px; }
+    .result-score-block { margin-bottom: 26px; }
+    .result-score-nums { font: 400 clamp(5rem, 13vw, 8.5rem)/1 var(--serif); letter-spacing: -.04em; } .score-sep { margin: 0 .04em; opacity: .5; }
+    .result-score-caption { font: italic 400 1.25rem/1.3 var(--serif); }
+    .result-label { display: inline-block; border-radius: 99px; padding: 5px 14px; font-weight: 600; font-size: 15px; margin-bottom: 16px; background: #DDE4D1; } .result-label.gaps { background: #D3E6E8; } .result-label.at-risk { background: #F6E0C8; } .result-label.critical { background: #F3D5CD; }
+    .result-headline { font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.1 var(--serif); letter-spacing: -.02em; margin-bottom: 14px; text-wrap: balance; }
+    .result-body { color: rgba(23,23,20,.78); max-width: 38em; }
+    .result-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+    .retake-link { background: none; border: 0; min-height: 44px; font: 600 16px var(--sans); color: inherit; text-decoration: underline; cursor: pointer; }
+    .gate-form { display: flex; gap: 10px; margin-top: 24px; } .gate-input { flex: 1; min-height: 52px; padding: 12px 14px; font: 400 17px var(--sans); border: 1.5px solid rgba(23,23,20,.5); border-radius: 10px; background: #fff; color: #171714; }
+    @keyframes up { from { opacity: 0; transform: translateY(18px); } } @keyframes deal { from { opacity: 0; transform: translateY(20px) rotate(2deg); } } @keyframes gone { to { opacity: 0; transform: translateX(-40%) rotate(-10deg); } }
+    @media (max-width: 860px) { .q-hero { grid-template-columns: minmax(0, 1fr); } .q-deck { height: 62vw; } .q-deck .wide { --w: min(74vw, 460px); } .gate-form { flex-direction: column; } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-  <div class="bg-glow"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Progress bar — shown during quiz -->
-  <div class="progress-bar-wrap" id="progressBarWrap" style="visibility:hidden; height:3px;">
-    <div class="progress-bar-fill" id="progressBarFill"></div>
-  </div>
+  <header class="site-nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <a class="btn cta" href="/#tools">See the tools</a>
+      <nav id="navLinks" aria-label="Main">
+        <a href="/onboarding-nudges">Onboarding Nudges</a>
+        <a href="/between-two-minds">Between Two Minds</a>
+        <a href="/quiz" aria-current="page">Onboarding Score</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Nav -->
-  <nav>
-    <a href="https://www.halpcraft.com" class="nav-logo">
-      <img src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" />
-    </a>
-  </nav>
-
-  <main>
+  <main class="on-sage quiz" id="main" data-ribbon="r">
+  <div class="progress-bar-wrap" id="progressBarWrap" style="visibility:hidden"><div class="progress-bar-fill" id="progressBarFill"></div></div>
+  <div class="wrap">
 
     <!-- ═══ HERO ═══ -->
-    <section class="hero" id="heroSection">
-
-      <div class="hero-ornament" style="animation: fadeUp 0.5s ease 0.05s both;">
-        <div class="hero-ornament-line"></div>
-        <span class="hero-eyebrow">The Onboarding Score · 60 Seconds</span>
-        <div class="hero-ornament-line"></div>
+    <section class="q-hero" id="heroSection">
+      <div>
+        <h1>How good is your onboarding, <em>really?</em></h1>
+        <p class="lead">Most managers think they&rsquo;re doing fine. Answer 5 honest questions and find out where the gaps are.</p>
+        <button class="btn hero-start-btn" type="button" onclick="startQuiz()">Take the quiz</button>
+        <p class="q-note">Free. 5 questions, under 60 seconds.</p>
       </div>
-
-      <h1>How good is your<br/>onboarding,<br/><em>really?</em></h1>
-
-      <p class="hero-sub">
-        Most managers think they're doing fine.<br/>
-        Answer 5 honest questions and find out where the gaps are.
-      </p>
-
-      <div class="hero-cta-group">
-        <button class="hero-start-btn" onclick="startQuiz()">
-          Take the quiz
-          <span class="btn-arrow">→</span>
-        </button>
-        <div class="hero-trust">
-          <span>Free</span>
-          <div class="hero-trust-dot"></div>
-          <span>5 questions</span>
-          <div class="hero-trust-dot"></div>
-          <span>Under 60 seconds</span>
-        </div>
+      <div class="q-deck" aria-hidden="true">
+        <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You’re doing better than most, but there are gaps.</h3></div></div>
+        <div class="card wide"><div class="face ask"><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>In their first week, did you have a 1:1 with no agenda, just to check how they were feeling?</h3><div class="yn"><span>Yes</span><span>No</span></div></div></div>
       </div>
-
-      <div class="hero-dots">
-        <div class="hero-dot"></div>
-        <div class="hero-dot"></div>
-        <div class="hero-dot"></div>
-        <div class="hero-dot"></div>
-        <div class="hero-dot"></div>
-      </div>
-
     </section>
 
     <!-- ═══ QUIZ ═══ -->
@@ -531,11 +114,12 @@
       <div class="result-inner">
         <div class="result-card">
           <div class="result-headline">Your score is ready.</div>
-          <div class="result-rule"></div>
+          
           <div class="result-body">Enter your email and we'll show your full breakdown, plus send you one free nudge from the programme so you can feel how it works.</div>
           <form class="gate-form" id="gateForm" novalidate>
+            <label class="sr" for="gateEmail">Your email address</label>
             <input type="email" class="gate-input" id="gateEmail" placeholder="you@company.com" required />
-            <button type="submit" class="gate-btn" id="gateBtn">Show my score</button>
+            <button type="submit" class="btn gate-btn" id="gateBtn">Show my score</button>
           </form>
         </div>
       </div>
@@ -555,12 +139,12 @@
         <div class="result-card">
           <div class="result-label" id="resultLabel"></div>
           <div class="result-headline" id="resultHeadline"></div>
-          <div class="result-rule"></div>
+          
           <div class="result-body" id="resultBody"></div>
         </div>
 
         <div class="result-ctas">
-          <a href="/onboarding-nudges#pricing" class="cta-primary">See how Onboarding Nudges helps →</a>
+          <a href="/onboarding-nudges#pricing" class="btn cta-primary">See how Onboarding Nudges helps</a>
           <div class="cta-secondary"><a href="https://www.halpcraft.com">Learn more at halpcraft.com</a></div>
           <button class="retake-link" onclick="retake()">Retake the quiz</button>
         </div>
@@ -568,14 +152,20 @@
       </div>
     </section>
 
+  </div>
   </main>
 
-  <footer>
-    <div class="footer-text">
-      <a href="https://www.halpcraft.com">HalpCraft</a> · Better leaders, better workplaces.
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
   </footer>
 
+  <script src="/js/site.js" defer></script>
   <script>
     const questions = [
       "Before your last new hire started, did you personally confirm their equipment and logins were ready?",

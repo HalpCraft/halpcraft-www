@@ -34,14 +34,14 @@
     .index .wrap { display: flex; gap: 8px 26px; }
     .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
     .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
-    .indev { z-index: 3; } .indev .wrap { display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline; padding-block: 34px; } .indev .kicker { margin: 0; }
     .tool { --deal: 30; } .try .split { align-items: center; } .try .free-form { margin-top: 0; }
+    #btm { z-index: 2; margin-top: calc(-1 * var(--round)); } #btm .kicker { margin-bottom: 10px; }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
     .founder h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); margin-bottom: 22px; }
     .founder p { max-width: 34em; margin-bottom: 18px; color: var(--ink-soft); }
-    .coast { position: relative; z-index: 3; min-height: 86svh; display: flex; align-items: flex-end; color: #fff; background: #171714; border-radius: var(--round) var(--round) 0 0; margin-top: calc(-1 * var(--round)); overflow: clip; }
+    .coast { position: relative; z-index: 3; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; background: #171714; border-radius: var(--round) var(--round) 0 0; margin-top: -100svh; overflow: clip; }
     .coast img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .coast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,15,13,.92), rgba(15,15,13,.55) 45%, rgba(15,15,13,.12)); }
     .coast .wrap { position: relative; z-index: 1; padding-block: 60px 72px; }
@@ -54,6 +54,7 @@
       .index { display: none; }
       .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
+    @media (prefers-reduced-motion: reduce) { .coast { margin-top: calc(-1 * var(--round)); } }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -77,6 +78,8 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="bust" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path fill="rgba(23,23,20,.36)" d="M100 30C128 30 146 52 146 84C146 113 132 137 116 147L116 162C150 168 186 182 196 220L4 220C14 182 50 168 84 162L84 147C68 137 54 113 54 84C54 52 72 30 100 30Z"/><path fill="rgba(251,249,244,.08)" d="M100 38C122 38 136 56 136 82C122 60 104 52 84 54C88 44 94 38 100 38Z"/></symbol>
     <symbol id="m-mind" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><ellipse cx="88" cy="86" rx="64" ry="70"/><ellipse cx="112" cy="86" rx="64" ry="70"/></symbol>
+    <symbol id="m-back" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path d="M168 104A70 74 0 1 0 150 150M160 138L150 152L136 146"/></symbol>
+    <symbol id="m-free" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path d="M20 120C40 40 90 18 120 40C150 62 120 110 92 100C64 90 92 30 150 30C176 30 186 52 182 70"/></symbol>
   </defs></svg>
 
   <main id="main">
@@ -177,6 +180,30 @@
       </div>
     </section>
 
+    <!-- In development: the same pinned deck as the tools above -->
+    <section class="tool rev" id="btm">
+      <div class="stage on-ink" data-ribbon="r">
+        <div class="wrap">
+          <div class="deck" aria-hidden="true">
+            <div class="card tall"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
+            <div class="card tall"><div class="bk bk--back"><q>What worked, and what comes next.</q><b style="font-size:15.5cqw">Look Back</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-back"/></svg><span class="bk-foot"><i>Productive reflection</i><span><span>Book two</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
+            <div class="card tall"><div class="bk bk--free"><q>No questions. Just you and the page.</q><b style="font-size:12.6cqw">Blank Pages</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-free"/></svg><span class="bk-foot"><i>Free write</i><span><span>Book three</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
+          </div>
+          <div class="info">
+            <p class="kicker">In development</p>
+            <h2>Between Two Minds</h2>
+            <p class="tag">A private online journal in three books.</p>
+            <ol class="beats">
+              <li class="on"><button type="button">Two Minds</button><div><p>For self-doubt. Write down what the voice in your head is saying, then answer it.</p></div></li>
+              <li><button type="button">Look Back</button><div><p>For something that happened, at work or at home. Write what worked, what you&rsquo;d change and one next step.</p></div></li>
+              <li><button type="button">Blank Pages</button><div><p>For anything else. There are no questions, unless you want one to get started.</p></div></li>
+            </ol>
+            <div class="go"><a class="btn" href="/between-two-minds">Take a look</a><span>Free while in development</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Close -->
     <section class="coast photo">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
@@ -187,13 +214,6 @@
       </div>
     </section>
 
-    <!-- In development -->
-    <section class="indev on-ink" id="btm">
-      <div class="wrap">
-        <p class="kicker">In development</p>
-        <p>Between Two Minds is a private online journal. It&rsquo;s free while in development. <a class="link" href="/between-two-minds">Take a look</a></p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-foot">

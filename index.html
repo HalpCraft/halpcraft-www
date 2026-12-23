@@ -35,7 +35,7 @@
     .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
     .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
     .indev { z-index: 3; } .indev .wrap { display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline; padding-block: 34px; } .indev .kicker { margin: 0; }
-    .tool { --deal: 30; } .try { display: flex; align-items: center; } .try .split { align-items: center; } .try .free-form { margin-top: 0; }
+    .tool { --deal: 30; } .try .split { align-items: center; } .try .free-form { margin-top: 0; }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
@@ -87,7 +87,7 @@
         <div>
           <h1>Calendar reminders that help you look after <em>a new hire.</em></h1>
           <p class="lead">Onboarding Nudges puts ten reminders in your calendar over their first 150 days. Each one links to a short guide on what to do and what to say. $49 NZD per new hire, paid once.</p>
-          <div class="actions"><a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a><a class="btn btn--line" href="#free-nudge">Try one free</a></div>
+          <div class="actions"><a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a><a class="link" href="#free-nudge">Try one free</a></div>
         </div>
         <div class="fan" aria-hidden="true">
           <div class="card wide"><div class="face score"><small>The Onboarding Score</small><h3>How good is your onboarding, really?</h3><small>Free. 5 questions, under 60 seconds.</small></div></div>
@@ -119,25 +119,6 @@
           </div>
         </div>
         <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges" aria-current="true">Onboarding Nudges</a><a href="#score">Onboarding Score</a></div></nav>
-      </div>
-    </section>
-    <section class="sec cover on-paper try" id="free-nudge" data-ribbon="r">
-      <div class="wrap split">
-        <div>
-          <h2 class="sec-title">Try one free.</h2>
-          <p class="sec-lead">Give us your email and we&rsquo;ll send you one real reminder. It goes in your calendar for 9am tomorrow and links to a short guide.</p>
-        </div>
-        <div class="free">
-            <form class="free-form" data-free-nudge novalidate>
-              <label for="freeEmail" class="sr">Email address</label>
-              <input type="email" id="freeEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
-              <button class="btn" type="submit">Send me one</button>
-            </form>
-            <p class="fine" data-note>One email, and that&rsquo;s it.</p>
-            <p class="ok" data-ok role="status" hidden>Sent. Check your inbox for the calendar file.</p>
-            <p class="err" data-err role="alert" hidden>That didn&rsquo;t send. Email hello@halpcraft.com and we&rsquo;ll send it to you.</p>
-            <p class="fine"><a class="link" href="https://app.halpcraft.com/sample">Or read the guide now</a></p>
-        </div>
       </div>
     </section>
     <section class="tool" id="score">
@@ -176,13 +157,33 @@
       </div>
     </section>
 
+    <section class="sec on-sheet try" id="free-nudge" data-ribbon="r">
+      <div class="wrap split">
+        <div>
+          <h2 class="sec-title">Not sure yet?</h2>
+          <p class="sec-lead">We can send you a sample reminder. It goes in your calendar for 9am tomorrow and links to one part of the Day 12 guide.</p>
+        </div>
+        <div class="free">
+            <form class="free-form" data-free-nudge novalidate>
+              <label for="freeEmail" class="sr">Email address</label>
+              <input type="email" id="freeEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
+              <button class="btn" type="submit">Send me one</button>
+            </form>
+            <p class="fine" data-note>One email, and that&rsquo;s it.</p>
+            <p class="ok" data-ok role="status" hidden>Sent. Check your inbox for the calendar file.</p>
+            <p class="err" data-err role="alert" hidden>That didn&rsquo;t send. Email hello@halpcraft.com and we&rsquo;ll send it to you.</p>
+            <p class="fine"><a class="link" href="https://app.halpcraft.com/sample">Or read the guide now</a></p>
+        </div>
+      </div>
+    </section>
+
     <!-- Close -->
     <section class="coast photo">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
       <div class="wrap">
-        <h2>Try one before you buy.</h2>
-        <p>We&rsquo;ll put one reminder in your calendar for 9am tomorrow.</p>
-        <a class="btn" href="#free-nudge">Try one free</a>
+        <h2>Got a new hire starting soon?</h2>
+        <p>Ten reminders for their first 150 days. $49 NZD, paid once.</p>
+        <a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
       </div>
     </section>
 

@@ -25,8 +25,8 @@
       <a class="btn cta" href="mailto:hello@halpcraft.com">Get help</a>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -38,41 +38,40 @@
     <!-- ── STEP 1: Setup form ── -->
     <div id="step1">
       <div class="confirm-badge" id="confirmBadge">Purchase confirmed</div>
-      <h1 class="page-headline">Let's set up your new hire's onboarding.</h1>
-      <p class="page-sub">Fill in the details below and we'll send your personalised nudge calendar straight to your inbox.</p>
+      <h1 class="page-headline">Tell us about your new hire.</h1>
+      <p class="page-sub">We'll use this to work out your ten dates, then email you the calendar file.</p>
 
       <form id="setupForm" novalidate>
         <div class="form-field">
-          <label class="form-label" for="managerName">Your Name</label>
+          <label class="form-label" for="managerName">Your name</label>
           <input class="form-input" type="text" id="managerName" name="managerName" placeholder="Jane Smith" required />
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="managerEmail">Your Email</label>
+          <label class="form-label" for="managerEmail">Your email</label>
           <p class="form-sublabel">We'll send your calendar file here</p>
           <input class="form-input" type="email" id="managerEmail" name="managerEmail" placeholder="jane@company.com" required />
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="employeeName">New Hire's Name</label>
-          <p class="form-sublabel">The person you're onboarding</p>
+          <label class="form-label" for="employeeName">New hire's name</label>
           <input class="form-input" type="text" id="employeeName" name="employeeName" placeholder="Alex Johnson" required />
         </div>
 
         <div class="form-row">
           <div class="form-field">
-            <label class="form-label" for="startDate">Their Start Date</label>
+            <label class="form-label" for="startDate">Their start date</label>
             <input class="form-input" type="date" id="startDate" name="startDate" required />
           </div>
           <div class="form-field">
-            <label class="form-label" for="startTime">Nudge Time</label>
-            <p class="form-sublabel">When nudges appear in your calendar</p>
+            <label class="form-label" for="startTime">Reminder time</label>
+            <p class="form-sublabel">When they appear in your calendar</p>
             <input class="form-input" type="time" id="startTime" name="startTime" value="09:00" />
           </div>
         </div>
 
         <div class="form-field">
-          <label class="form-label" for="workPattern">Work Pattern</label>
+          <label class="form-label" for="workPattern">Work pattern</label>
           <select class="form-select" id="workPattern" name="workPattern" required>
             <option value="">Select a work pattern</option>
             <option value="Standard (Mon–Fri)">Standard (Mon–Fri)</option>
@@ -80,36 +79,36 @@
           </select>
         </div>
 
-        <button type="submit" class="btn-primary" id="submitBtn">Generate My Calendar</button>
+        <button type="submit" class="btn-primary" id="submitBtn">Send my calendar file</button>
         <div class="error-msg" id="errorMsg"></div>
       </form>
     </div>
 
     <!-- ── STEP 2: Confirmation ── -->
     <div id="step2" class="step-hidden">
-      <div class="confirm-badge">You're all set</div>
-      <h1 class="page-headline">Your nudges are on their way.</h1>
-      <p class="page-sub">Check your inbox. Your personalised calendar file will arrive within a few minutes.</p>
+      <div class="confirm-badge">Done</div>
+      <h1 class="page-headline">Check your email.</h1>
+      <p class="page-sub">Your calendar file should arrive in a few minutes. You can also download it here.</p>
 
-      <a href="#" class="btn-download" id="downloadBtn">Download Calendar Now</a>
-      <p class="compat-note">The calendar file works with Google Calendar, Outlook, and Apple Calendar.</p>
+      <a href="#" class="btn-download" id="downloadBtn">Download calendar file</a>
+      <p class="compat-note">It works with Google Calendar, Outlook and Apple Calendar.</p>
 
       <div class="divider-line"></div>
 
       <div class="how-section">
-        <div class="section-label">How It Works</div>
+        <div class="section-label">What to do next</div>
         <div class="steps-list">
           <div class="step-item">
             <div class="step-num">1</div>
-            <div class="step-text">Open the .ics file from your email or click the button above.</div>
+            <div class="step-text">Open the calendar file from your email, or use the button above.</div>
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
-            <div class="step-text">Your calendar app asks to import, so tap yes. All 10 nudges land instantly.</div>
+            <div class="step-text">Say yes when your calendar asks to add the events. All ten go in at once.</div>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
-            <div class="step-text">On each nudge day, open the calendar event, click the link, and read your action guide.</div>
+            <div class="step-text">When a reminder comes up, open it and follow the link to the guide.</div>
           </div>
         </div>
       </div>
@@ -117,9 +116,9 @@
       <div class="divider-line"></div>
 
       <div class="next-hire">
-        <div class="next-hire-title">Onboarding another person?</div>
-        <p class="next-hire-body">Each new hire is a separate programme. Visit halpcraft.com to get started.</p>
-        <a href="https://www.halpcraft.com" class="btn-secondary">Visit halpcraft.com</a>
+        <div class="next-hire-title">Got another new hire?</div>
+        <p class="next-hire-body">You buy Onboarding Nudges once for each person.</p>
+        <a href="https://www.halpcraft.com/onboarding-nudges#pricing" class="btn-secondary">See prices</a>
       </div>
     </div>
 
@@ -129,8 +128,8 @@
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
@@ -198,7 +197,7 @@
 
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Generate My Calendar';
+        btn.textContent = 'Send my calendar file';
         showError(err.message);
       }
     });

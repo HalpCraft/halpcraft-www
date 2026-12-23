@@ -25,8 +25,8 @@
       <a class="btn cta" href="mailto:hello@halpcraft.com">Get help</a>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -38,7 +38,7 @@
     <!-- ── STEP 1: Code entry ── -->
     <div id="step1">
       <h1 class="page-headline">Enter your setup code.</h1>
-      <p class="page-sub">Your code was sent by the person who purchased HalpCraft Onboarding Nudges for your team.</p>
+      <p class="page-sub">It came from the person who bought Onboarding Nudges for your team. You'll get ten calendar reminders to help you with your new hire.</p>
 
       <div class="code-input-wrap">
         <input
@@ -52,13 +52,13 @@
           spellcheck="false"
         />
       </div>
-      <button class="btn-primary" id="verifyBtn" onclick="verifyCode()">Verify Code</button>
+      <button class="btn-primary" id="verifyBtn" onclick="verifyCode()">Check code</button>
       <div class="error-msg" id="step1Error"></div>
     </div>
 
     <!-- ── STEP 2: Setup form ── -->
     <div id="step2" class="step-hidden" style="text-align:left;">
-      <h1 class="page-headline">Code accepted. Let's set up your new hire.</h1>
+      <h1 class="page-headline">Your code works. Tell us about your new hire.</h1>
 
       <form id="redeemForm" novalidate>
         <div class="form-field">
@@ -70,11 +70,11 @@
           <input class="form-input" type="email" id="managerEmail" name="managerEmail" placeholder="jane@company.com" required />
         </div>
         <div class="form-field">
-          <label class="form-label" for="employeeName">Employee name <span class="form-label-hint">(the person you're onboarding)</span></label>
+          <label class="form-label" for="employeeName">New hire's name</label>
           <input class="form-input" type="text" id="employeeName" name="employeeName" placeholder="Alex Johnson" required />
         </div>
         <div class="form-field">
-          <label class="form-label" for="startDate">Employee start date</label>
+          <label class="form-label" for="startDate">Their start date</label>
           <input class="form-input" type="date" id="startDate" name="startDate" required />
         </div>
         <div class="form-field">
@@ -85,25 +85,25 @@
           </select>
         </div>
         <div class="form-field">
-          <label class="form-label" for="startTime">Preferred nudge time <span class="form-label-hint">(when nudges appear in your calendar)</span></label>
+          <label class="form-label" for="startTime">Reminder time <span class="form-label-hint">(when they appear in your calendar)</span></label>
           <input class="form-input" type="time" id="startTime" name="startTime" value="09:00" />
         </div>
-        <button type="submit" class="btn-primary" id="redeemBtn">Generate My Calendar</button>
+        <button type="submit" class="btn-primary" id="redeemBtn">Send my calendar file</button>
         <div class="error-msg" id="step2Error"></div>
       </form>
     </div>
 
     <!-- ── STEP 3: Confirmation ── -->
     <div id="step3" class="step-hidden">
-      <div class="confirm-badge">You're all set</div>
-      <h1 class="page-headline">Your nudges are on their way.</h1>
-      <p class="page-sub">Check your inbox. Your calendar file will arrive within a few minutes. Open the .ics file attachment and all 10 nudges will import into your calendar automatically.</p>
+      <div class="confirm-badge">Done</div>
+      <h1 class="page-headline">Check your email.</h1>
+      <p class="page-sub">Your calendar file should arrive in a few minutes. Open the attachment and all ten reminders will go into your calendar.</p>
 
       <div class="download-box">
-        <div class="download-box-title">Download your calendar file now</div>
-        <a class="btn-download" id="downloadBtn" href="#">Download Calendar Now</a>
+        <div class="download-box-title">Or download it now</div>
+        <a class="btn-download" id="downloadBtn" href="#">Download calendar file</a>
       </div>
-      <p class="small-note">The calendar file works with Google Calendar, Outlook, and Apple Calendar.</p>
+      <p class="small-note">It works with Google Calendar, Outlook and Apple Calendar.</p>
     </div>
 
   </div>
@@ -112,8 +112,8 @@
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
@@ -145,7 +145,7 @@
 
       const btn = document.getElementById('verifyBtn');
       btn.disabled = true;
-      btn.textContent = 'Verifying…';
+      btn.textContent = 'Checking…';
       hideError('step1Error');
 
       try {
@@ -167,7 +167,7 @@
 
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Verify Code';
+        btn.textContent = 'Check code';
         showError('step1Error', err.message);
       }
     }
@@ -190,7 +190,7 @@
       }
 
       btn.disabled = true;
-      btn.textContent = 'Generating…';
+      btn.textContent = 'Sending…';
       hideError('step2Error');
 
       try {
@@ -235,7 +235,7 @@
 
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Generate My Calendar';
+        btn.textContent = 'Send my calendar file';
         showError('step2Error', err.message);
       }
     });

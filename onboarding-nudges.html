@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Onboarding Nudges | HalpCraft</title>
-  <meta name="description" content="HalpCraft Onboarding Nudges: ten research-backed nudges in your calendar across a new hire&rsquo;s first 150 days. $49 NZD per new hire, one-time. Team packs available." />
+  <meta name="description" content="Ten calendar reminders for your new hire's first 150 days, each with a short guide on what to do and what to say. $49 NZD per new hire, paid once." />
   <link rel="canonical" href="https://www.halpcraft.com/onboarding-nudges" />
   <meta name="theme-color" content="#F3EFE7" />
   <meta property="og:type" content="website" />
@@ -33,17 +33,6 @@
     .hero-more { margin-top: 18px; font-size: 16px; }
     .demo-cap { margin-bottom: 14px; font: italic 400 1.15rem/1.3 var(--serif); }
     .stage .info h2 { font-size: clamp(1.7rem, 3.2vw, 3rem); }
-
-    /* ── 01 THE PROBLEM ── */
-    .problem-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
-    .mgr-week { list-style: none; margin-top: clamp(32px, 4vw, 52px); border-top: 1px solid var(--rule); }
-    .mgr-week li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); }
-    .mgr-week b { font: 600 15px var(--sans); color: var(--ink-mute); }
-    .mgr-week span { font: 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink-soft); }
-    .mgr-week li.gone span { color: var(--ink); }
-    .mgr-week li.gone span s { text-decoration-color: var(--azure); text-decoration-thickness: 2px; }
-    #problem .claim { margin-top: 28px; font-size: 1.12rem; color: var(--ink-soft); max-width: 32em; }
-    #problem .claim strong { color: var(--ink); font-weight: 600; }
 
     /* ── 03 THE SEQUENCE: time you can see ── */
     .ruler { position: relative; margin: clamp(56px, 7vw, 96px) 14px 0; height: 96px; }
@@ -149,12 +138,6 @@
     .sample { margin-top: clamp(72px, 9vw, 120px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 104px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--rule); }
     .sample h3 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); line-height: 1.06; }
     .sample .sub { margin-top: 10px; color: var(--ink-soft); max-width: 30em; }
-    .free form { display: flex; margin-top: 22px; max-width: 520px; }
-    .free input { flex: 1; min-width: 0; font: 400 16px var(--sans); padding: 15px 16px; border: 1.5px solid var(--ink); background: #FBF9F4; color: #171714; border-radius: 10px; }
-    .free input:focus { outline: 2px solid var(--azure); outline-offset: 2px; }
-    .free .fine { margin-top: 10px; font-size: 13px; color: var(--ink-mute); }
-    .free .ok { margin-top: 16px; font: 400 1.3rem var(--serif); color: var(--azure); }
-    .free .err { margin-top: 10px; font-size: 14px; color: var(--ink); }
     .or-read {  padding: 4px 0 4px 22px; align-self: end; }
     .or-read .w { font: 600 15px var(--sans); color: var(--ink-mute); }
     .or-read p { margin-top: 10px; color: var(--ink-soft); }
@@ -182,8 +165,6 @@
       .js .ruler .dot { opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .45s cubic-bezier(.3,1.5,.5,1); }
       .js .ruler.is-in .fill { transform: scaleX(1); }
       .js .ruler.is-in .dot { opacity: 1; transform: none; transition-delay: calc(var(--d) * 1.8s); }
-      .js .mgr-week li.gone s { text-decoration-color: transparent; transition: text-decoration-color .5s ease .6s; }
-      .js .mgr-week.is-in li.gone s { text-decoration-color: var(--azure); }
     }
 
 
@@ -191,15 +172,13 @@
     .start-grid { align-items: start; }
     .price strong { white-space: nowrap; }
     .price span { display: inline-block; }
-    .free form { gap: 10px; } .free button { flex: none; }
-    .sec-title + .problem-grid, .receive-grid { margin-top: 0; }
     .receive-grid { margin-top: clamp(40px, 5vw, 72px); }
     .faq summary, .faq-head h2 { font-family: var(--serif); }
     .faq-head h2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); font-weight: 400; } .faq-head { border: 0; padding: 0 0 20px; }
     @media (max-width: 1100px) { .ruler .quiet { display: none; } }
     @media (max-width: 960px) {
-      .hero-grid, .problem-grid, .receive-grid, .moments-grid, .start-grid, .sample, .journey { grid-template-columns: minmax(0, 1fr); }
-      #problem .shot { max-width: 460px; } .cal { position: static; } .faq { columns: 1; }
+      .hero-grid, .receive-grid, .moments-grid, .start-grid, .sample, .journey { grid-template-columns: minmax(0, 1fr); }
+      .cal { position: static; } .faq { columns: 1; }
     }
     @media (max-width: 700px) {
       .ruler { height: 74px; margin-inline: 8px; }
@@ -212,8 +191,7 @@
       .named .nm, .named .bar, .named .go, .named .in { grid-column: 2; } .named .go, .named .in { justify-self: start; margin-top: 6px; }
       .part, .part--locked { grid-template-columns: minmax(0, 1fr); } .part--locked .lockt { justify-self: start; margin-top: 8px; }
       .part .acts--locked li { flex-wrap: wrap; }
-      .mgr-week li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-      .free form { flex-direction: column; } .packs-list li { grid-template-columns: minmax(0, 1fr); } .packs-list .btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
+      .packs-list li { grid-template-columns: minmax(0, 1fr); } .packs-list .btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
       .faq .a { padding-right: 0; }
     }
   </style>
@@ -229,8 +207,8 @@
       <a class="btn cta" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges" aria-current="page">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -240,108 +218,29 @@
 
     <section class="sec on-azure hero" data-ribbon="l">
       <div class="wrap">
-        <h1>Managers don&rsquo;t need more theory. They need the right prompt at the <em>right moment.</em></h1>
+        <h1>Ten calendar reminders for your new hire&rsquo;s <em>first 150 days.</em></h1>
         <div class="hero-grid">
           <div>
-            <p class="lead">HalpCraft Onboarding Nudges helps managers give new hires a better start. It puts ten practical prompts in your calendar at key moments across the first 150 days, each with what to do and the words to use, so good management doesn&rsquo;t get lost in a busy week.</p>
-            <p class="price"><strong>$49 NZD</strong><span>per new hire, one-time.</span><em>Less than the cost of their first day.</em></p>
+            <p class="lead">Each one links to a short guide on what to do and what to say. Most take 10 to 20 minutes.</p>
+            <p class="price"><strong>$49 NZD</strong><span>per new hire, paid once.</span></p>
             <div class="hero-actions">
               <a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
-              <a class="link" href="#how">See how it works</a>
+              <a class="link" href="#sample">Try one free</a>
             </div>
             <p class="hero-more">Hiring a few? <a href="#pricing">Team packs from $39 per hire</a>.</p>
           </div>
           <div>
-            <p class="demo-cap">From checkout to the day it lands</p>
+            <p class="demo-cap">How it works, from checkout to Day 12</p>
             <div class="wt" data-walkthrough aria-label="Animated walkthrough: buying, setting up and receiving Onboarding Nudges"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec on-paper" id="problem" data-ribbon="r">
-      <div class="wrap">
-        <p class="kicker">The problem</p>
-        <div class="problem-grid">
-          <div>
-            <h2 class="sec-title" id="problemTitle">Most managers know what a good start looks like.</h2>
-            <ul class="mgr-week" data-motion aria-label="A manager's week">
-              <li><b>Monday</b><span>Rosters, and a supplier who won&rsquo;t call back.</span></li>
-              <li><b>Tuesday</b><span>The inbox.</span></li>
-              <li><b>Wednesday</b><span>Three things due by Friday.</span></li>
-              <li class="gone"><b>Thursday</b><span><s>Check in with the new starter.</s></span></li>
-            </ul>
-            <p class="claim"><strong>The problem is remembering it on the right Tuesday.</strong> The conversations that make a new start work are small, and they&rsquo;re the easiest thing in the week to let slip.</p>
-          </div>
-          <figure class="shot">
-            <div class="frame"><img src="/images/home/mid-week-1200.jpg" srcset="/images/home/mid-week-800.jpg 800w, /images/home/mid-week-1200.jpg 1200w" sizes="(max-width: 960px) 100vw, 40vw" width="1200" height="1500" loading="lazy" decoding="async" alt="A laptop open on a wooden café table beside a small blue coffee, with a large mural of Albert Einstein on the wall behind." /></div>
-            <figcaption>Mid-week, inbox open</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="tool" id="how" style="--n:4">
-      <div class="stage on-sage" data-ribbon="l">
-        <div class="wrap">
-          <div class="deck" aria-hidden="true">
-            <div class="card wide"><div class="face "><small>Checkout by Stripe</small><h3 style="margin-top:.3em">One new hire, paid once</h3><b style="font:400 4.6em/1 var(--serif);color:var(--azure);margin-top:auto">$49 NZD</b><small>One-time. Nothing renews.</small></div></div>
-            <div class="card wide"><div class="face "><small>Example</small><h3 style="margin-top:.3em">Who’s starting, and when?</h3><div class="flds"><span><small>New hire’s name</small>Aroha Tane</span><span><small>Start date</small>19 October 2026</span><span><small>Work pattern</small>Standard, Mon to Fri</span><span><small>Nudges land at</small>9:00 am</span></div></div></div>
-            <div class="card wide"><div class="face "><small>From HalpCraft</small><h3 style="margin-top:.3em">Your Onboarding Nudges calendar is ready</h3><div class="file"><b>.ics</b><span>Ten nudges, one file<br><small>Google Calendar, Outlook or Apple Calendar</small></span></div></div></div>
-            <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
-          </div>
-          <div class="info">
-            <h2>Set up once. Then it turns up on its own.</h2>
-            <p class="tag">About two minutes of setup. Nothing to log in to, and nothing to remember.</p>
-            <ol class="beats">
-              <li class="on"><button type="button">Buy</button><div><p>$49 NZD for one new hire, or a Team pack for several. Checkout by Stripe.</p></div></li>
-              <li><button type="button">Tell us who and when</button><div><p>Your new hire&rsquo;s name, their start date, standard or shift pattern, and the time you&rsquo;d like nudges to land.</p></div></li>
-              <li><button type="button">Import one file</button><div><p>The calendar file arrives by email. Open it once and all ten nudges are in place. Shift workers can adjust any date first, and standard schedules skip weekends.</p></div></li>
-              <li><button type="button">Get on with your week</button><div><p>Each nudge turns up when it&rsquo;s due, with a reminder 15 minutes before.</p></div></li>
-            </ol>
-            
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec on-ink cover" id="sequence" data-ribbon="r">
-      <div class="wrap">
-        <p class="kicker">The 150-day journey</p>
-        <h2 class="sec-title" id="seqTitle">Ten moments, weighted to the start.</h2>
-        <p class="sec-lead">Most of the weight sits early, when a new start is decided. Then the nudges spread out, the way the relationship does.</p>
-        <div class="ruler" data-motion aria-hidden="true"><span class="axis"></span><span class="fill"></span><span class="quiet" style="left:10.19%">five in the first 25 days</span><span class="quiet" style="left:64.97%">five more to Day 150</span><span class="dot" style="left:0.0%;--d:0.00">1</span><span class="dot" style="left:4.46%;--d:0.04">2</span><span class="dot" style="left:7.64%;--d:0.08">3</span><span class="dot here" style="left:12.1%;--d:0.12">4</span><span class="dot" style="left:20.38%;--d:0.20">5</span><span class="dot lock" style="left:29.94%;--d:0.30"></span><span class="dot lock" style="left:55.41%;--d:0.55"></span><span class="dot lock" style="left:68.15%;--d:0.68"></span><span class="dot lock" style="left:84.08%;--d:0.84"></span><span class="dot lock" style="left:100.0%;--d:1.00"></span><span class="dot mail" style="left:42.68%;--d:0.43"></span><span class="tick first" style="left:0">Week before</span><span class="tick mid" style="left:23.57%">Month 1</span><span class="tick mid" style="left:42.68%">Month 2</span><span class="tick mid" style="left:61.78%">Month 3</span><span class="tick mid" style="left:80.89%">Month 4</span><span class="tick last" style="left:100%">Day 150</span></div>
-        <p class="ruler-key" aria-hidden="true"><span><i></i>A nudge in your calendar</span><span><i class="m"></i>Day 60 check-in email</span></p>
-        <div class="journey">
-          <div class="phase">
-            <p class="phase-name">The first 25 days<small>Nudges 1 to 5</small></p>
-            <ol class="named" aria-label="The first five nudges">
-              <li><span class="when">One week before</span><span class="no">01</span><span class="nm">The Team Signal</span></li>
-              <li><span class="when">Day 1</span><span class="no">02</span><span class="nm">The Belonging Ritual</span></li>
-              <li><span class="when">End of week 1</span><span class="no">03</span><span class="nm">Clarity &amp; Connection Check</span></li>
-              <li class="open"><span class="when">Day 12</span><span class="no">04</span><span class="nm">The Pace Setter</span><a class="go" href="#receive">Opened below</a></li>
-              <li><span class="when">Day 25</span><span class="no">05</span><span class="nm">The Ethos Guard</span></li>
-            </ol>
-          </div>
-          <div class="phase">
-            <p class="phase-name">Months 2 to 5<small>Nudges 6 to 10</small></p>
-            <ol class="named named--locked" aria-label="Nudges six to ten, included in the programme">
-              <li><span class="when">Month 2</span><span class="no">06</span><span class="bar" aria-hidden="true"></span><span class="in">In the programme</span></li>
-              <li><span class="when">Month 3</span><span class="no">07</span><span class="bar" aria-hidden="true"></span><span class="in">In the programme</span></li>
-              <li><span class="when">Month 4</span><span class="no">08</span><span class="bar" aria-hidden="true"></span><span class="in">In the programme</span></li>
-              <li><span class="when">Month 5</span><span class="no">09</span><span class="bar" aria-hidden="true"></span><span class="in">In the programme</span></li>
-              <li><span class="when">Month 5</span><span class="no">10</span><span class="bar" aria-hidden="true"></span><span class="in">In the programme</span></li>
-            </ol>
-          </div>
-        </div>
-        <p class="seq-foot">The full sequence, with every date and every guide, arrives with your calendar. Most nudges take 10 to 20 minutes.</p>
-      </div>
-    </section>
-
     <section class="sec on-paper" id="receive" data-ribbon="l">
       <div class="wrap">
-        <p class="kicker">One nudge, opened</p>
-        <h2 class="sec-title" id="receiveTitle">One calendar block. One short guide. Ten minutes.</h2>
+                <h2 class="sec-title" id="receiveTitle">See the Day 12 reminder.</h2>
+        <p class="sec-lead">Two weeks in, it&rsquo;s easy to get busy and forget to ask how your new hire is going. This is what comes up in your calendar.</p>
         <div class="receive-grid">
           <div class="cal">
             <article class="slip" aria-label="Nudge 4 as it appears in your calendar">
@@ -351,11 +250,11 @@
               <div class="slip-foot"><span>Read your full action guide</span><span>10 min</span></div>
             </article>
             <p class="alert"><b>In 15 minutes</b>Nudge 4 of 10: The Pace Setter</p>
-            <p class="cap">This is Day 12, exactly as it lands. One tap opens the guide.</p>
+            <p class="cap">This is how it looks in your calendar. Tap it to open the guide.</p>
           </div>
           <div class="gbook">
             <div class="guide-head"><h3>Inside the guide</h3><p>Day 12 &middot; The Pace Setter</p></div>
-            <div class="part part--locked"><div><h4>Why this moment matters</h4><p>Why Day 12 is the moment, in plain words.</p></div><span class="lockt">In the full guide</span></div>
+            <div class="part part--locked"><div><h4>Why this moment matters</h4><p>What&rsquo;s usually going on for a new hire at Day 12.</p></div><span class="lockt">In the full guide</span></div>
             <div class="part"><div><h4>What to do &middot; 3 actions, 10 minutes</h4>
               <ul class="acts">
                 <li><b>The Hidden Question.</b> Ask one person, word for word:</li>
@@ -367,35 +266,33 @@
                 <li><b>The Progress Anchor</b><span class="lockt">In the full guide</span></li>
               </ul>
             </div></div>
-            <div class="part part--locked"><div><h4>What the research says</h4><p>The research anchor for the moment, with its sources named.</p></div><span class="lockt">In the full guide</span></div>
-            <div class="part part--locked"><div><h4>Why you&rsquo;re doing this</h4><p>The leadership reason behind the moment.</p></div><span class="lockt">In the full guide</span></div>
-            <p class="gbook-foot"><a class="link" href="https://app.halpcraft.com/sample">Read the free sample of this nudge</a></p>
+            <div class="part part--locked"><div><h4>What the research says</h4><p>The research behind it, with sources named.</p></div><span class="lockt">In the full guide</span></div>
+            <div class="part part--locked"><div><h4>Why you&rsquo;re doing this</h4><p>Why it&rsquo;s worth ten minutes of your week.</p></div><span class="lockt">In the full guide</span></div>
+            <p class="gbook-foot"><a class="link" href="https://app.halpcraft.com/sample">Read a free sample of this guide</a></p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec on-sheet moments" id="why" data-ribbon="r">
-      <div class="wrap">
-        <p class="kicker">What&rsquo;s inside the programme</p>
-        <div class="moments-grid">
-          <div>
-            <h2 class="display" id="whyTitle">Good onboarding isn&rsquo;t one big event.<span class="l2">It&rsquo;s a handful of small moments.</span></h2>
-            <p class="signline">Helping good leaders do the job a little better.</p>
+    <section class="tool" id="how" style="--n:4">
+      <div class="stage on-sage" data-ribbon="l">
+        <div class="wrap">
+          <div class="deck" aria-hidden="true">
+            <div class="card wide"><div class="face "><small>Checkout by Stripe</small><h3 style="margin-top:.3em">One new hire, paid once</h3><b style="font:400 4.6em/1 var(--serif);color:var(--azure);margin-top:auto">$49 NZD</b><small>One-time. Nothing renews.</small></div></div>
+            <div class="card wide"><div class="face "><small>Example</small><h3 style="margin-top:.3em">Who’s starting, and when?</h3><div class="flds"><span><small>New hire’s name</small>Aroha Tane</span><span><small>Start date</small>19 October 2026</span><span><small>Work pattern</small>Standard, Mon to Fri</span><span><small>Reminder time</small>9:00 am</span></div></div></div>
+            <div class="card wide"><div class="face "><small>From HalpCraft</small><h3 style="margin-top:.3em">Your Onboarding Nudges calendar is ready</h3><div class="file"><b>.ics</b><span>Ten reminders, one file<br><small>Google Calendar, Outlook or Apple Calendar</small></span></div></div></div>
+            <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
           </div>
-          <div>
-            <p class="inside-cap">Every one of the ten nudges includes</p>
-            <ol class="principles">
-              <li><h3>Why this moment matters</h3><p>What&rsquo;s going on for your new hire at this point, in plain words.</p></li>
-              <li><h3>What to do, and the words to use</h3><p>Three or four small actions, with the exact words where they help.</p></li>
-              <li><h3>A research anchor</h3><p>The evidence behind the moment, with its sources named.</p></li>
-              <li><h3>Why you&rsquo;re doing this</h3><p>The leadership reason, so it never feels like a box to tick.</p></li>
+          <div class="info">
+            <h2>How to set it up</h2>
+            <p class="tag">It takes about two minutes, and there&rsquo;s no app or login.</p>
+            <ol class="beats">
+              <li><b>Buy</b><div><p>$49 NZD for one new hire, or a Team pack for several. Checkout by Stripe.</p></div></li>
+              <li><b>Tell us who and when</b><div><p>Your new hire&rsquo;s name, their start date, standard or shift pattern, and what time you want the reminders.</p></div></li>
+              <li><b>Import one file</b><div><p>We email you a calendar file. Open it once and all ten reminders are in your calendar. They skip weekends, or you can move the dates to suit shifts.</p></div></li>
+              <li><b>Follow each one when it comes up</b><div><p>Your calendar alerts you 15 minutes before each one.</p></div></li>
             </ol>
-            <ul class="around" aria-label="Around the nudges">
-              <li><b>Straight away</b><span>One email with one calendar file. Nothing else to set up.</span></li>
-              <li><b>Around Day 60</b><span>A short check-in email with one thing to tell your new hire.</span></li>
-              <li><b>Never</b><span>An app to check, a login, or anything sent to your new hire.</span></li>
-            </ul>
+            
           </div>
         </div>
       </div>
@@ -403,15 +300,14 @@
 
     <section class="sec on-azure" id="pricing" data-ribbon="l">
       <div class="wrap">
-        <p class="kicker">Start small</p>
-        <h2 class="sec-title" id="startTitle">Start with one new hire.</h2>
+                <h2 class="sec-title" id="startTitle">What it costs</h2>
         <div class="start-grid">
           <div class="one">
             <p class="big">$49<small>NZD</small></p>
-            <p class="per">One new hire, one-time. Less than the cost of their first day.</p>
+            <p class="per">For one new hire, paid once.</p>
             <div class="hero-actions">
               <a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
-              <a class="link" href="#sample">See a sample</a>
+              <a class="link" href="#sample">Try one free</a>
             </div>
           </div>
           <div>
@@ -420,28 +316,84 @@
               <li><h3>Team 10 <span>$390 NZD</span></h3><p>Ten new hires, $39 each. Ten setup codes by email.</p><a class="btn btn--line" href="https://buy.stripe.com/aFacMYgaA7KA3La45i0Ba0e">Buy Team 10</a></li>
             </ul>
             <p class="packs-foot">Bought a Team pack? Each manager enters their code at <a href="/redeem">halpcraft.com/redeem</a>. Codes are valid for 12 months.</p>
-            <p class="packs-foot">Prices in New Zealand dollars. Secure payment by Stripe. Nothing renews. Questions about a refund? Email <a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a> and we&rsquo;ll work it out with you. Placing candidates? <a href="/agency">Agency programme</a>.</p>
+            <p class="packs-foot">Prices in New Zealand dollars. Secure payment by Stripe. Nothing renews. Questions about a refund? Email <a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a> and we&rsquo;ll work it out with you. Recruiting for someone else? <a href="/agency">See the agency page</a>.</p>
           </div>
         </div>
 
         <div class="sample" id="sample">
           <div class="free">
-            <h3>Not sure yet? Try one nudge, free.</h3>
-            <p class="sub">One real nudge in your calendar tomorrow at 9am, so you can feel how it lands.</p>
-            <form id="freeNudgeForm" novalidate>
+            <h3>Try one free.</h3>
+            <p class="sub">Give us your email and we&rsquo;ll send you one real reminder. It goes in your calendar for 9am tomorrow and links to a short guide.</p>
+            <form class="free-form" data-free-nudge novalidate>
               <label for="freeEmail" class="sr">Email address</label>
-              <input type="email" id="freeEmail" name="email" placeholder="you@company.com" required />
-              <button class="btn" type="submit" id="freeNudgeBtn">Send my free nudge</button>
+              <input type="email" id="freeEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
+              <button class="btn" type="submit">Send me one</button>
             </form>
-            <p class="fine" id="freeNudgeNote">One email. No follow-up spam.</p>
-            <p class="ok" id="freeNudgeSuccess" style="display:none;">Done. Check your inbox, your nudge is waiting.</p>
-            <p class="err" id="freeNudgeError" style="display:none;">Something broke. Email hello@halpcraft.com and we&rsquo;ll send it manually.</p>
+            <p class="fine" data-note>One email, and that&rsquo;s it.</p>
+            <p class="ok" data-ok role="status" hidden>Sent. Check your inbox for the calendar file.</p>
+            <p class="err" data-err role="alert" hidden>That didn&rsquo;t send. Email hello@halpcraft.com and we&rsquo;ll send it to you.</p>
           </div>
           <div class="or-read">
             <p class="w">Or read one now</p>
-            <p>The Hidden Question: one action from The Pace Setter, the Day 12 nudge. What to ask, why it works, and what to do with the answer.</p>
+            <p>One part of the Day 12 guide: a question to ask your new hire, why it works, and what to do with the answer.</p>
             <p><a class="link" href="https://app.halpcraft.com/sample">Read the sample</a></p>
-            <p>Want a quick check first? <a class="link" href="/quiz">Take the 60-second Onboarding Score</a></p>
+            <p>How did your last new hire go? <a class="link" href="/quiz">Take the five-question quiz</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec on-ink" id="sequence" data-ribbon="r">
+      <div class="wrap">
+                <h2 class="sec-title" id="seqTitle">When the ten reminders arrive.</h2>
+        <p class="sec-lead">Five come by Day 25. The other five are spread out to Day 150.</p>
+        <div class="ruler" data-motion aria-hidden="true"><span class="axis"></span><span class="fill"></span><span class="quiet" style="left:10.19%">five in the first 25 days</span><span class="quiet" style="left:64.97%">five more to Day 150</span><span class="dot" style="left:0.0%;--d:0.00">1</span><span class="dot" style="left:4.46%;--d:0.04">2</span><span class="dot" style="left:7.64%;--d:0.08">3</span><span class="dot here" style="left:12.1%;--d:0.12">4</span><span class="dot" style="left:20.38%;--d:0.20">5</span><span class="dot lock" style="left:29.94%;--d:0.30"></span><span class="dot lock" style="left:55.41%;--d:0.55"></span><span class="dot lock" style="left:68.15%;--d:0.68"></span><span class="dot lock" style="left:84.08%;--d:0.84"></span><span class="dot lock" style="left:100.0%;--d:1.00"></span><span class="dot mail" style="left:42.68%;--d:0.43"></span><span class="tick first" style="left:0">Week before</span><span class="tick mid" style="left:23.57%">Month 1</span><span class="tick mid" style="left:42.68%">Month 2</span><span class="tick mid" style="left:61.78%">Month 3</span><span class="tick mid" style="left:80.89%">Month 4</span><span class="tick last" style="left:100%">Day 150</span></div>
+        <p class="ruler-key" aria-hidden="true"><span><i></i>A reminder in your calendar</span><span><i class="m"></i>Day 60 check-in email</span></p>
+        <div class="journey">
+          <div class="phase">
+            <p class="phase-name">The first 25 days<small>Nudges 1 to 5</small></p>
+            <ol class="named" aria-label="The first five nudges">
+              <li><span class="when">One week before</span><span class="no">01</span><span class="nm">The Team Signal</span></li>
+              <li><span class="when">Day 1</span><span class="no">02</span><span class="nm">The Belonging Ritual</span></li>
+              <li><span class="when">End of week 1</span><span class="no">03</span><span class="nm">Clarity &amp; Connection Check</span></li>
+              <li class="open"><span class="when">Day 12</span><span class="no">04</span><span class="nm">The Pace Setter</span><a class="go" href="#receive">Shown above</a></li>
+              <li><span class="when">Day 25</span><span class="no">05</span><span class="nm">The Ethos Guard</span></li>
+            </ol>
+          </div>
+          <div class="phase">
+            <p class="phase-name">Months 2 to 5<small>Nudges 6 to 10</small></p>
+            <ol class="named named--locked" aria-label="Nudges six to ten, included in the full set">
+              <li><span class="when">Month 2</span><span class="no">06</span><span class="bar" aria-hidden="true"></span><span class="in">In the full set</span></li>
+              <li><span class="when">Month 3</span><span class="no">07</span><span class="bar" aria-hidden="true"></span><span class="in">In the full set</span></li>
+              <li><span class="when">Month 4</span><span class="no">08</span><span class="bar" aria-hidden="true"></span><span class="in">In the full set</span></li>
+              <li><span class="when">Month 5</span><span class="no">09</span><span class="bar" aria-hidden="true"></span><span class="in">In the full set</span></li>
+              <li><span class="when">Month 5</span><span class="no">10</span><span class="bar" aria-hidden="true"></span><span class="in">In the full set</span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="seq-foot">You see all ten, with their dates and guides, when you get your calendar file.</p>
+      </div>
+    </section>
+
+    <section class="sec on-sheet moments" id="why" data-ribbon="r">
+      <div class="wrap">
+                <div class="moments-grid">
+          <div>
+            <h2 class="display" id="whyTitle">What&rsquo;s in each guide.</h2>
+          </div>
+          <div>
+            <p class="inside-cap">All ten guides have</p>
+            <ol class="principles">
+              <li><h3>Why this moment matters</h3><p>What&rsquo;s usually going on for a new hire at this point.</p></li>
+              <li><h3>What to do, and the words to use</h3><p>Three or four small things to do, with wording you can use.</p></li>
+              <li><h3>What the research says</h3><p>The research behind it, with sources named.</p></li>
+              <li><h3>Why you&rsquo;re doing this</h3><p>What you get out of it as their manager.</p></li>
+            </ol>
+            <ul class="around" aria-label="Around the nudges">
+              <li><b>Straight away</b><span>One email with your calendar file.</span></li>
+              <li><b>Around Day 60</b><span>A short check-in email with one thing to tell your new hire.</span></li>
+              <li><b>Never</b><span>We never contact your new hire, and there&rsquo;s no app or login.</span></li>
+            </ul>
           </div>
         </div>
       </div>
@@ -464,27 +416,27 @@
           </details>
           <details>
             <summary>Does my new hire see any of this?</summary>
-            <div class="a"><p>No. The nudges are for you, the manager. HalpCraft never contacts your new hire.</p></div>
+            <div class="a"><p>No. Only you see the reminders, and we never contact your new hire.</p></div>
           </details>
           <details>
             <summary>My new hire works shifts. Does it still work?</summary>
-            <div class="a"><p>Yes. Choose the shift pattern during setup and your email includes a link to adjust any nudge date to fit the roster before you import the calendar. Standard schedules skip weekends automatically.</p></div>
+            <div class="a"><p>Yes. Choose the shift pattern during setup and your email includes a link to move any date to fit the roster before you import the calendar. Standard schedules skip weekends.</p></div>
           </details>
           <details>
-            <summary>How much time does each nudge take?</summary>
+            <summary>How long does each one take?</summary>
             <div class="a"><p>Most take 10 to 20 minutes. Day 1 is the longest at about an hour, and most of that is time spent with your new hire, which you&rsquo;d be spending anyway.</p></div>
           </details>
           <details>
             <summary>I&rsquo;m buying for several managers. How does that work?</summary>
-            <div class="a"><p>Buy a Team 5 or Team 10 pack and you&rsquo;ll receive setup codes by email. Pass one to each manager. They enter it at <a href="/redeem">halpcraft.com/redeem</a>, fill in their own new hire&rsquo;s details, and their nudges go to their calendar. Codes are valid for 12 months.</p></div>
+            <div class="a"><p>Buy a Team 5 or Team 10 pack and you&rsquo;ll receive setup codes by email. Pass one to each manager. They enter it at <a href="/redeem">halpcraft.com/redeem</a>, fill in their new hire&rsquo;s details, and get their own calendar file. Codes are valid for 12 months.</p></div>
           </details>
           <details>
             <summary>We&rsquo;re a recruitment agency.</summary>
-            <div class="a"><p>Onboarding Nudges works well as part of every placement. See the <a href="/agency">agency programme</a> or email us about volume pricing.</p></div>
+            <div class="a"><p>You can give Onboarding Nudges to the hiring manager with each placement. See the <a href="/agency">agency page</a> or email us about volume pricing.</p></div>
           </details>
           <details>
             <summary>What do you do with the details I enter?</summary>
-            <div class="a"><p>We use them to time and address your nudges and to email you your calendar. See our <a href="/privacy">privacy policy</a> for the details.</p></div>
+            <div class="a"><p>We use them to work out your dates, put your new hire&rsquo;s name in the reminders and email you the calendar file. See our <a href="/privacy">privacy policy</a> for the details.</p></div>
           </details>
         </div>
       </div>
@@ -494,8 +446,8 @@
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
@@ -503,35 +455,5 @@
 
   <script src="/js/site.js" defer></script>
   <script src="/concept/walkthrough.js" defer></script>
-  <script>
-    // Free nudge form: same request as the homepage form it replaces (POST to the sample API)
-    (function () {
-      var form = document.getElementById('freeNudgeForm'); if (!form) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var email = form.email.value.trim();
-        if (!email) return;
-        var btn = document.getElementById('freeNudgeBtn');
-        var err = document.getElementById('freeNudgeError');
-        btn.disabled = true;
-        err.style.display = 'none';
-        fetch('https://app.halpcraft.com/api/sample', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
-        })
-        .then(function (res) {
-          if (!res.ok) throw new Error('Request failed');
-          form.style.display = 'none';
-          document.getElementById('freeNudgeNote').style.display = 'none';
-          document.getElementById('freeNudgeSuccess').style.display = 'block';
-        })
-        .catch(function () {
-          err.style.display = 'block';
-          btn.disabled = false;
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

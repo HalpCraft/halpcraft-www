@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Onboarding Score | HalpCraft</title>
-  <meta name="description" content="Most managers think they're doing fine. Answer 5 questions and find out how good your onboarding really is." />
+  <meta name="description" content="Five yes or no questions about your last new hire. Get a score out of five and a list of what you missed." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -41,6 +41,8 @@
     .result-label { display: inline-block; border-radius: 99px; padding: 5px 14px; font-weight: 600; font-size: 15px; margin-bottom: 16px; background: #DDE4D1; } .result-label.gaps { background: #D3E6E8; } .result-label.at-risk { background: #F6E0C8; } .result-label.critical { background: #F3D5CD; }
     .result-headline { font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.1 var(--serif); letter-spacing: -.02em; margin-bottom: 14px; text-wrap: balance; }
     .result-body { color: rgba(23,23,20,.78); max-width: 38em; }
+    .site-nav .cta[hidden] { display: none; }
+    .missed-title { margin-top: 22px; font-weight: 600; } .missed { margin: 8px 0 0 1.2em; color: rgba(23,23,20,.78); } .missed li { margin-top: 8px; }
     .result-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
     .retake-link { background: none; border: 0; min-height: 44px; font: 600 16px var(--sans); color: inherit; text-decoration: underline; cursor: pointer; }
     .gate-form { display: flex; gap: 10px; margin-top: 24px; } .gate-input { flex: 1; min-height: 52px; padding: 12px 14px; font: 400 17px var(--sans); border: 1.5px solid rgba(23,23,20,.5); border-radius: 10px; background: #fff; color: #171714; }
@@ -56,11 +58,11 @@
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <a class="btn cta" href="/#tools">See the tools</a>
+      <button class="btn cta" type="button" onclick="startQuiz()">Take the quiz</button>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz" aria-current="page">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -74,12 +76,12 @@
     <section class="q-hero" id="heroSection">
       <div>
         <h1>How good is your onboarding, <em>really?</em></h1>
-        <p class="lead">Most managers think they&rsquo;re doing fine. Answer 5 honest questions and find out where the gaps are.</p>
+        <p class="lead">Answer five yes or no questions about your last new hire. You get a score out of five and a list of what you missed.</p>
         <button class="btn hero-start-btn" type="button" onclick="startQuiz()">Take the quiz</button>
-        <p class="q-note">Free. 5 questions, under 60 seconds.</p>
+        <p class="q-note">Free, and takes under 60 seconds. We&rsquo;ll ask for your email to show your score.</p>
       </div>
       <div class="q-deck" aria-hidden="true">
-        <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You’re doing better than most, but there are gaps.</h3></div></div>
+        <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You covered some of it, with a few gaps.</h3></div></div>
         <div class="card wide"><div class="face ask"><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>In their first week, did you have a 1:1 with no agenda, just to check how they were feeling?</h3><div class="yn"><span>Yes</span><span>No</span></div></div></div>
       </div>
     </section>
@@ -104,7 +106,7 @@
           <button class="q-btn q-btn-yes" onclick="answer(true)">Yes</button>
           <button class="q-btn q-btn-no"  onclick="answer(false)">No</button>
         </div>
-        <div class="q-hint">Answer honestly, based on your most recent new hire</div>
+        <div class="q-hint">Think of your most recent new hire</div>
       </div>
 
     </section>
@@ -115,7 +117,7 @@
         <div class="result-card">
           <div class="result-headline">Your score is ready.</div>
           
-          <div class="result-body">Enter your email and we'll show your full breakdown, plus send you one free nudge from the programme so you can feel how it works.</div>
+          <div class="result-body">Enter your email to see your score and the questions you said no to. We'll also send you one free calendar reminder from Onboarding Nudges.</div>
           <form class="gate-form" id="gateForm" novalidate>
             <label class="sr" for="gateEmail">Your email address</label>
             <input type="email" class="gate-input" id="gateEmail" placeholder="you@company.com" required />
@@ -133,7 +135,7 @@
           <div class="result-score-nums" id="resultScoreNums">
             <span class="score-yes" id="scoreYes">0</span><span class="score-sep">/</span><span class="score-total">5</span>
           </div>
-          <div class="result-score-caption">questions where you showed up fully</div>
+          <div class="result-score-caption">questions you said yes to</div>
         </div>
 
         <div class="result-card">
@@ -141,11 +143,11 @@
           <div class="result-headline" id="resultHeadline"></div>
           
           <div class="result-body" id="resultBody"></div>
+          <div id="missedWrap" hidden><p class="missed-title">You said no to:</p><ul class="missed" id="missedList"></ul></div>
         </div>
 
         <div class="result-ctas">
-          <a href="/onboarding-nudges#pricing" class="btn cta-primary">See how Onboarding Nudges helps</a>
-          <div class="cta-secondary"><a href="https://www.halpcraft.com">Learn more at halpcraft.com</a></div>
+          <a href="/onboarding-nudges#pricing" class="btn cta-primary">See Onboarding Nudges</a>
           <button class="retake-link" onclick="retake()">Retake the quiz</button>
         </div>
 
@@ -158,8 +160,8 @@
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
@@ -180,34 +182,35 @@
         minScore: 5,
         labelText: "Strong",
         labelClass: "strong",
-        headline: "Your onboarding is genuinely strong.",
-        body: "Most managers score 2 or 3. You're ahead of the curve, but even strong onboarding has moments that slip through the cracks. HalpCraft makes sure none of them do."
+        headline: "You did all five.",
+        body: "That's a good start for a new hire. Onboarding Nudges can remind you to do the same for the next one."
       },
       {
         minScore: 3,
-        labelText: "Gaps",
+        labelText: "Some gaps",
         labelClass: "gaps",
-        headline: "You're doing better than most, but there are gaps.",
-        body: "Those gaps cost more than you think. New hires are making stay-or-go decisions in the moments you're missing. HalpCraft puts the right action in front of you at exactly the right time."
+        headline: "You covered some of it, with a few gaps.",
+        body: "These are easy to forget in a busy week. Onboarding Nudges puts reminders for the first 150 days in your calendar."
       },
       {
         minScore: 1,
-        labelText: "At Risk",
+        labelText: "Big gaps",
         labelClass: "at-risk",
-        headline: "Your new hires are deciding whether to stay before you know there's a problem.",
-        body: "This isn't about effort, it's about timing. Most managers want to do the right thing. They just don't get prompted at the right moment. That's what HalpCraft fixes."
+        headline: "Your last new hire missed out on a few things.",
+        body: "Start with the list below for your next one. Onboarding Nudges puts reminders for the first 150 days in your calendar."
       },
       {
         minScore: 0,
-        labelText: "Critical",
+        labelText: "None yet",
         labelClass: "critical",
-        headline: "Most new team members fail quietly.",
-        body: "HalpCraft Onboarding Nudges fixes that. 10 research-backed nudges delivered directly to your calendar across 150 days. No app. No login. Just the right prompt at the right moment."
+        headline: "Your last new hire didn't get any of these.",
+        body: "Pick one from the list below and do it for your next one. Onboarding Nudges puts ten reminders in your calendar over their first 150 days, each with a short guide."
       }
     ];
 
     let currentQ = 0;
     let yesCount = 0;
+    let missed = [];
     let transitioning = false;
 
     function updateDots() {
@@ -219,7 +222,11 @@
       });
     }
 
+    let started = false;
     function startQuiz() {
+      if (started) return;
+      started = true;
+      document.querySelector('.site-nav .cta').hidden = true;
       document.getElementById('heroSection').style.display = 'none';
       const pw = document.getElementById('progressBarWrap');
       pw.style.visibility = 'visible';
@@ -246,7 +253,7 @@
     function answer(yes) {
       if (transitioning) return;
       transitioning = true;
-      if (yes) yesCount++;
+      if (yes) yesCount++; else missed.push(questions[currentQ]);
 
       const wrap = document.getElementById('questionWrap');
       wrap.classList.add('exiting');
@@ -318,6 +325,8 @@
       labelEl.className = 'result-label ' + tier.labelClass;
       document.getElementById('resultHeadline').textContent = tier.headline;
       document.getElementById('resultBody').textContent = tier.body;
+      document.getElementById('missedWrap').hidden = !missed.length;
+      document.getElementById('missedList').replaceChildren(...missed.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
 
       const rs = document.getElementById('resultSection');
       rs.style.animation = 'none';
@@ -331,6 +340,7 @@
     function retake() {
       currentQ = 0;
       yesCount = 0;
+      missed = [];
       transitioning = false;
 
       document.getElementById('resultSection').classList.remove('active');

@@ -8,8 +8,8 @@
     'Checkout is handled securely by Stripe.',
     'Tell us who is starting and when. About two minutes.',
     'One email, with one calendar file.',
-    'All ten nudges land in your calendar, across 150 days.',
-    'Each one arrives on the day it matters, with what to do and say.'
+    'All ten reminders go into your calendar.',
+    'Each one links to a guide on what to do and what to say.'
   ];
   var NUDGES = [[-7,'Week before'],[0,'Day 1'],[5,'Week 1'],[12,'Day 12'],[25,'Day 25'],[40,'Day 40'],[80,'Day 80'],[100,'Day 100'],[125,'Day 125'],[150,'Day 150']];
   var FIELDS = [['Your name','Sam Walker'],["New hire's name",'Aroha Tane'],['Start date','19 October 2026'],['Nudges land at','9:00 am'],['Work pattern','Standard, Mon to Fri']];
@@ -29,9 +29,9 @@
     '<div class="wt-frame"><div class="wt-stage" aria-hidden="true">' +
       '<section class="wt-scene s1">' + bar('halpcraft.com/onboarding-nudges') +
         '<div class="wt-body"><div class="card"><p class="wt-label">HalpCraft Onboarding Nudges</p>' +
-        '<p class="wt-h">A little help, right when you need it.</p>' +
-        '<p class="wt-p">Ten short nudges in your calendar across a new hire’s first 150 days.</p>' +
-        '<div class="price"><b>$49 NZD</b><span>per new hire, one-time</span></div>' +
+        '<p class="wt-h">Ten calendar reminders for a new hire.</p>' +
+        '<p class="wt-p">They run over the first 150 days, each with a short guide.</p>' +
+        '<div class="price"><b>$49 NZD</b><span>per new hire, paid once</span></div>' +
         '<span class="wt-btn" data-t="buy">Buy now</span></div></div></section>' +
       '<section class="wt-scene s2">' + bar('Secure checkout') +
         '<div class="wt-body"><div class="card"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#F3EFE7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +

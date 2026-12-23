@@ -25,8 +25,8 @@
       <a class="btn cta" href="mailto:hello@halpcraft.com">Get help</a>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -39,7 +39,7 @@
     <div id="step1">
       <div class="confirm-badge" id="confirmBadge" style="display:none">Purchase confirmed</div>
       <h1 class="page-headline">Your team pack is ready.</h1>
-      <p class="page-sub">Enter your details below and we'll generate your unique setup codes immediately.</p>
+      <p class="page-sub">Tell us who you are and we'll create your setup codes.</p>
 
       <form id="setupForm" novalidate>
         <div class="form-field">
@@ -54,9 +54,9 @@
           <span class="form-label">Who are the codes for?</span>
           <label class="role-opt"><input type="radio" name="role" value="owner" checked /> Managers in my own business</label>
           <label class="role-opt"><input type="radio" name="role" value="recruiter" /> Clients I've placed someone with (recruiter)</label>
-          <span class="role-help">You'll get a private overview link either way. Recruiters see which codes are used and how many nudges are done, never how a hire is going.</span>
+          <span class="role-help">You'll get a private overview link either way. Recruiters see which codes are used and how many reminders are done, never how a hire is going.</span>
         </div>
-        <button type="submit" class="btn-primary" id="submitBtn">Generate My Codes</button>
+        <button type="submit" class="btn-primary" id="submitBtn">Get my codes</button>
         <div class="error-msg" id="errorMsg"></div>
       </form>
     </div>
@@ -64,35 +64,35 @@
     <!-- ── STEP 2: Codes ready ── -->
     <div id="step2" class="step-hidden">
       <h1 class="page-headline">Your codes are ready.</h1>
-      <p class="page-sub">Share one code with each manager. They'll use it to set up their employee's onboarding in under 2 minutes.</p>
+      <p class="page-sub">Give one code to each manager. Setting up takes them about two minutes.</p>
 
       <div class="codes-list" id="codesList"></div>
 
-      <p class="page-sub" style="display:none"><a id="overviewLink" href="#" style="color:inherit;text-decoration:underline">Open your team overview</a> to see which codes are used and how each programme is going. We've emailed you this link too.</p>
+      <p class="page-sub" style="display:none"><a id="overviewLink" href="#" style="color:inherit;text-decoration:underline">Open your team overview</a> to see which codes are used and how each one is going. We've emailed you this link too.</p>
 
       <div class="divider-line"></div>
 
       <div class="info-box">
-        <div class="info-box-label">Redemption Link</div>
+        <div class="info-box-label">Where managers use their code</div>
         <div class="info-box-url">
           <span class="url-text">https://www.halpcraft.com/redeem</span>
-          <button class="btn-copy" id="copyLinkBtn" onclick="copyText('https://www.halpcraft.com/redeem', this)">Copy Link</button>
+          <button class="btn-copy" id="copyLinkBtn" onclick="copyText('https://www.halpcraft.com/redeem', this)">Copy link</button>
         </div>
-        <div class="info-box-body">Managers visit this link, enter their code, fill in the new hire's details, and their calendar file is generated instantly.</div>
+        <div class="info-box-body">They enter their code and their new hire's details, and we send them a calendar file.</div>
       </div>
 
       <div class="msg-section">
         <div class="msg-label">What to send your managers</div>
         <div class="msg-block" id="msgTemplate">Hi [name],
 
-I've set up a 150-day onboarding programme for your new hire. It's called HalpCraft Onboarding Nudges: 10 research-backed nudges that land directly in your calendar at the moments that matter most.
+I've bought you Onboarding Nudges to help with your new hire. It puts ten reminders in your calendar over their first 150 days, each with a short guide on what to do and what to say.
 
 Here's your setup code: [CODE]
 
 To get started, go to: https://www.halpcraft.com/redeem
 
-Enter your code, fill in your new hire's details, and you'll receive a calendar file with all 10 nudges ready to import. Takes about 2 minutes.</div>
-        <button class="btn-copy" id="copyMsgBtn" onclick="copyMessage(this)">Copy Message</button>
+Enter your code and your new hire's details, and you'll get a calendar file with all ten reminders. It takes about two minutes.</div>
+        <button class="btn-copy" id="copyMsgBtn" onclick="copyMessage(this)">Copy message</button>
       </div>
     </div>
 
@@ -102,8 +102,8 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
@@ -132,11 +132,11 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
         document.getElementById('confirmBadge').style.display = '';
         const n = data.entitlements;
         document.querySelector('#step1 .page-headline').textContent = `Your ${data.label} pack is ready.`;
-        document.querySelector('#step1 .page-sub').textContent = `Enter your details below and we'll generate your ${n} unique setup code${n === 1 ? '' : 's'} immediately.`;
+        document.querySelector('#step1 .page-sub').textContent = `Tell us who you are and we'll create your ${n} setup code${n === 1 ? '' : 's'}.`;
         if (data.issued) {
           alreadyIssued = true;
           document.querySelectorAll('#setupForm .form-field').forEach(el => { el.style.display = 'none'; });
-          document.querySelector('#step1 .page-sub').textContent = `Your ${n} code${n === 1 ? ' has' : 's have'} already been generated and emailed to ${data.sentTo || 'you'}.`;
+          document.querySelector('#step1 .page-sub').textContent = `Your ${n} code${n === 1 ? ' has' : 's have'} already been created and emailed to ${data.sentTo || 'you'}.`;
           btn.textContent = 'Re-send my codes';
         }
       } catch (err) {
@@ -196,7 +196,7 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
 
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Generate My Codes';
+        btn.textContent = 'Get my codes';
         showError(err.message);
       }
     });
@@ -222,7 +222,7 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
           </div>
           <div class="code-row-actions">
             <button class="btn-copy" onclick="copyText('${code}', this)">Copy Code</button>
-            <button class="btn-copy" onclick="copyCodeMessage('${code}', '${escapeAttr(buyerName)}', this)">Copy Message</button>
+            <button class="btn-copy" onclick="copyCodeMessage('${code}', '${escapeAttr(buyerName)}', this)">Copy message</button>
           </div>`;
         list.appendChild(row);
       });
@@ -244,7 +244,7 @@ Enter your code, fill in your new hire's details, and you'll receive a calendar 
     }
 
     function copyCodeMessage(code, buyerName, btn) {
-      const msg = `Hi [name],\n\nI've set up a 150-day onboarding programme for your new hire. It's called HalpCraft Onboarding Nudges: 10 research-backed nudges that land directly in your calendar at the moments that matter most.\n\nHere's your setup code: ${code}\n\nTo get started, go to: https://www.halpcraft.com/redeem\n\nEnter your code, fill in your new hire's details, and you'll receive a calendar file with all 10 nudges ready to import. Takes about 2 minutes.`;
+      const msg = `Hi [name],\n\nI've bought you Onboarding Nudges to help with your new hire. It puts ten reminders in your calendar over their first 150 days, each with a short guide on what to do and what to say.\n\nHere's your setup code: ${code}\n\nTo get started, go to: https://www.halpcraft.com/redeem\n\nEnter your code and your new hire's details, and you'll get a calendar file with all ten reminders. It takes about two minutes.`;
       copyText(msg, btn);
     }
 

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HalpCraft | Better Leaders, Better Workplaces</title>
-  <meta name="description" content="HalpCraft helps good leaders do the job a little better. Practical tools for the real work of leading people: Onboarding Nudges and Between Two Minds." />
+  <title>HalpCraft | Calendar reminders for managers with a new hire</title>
+  <meta name="description" content="Onboarding Nudges puts ten reminders in your calendar for a new hire's first 150 days, each with a short guide. $49 NZD per new hire. Try one free." />
   <link rel="canonical" href="https://www.halpcraft.com/" />
   <meta name="theme-color" content="#F3EFE7" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HalpCraft" />
-  <meta property="og:title" content="HalpCraft | Better Leaders, Better Workplaces" />
-  <meta property="og:description" content="You care about your people. You're also carrying a lot. HalpCraft makes practical tools that help good leaders do the job a little better." />
+  <meta property="og:title" content="HalpCraft | Calendar reminders for managers with a new hire" />
+  <meta property="og:description" content="Ten calendar reminders for your new hire's first 150 days. Each one links to a short guide on what to do and what to say." />
   <meta property="og:url" content="https://www.halpcraft.com/" />
   <meta property="og:image" content="https://www.halpcraft.com/logos/halpcraft-og.png" />
   <meta property="og:image:width" content="1200" />
@@ -30,13 +30,8 @@
     .opener .lead { margin: 26px 0 32px; }
     .fan { position: relative; height: clamp(380px, 46vw, 560px); perspective: 1400px; }
     .fan .wide { --w: min(34vw, 420px); } .fan .tall { --w: min(17vw, 215px); }
-    .why { padding-block: clamp(80px, 12vw, 170px); }
-    .why h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); max-width: 15em; }
-    .why .lead { margin-top: 28px; }
-    .index { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; }
-    .index .wrap { display: flex; gap: 8px 26px; }
-    .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
-    .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
+    .also { padding-block: clamp(56px, 7vw, 96px) calc(clamp(56px, 7vw, 96px) + var(--round)); } .also-row { display: flex; gap: clamp(28px, 5vw, 72px); align-items: center; } .also-book { flex: none; width: clamp(110px, 15vw, 190px); aspect-ratio: 3 / 4; } .also h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); } .also .lead { margin: 12px 0 18px; }
+    .try .split { align-items: center; } .try .free-form { margin-top: 0; }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
@@ -52,7 +47,6 @@
     @media (max-width: 860px) {
       .opener > .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px 40px; }
       .fan { height: clamp(270px, 72vw, 440px); } .fan .wide { --w: min(62vw, 400px); } .fan .tall { --w: min(33vw, 215px); }
-      .index { display: none; }
       .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
   </style>
@@ -65,11 +59,11 @@
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <a class="btn cta" href="#tools">See the tools</a>
+      <a class="btn cta" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>
       <nav id="navLinks" aria-label="Main">
         <a href="/onboarding-nudges">Onboarding Nudges</a>
-        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
         <a href="/about">About</a>
       </nav>
     </div>
@@ -78,8 +72,6 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <symbol id="bust" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path fill="rgba(23,23,20,.36)" d="M100 30C128 30 146 52 146 84C146 113 132 137 116 147L116 162C150 168 186 182 196 220L4 220C14 182 50 168 84 162L84 147C68 137 54 113 54 84C54 52 72 30 100 30Z"/><path fill="rgba(251,249,244,.08)" d="M100 38C122 38 136 56 136 82C122 60 104 52 84 54C88 44 94 38 100 38Z"/></symbol>
     <symbol id="m-mind" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><ellipse cx="88" cy="86" rx="64" ry="70"/><ellipse cx="112" cy="86" rx="64" ry="70"/></symbol>
-    <symbol id="m-back" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path d="M168 104A70 74 0 1 0 150 150M160 138L150 152L136 146"/></symbol>
-    <symbol id="m-free" viewBox="22 14 156 206" preserveAspectRatio="xMidYMax meet"><path d="M20 120C40 40 90 18 120 40C150 62 120 110 92 100C64 90 92 30 150 30C176 30 186 52 182 70"/></symbol>
   </defs></svg>
 
   <main id="main">
@@ -88,27 +80,19 @@
     <section class="opener on-paper" data-ribbon="open">
       <div class="wrap">
         <div>
-          <h1>You care about your people. You&rsquo;re also <em>carrying a lot.</em></h1>
-          <p class="lead">Practical tools for the real work of leading people, built by someone who has done the job.</p>
-          <div class="actions"><a class="btn" href="#tools">See the tools</a><a class="link" href="#founder">Who&rsquo;s behind it</a></div>
+          <h1>Calendar reminders that help you look after <em>a new hire.</em></h1>
+          <p class="lead">Onboarding Nudges puts ten reminders in your calendar over their first 150 days. Each one links to a short guide on what to do and what to say. $49 NZD per new hire, paid once.</p>
+          <div class="actions"><a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a><a class="btn btn--line" href="#free-nudge">Try one free</a></div>
         </div>
         <div class="fan" aria-hidden="true">
           <div class="card wide"><div class="face score"><small>The Onboarding Score</small><h3>How good is your onboarding, really?</h3><small>Free. 5 questions, under 60 seconds.</small></div></div>
-          <div class="card tall"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
+          <div class="card wide"><div class="face guide"><small>The Day 12 guide</small><h3 style="margin-top:.3em">What to ask</h3><q>What&rsquo;s one thing you&rsquo;ve come across that you&rsquo;re not sure about, but haven&rsquo;t asked about yet?</q></div></div>
           <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
         </div>
       </div>
     </section>
 
-    <!-- What we believe -->
-    <section class="why on-paper" id="believe">
-      <div class="wrap">
-        <h2>It&rsquo;s rarely a care problem. It&rsquo;s the inbox, and the three things due by Friday.</h2>
-        <p class="lead">Good leaders don&rsquo;t stop caring. They get stretched. HalpCraft exists for the moments that get buried under everything else.</p>
-      </div>
-    </section>
-
-    <!-- The tools: each pins to the screen and deals its cards. Empty anchors keep older links working. -->
+    <!-- The tools, one screen each. Empty anchors keep older links working. -->
     <span id="tools"></span><span id="how"></span><span id="start"></span><span id="pricing"></span><span id="onboarding-nudges"></span>
     <section class="tool" id="nudges">
       <div class="stage on-azure" data-ribbon="l">
@@ -116,43 +100,38 @@
           <div class="deck" aria-hidden="true">
             <div class="card wide"><div class="face week"><div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div><div class="grid"><span class="b" style="left:2%;width:16%;top:6%;height:36%"></span><span class="b" style="left:2%;width:16%;top:55%;height:18%"></span><span class="b" style="left:82%;width:16%;top:12%;height:50%"></span><span class="b" style="left:42%;width:16%;top:84%;height:12%"></span><div class="n"><span>Day 12, 9:00</span><b>The Pace Setter</b><i>Two weeks in. The firehose is over but the doubt is just starting.</i></div></div></div></div>
             <div class="card wide"><div class="face guide"><small>Day 12, The Pace Setter</small><h3 style="margin-top:.3em">The Hidden Question</h3><q>What’s one thing you’ve come across that you’re not sure about, but haven’t asked about yet?</q><small>Then stop talking. The real answer usually comes after the pause.</small></div></div>
-            <div class="card wide"><div class="face "><h3>Ten moments, weighted to the start</h3><div class="dots"><i style="left:2%">1</i><i class="up" style="left:10%">2</i><i style="left:17%">3</i><i class="up" style="left:24%">4</i><i style="left:36%">5</i><i class="up" style="left:50%">6</i><i style="left:62%">7</i><i class="up" style="left:74%">8</i><i style="left:86%">9</i><i class="up" style="left:97%">10</i></div><div class="ends"><small>Week before</small><small>Day 150</small></div></div></div>
+            <div class="card wide"><div class="face "><h3>When the ten arrive</h3><div class="dots"><i style="left:2%">1</i><i class="up" style="left:10%">2</i><i style="left:17%">3</i><i class="up" style="left:24%">4</i><i style="left:36%">5</i><i class="up" style="left:50%">6</i><i style="left:62%">7</i><i class="up" style="left:74%">8</i><i style="left:86%">9</i><i class="up" style="left:97%">10</i></div><div class="ends"><small>Week before</small><small>Day 150</small></div></div></div>
           </div>
           <div class="info">
             <h2>Onboarding Nudges</h2>
-            <p class="tag">A little help, right when you need it.</p>
+            <p class="tag">Ten calendar reminders for your new hire&rsquo;s first 150 days.</p>
             <ol class="beats">
-              <li class="on"><button type="button">It lands in your calendar</button><div><p>Practical prompts at key moments, so good management doesn&rsquo;t get lost in a busy week.</p></div></li>
-              <li><button type="button">It gives you the words</button><div><p>Each nudge says what to do and the words to use. Most take 10 to 20 minutes.</p></div></li>
-              <li><button type="button">It stays for 150 days</button><div><p>Most of the weight sits early, when a new start is decided. Then the nudges spread out.</p></div></li>
+              <li><b>It lands in your calendar</b><div><p>We email you one calendar file. Open it and all ten reminders are in your calendar.</p></div></li>
+              <li><b>It tells you what to do and say</b><div><p>Each reminder links to a short guide. Most take 10 to 20 minutes.</p></div></li>
+              <li><b>It keeps going to Day 150</b><div><p>Five come by Day 25. The other five are spread out to Day 150.</p></div></li>
             </ol>
-            <div class="go"><a class="btn" href="/onboarding-nudges">Explore Onboarding Nudges</a><span><a class="link" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>, $49 NZD per new hire</span></div>
+            <div class="go"><a class="btn" href="/onboarding-nudges">See how it works</a><span><a class="link" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>, $49 NZD per new hire</span></div>
           </div>
         </div>
-        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges" aria-current="true">Onboarding Nudges</a><a href="#btm">Between Two Minds</a><a href="#score">Onboarding Score</a></div></nav>
       </div>
     </section>
-    <span id="between-two-minds"></span>
-    <section class="tool rev" id="btm">
-      <div class="stage on-ink" data-ribbon="r">
-        <div class="wrap">
-          <div class="deck" aria-hidden="true">
-            <div class="card tall"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
-            <div class="card tall"><div class="bk bk--back"><q>What worked, and what comes next.</q><b style="font-size:15.5cqw">Look Back</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-back"/></svg><span class="bk-foot"><i>Productive reflection</i><span><span>Book two</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
-            <div class="card tall"><div class="bk bk--free"><q>No questions. Just you and the page.</q><b style="font-size:12.6cqw">Blank Pages</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-free"/></svg><span class="bk-foot"><i>Free write</i><span><span>Book three</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
-          </div>
-          <div class="info">
-            <h2>Between Two Minds</h2>
-            <p class="tag">Same mind. A different outcome.</p>
-            <ol class="beats">
-              <li class="on"><button type="button">Two Minds</button><div><p>For when a voice says you got lucky. Cast your hero, name the voice pushing back, and answer it.</p></div></li>
-              <li><button type="button">Look Back</button><div><p>Something happened, at work or at home. Write what worked, what you&rsquo;d change and one next step.</p></div></li>
-              <li><button type="button">Blank Pages</button><div><p>No structure and no questions, unless you want a nudge to get going.</p></div></li>
-            </ol>
-            <div class="go"><a class="btn" href="/between-two-minds">Explore Between Two Minds</a><span>Write your own story</span></div>
-          </div>
+    <section class="sec on-paper try" id="free-nudge" data-ribbon="r">
+      <div class="wrap split">
+        <div>
+          <h2 class="sec-title">Try one free.</h2>
+          <p class="sec-lead">Give us your email and we&rsquo;ll send you one real reminder. It goes in your calendar for 9am tomorrow and links to a short guide.</p>
         </div>
-        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#btm" aria-current="true">Between Two Minds</a><a href="#score">Onboarding Score</a></div></nav>
+        <div class="free">
+            <form class="free-form" data-free-nudge novalidate>
+              <label for="freeEmail" class="sr">Email address</label>
+              <input type="email" id="freeEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
+              <button class="btn" type="submit">Send me one</button>
+            </form>
+            <p class="fine" data-note>One email, and that&rsquo;s it.</p>
+            <p class="ok" data-ok role="status" hidden>Sent. Check your inbox for the calendar file.</p>
+            <p class="err" data-err role="alert" hidden>That didn&rsquo;t send. Email hello@halpcraft.com and we&rsquo;ll send it to you.</p>
+            <p class="fine"><a class="link" href="https://app.halpcraft.com/sample">Or read the guide now</a></p>
+        </div>
       </div>
     </section>
     <section class="tool" id="score">
@@ -161,43 +140,57 @@
           <div class="deck" aria-hidden="true">
             <div class="card wide"><div class="face score"><small>The Onboarding Score</small><h3>How good is your onboarding, really?</h3><small>Free. 5 questions, under 60 seconds.</small></div></div>
             <div class="card wide"><div class="face ask"><div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><h3>In their first week, did you have a 1:1 with no agenda, just to check how they were feeling?</h3><div class="yn"><span>Yes</span><span>No</span></div></div></div>
-            <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You’re doing better than most, but there are gaps.</h3></div></div>
+            <div class="card wide"><div class="face res"><small>Example result</small><b>3 of 5</b><h3 style="margin-top:auto;font-size:1.75em">You covered some of it, with a few gaps.</h3></div></div>
           </div>
           <div class="info">
             <h2>Onboarding Score</h2>
-            <p class="tag">Find out where the gaps are.</p>
+            <p class="tag">Five yes or no questions about your last new hire.</p>
             <ol class="beats">
-              <li class="on"><button type="button">Start with a straight question</button><div><p>Most managers think they&rsquo;re doing fine. This is a quick way to check.</p></div></li>
-              <li><button type="button">Answer five, honestly</button><div><p>Yes or no, about your last new hire.</p></div></li>
-              <li><button type="button">See where the gaps are</button><div><p>You get a score, and a plain explanation of what it means.</p></div></li>
+              <li><b>What it asks</b><div><p>Things like whether their logins were ready, and whether you checked in during week one.</p></div></li>
+              <li><b>What you get</b><div><p>A score out of five, and a list of what you missed.</p></div></li>
+              <li><b>What it costs</b><div><p>Nothing. We ask for your email before we show your score, and send you one free reminder.</p></div></li>
             </ol>
-            <div class="go"><a class="btn" href="/quiz">Take the quiz</a><span>Free, under 60 seconds</span></div>
+            <div class="go"><a class="btn" href="/quiz">Take the quiz</a><span>Under 60 seconds</span></div>
           </div>
         </div>
-        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#btm">Between Two Minds</a><a href="#score" aria-current="true">Onboarding Score</a></div></nav>
       </div>
     </section>
 
     <!-- Who's behind it -->
-    <section class="sec cover founder on-paper" id="founder">
+    <section class="sec founder on-paper" id="founder"><span id="believe"></span>
       <div class="wrap">
         <img src="/damian.jpg" alt="Damian Sicely, founder of HalpCraft" width="400" height="533" loading="lazy" />
         <div>
-          <h2>I&rsquo;ve been there.</h2>
-          <p>For nearly twenty years I&rsquo;ve watched good leaders let their people down. Not because they didn&rsquo;t care, but because nobody gave them the right support at the right moment.</p>
-          <p>I&rsquo;m an executive leader, not a developer. I built HalpCraft to be the simple thing I wanted: help that turns up when it&rsquo;s needed, then gets out of the way.</p>
-          <a class="link" href="/about">Damian&rsquo;s longer story</a>
+          <h2>Who made this</h2>
+          <p>I&rsquo;m Damian. In nearly twenty years I&rsquo;ve seen good leaders let their people down. They cared, but nobody gave them help when they needed it.</p>
+          <p>I built HalpCraft because I wanted something simple that reminded me what to do, in the calendar I already use.</p>
+          <a class="link" href="/about">More about Damian</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Also from HalpCraft -->
+    <section class="sec on-sheet also" id="btm" data-ribbon="r">
+      <div class="wrap">
+        <div class="also-row">
+          <div class="also-book" aria-hidden="true"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
+          <div>
+            <p class="kicker">Also from HalpCraft</p>
+            <h2>Between Two Minds</h2>
+            <p class="lead">A private online journal for when something&rsquo;s on your mind. It&rsquo;s free while in development.</p>
+            <a class="link" href="/between-two-minds">See Between Two Minds</a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Close -->
-    <section class="coast photo" id="free-nudge">
+    <section class="coast photo">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
       <div class="wrap">
-        <h2>Good leaders want to show up for their people.</h2>
-        <p>HalpCraft helps them know how, and when.</p>
-        <a class="btn" href="/onboarding-nudges#sample">Get a free nudge in your calendar</a>
+        <h2>Try one before you buy.</h2>
+        <p>We&rsquo;ll put one reminder in your calendar for 9am tomorrow.</p>
+        <a class="btn" href="#free-nudge">Try one free</a>
       </div>
     </section>
   </main>
@@ -205,8 +198,8 @@
   <footer class="site-foot">
     <div class="wrap">
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
-      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/between-two-minds">Between Two Minds</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/#believe">What we believe</a></li><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
       <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>

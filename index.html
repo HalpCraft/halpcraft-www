@@ -24,18 +24,31 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/css/site.css" />
+  <link rel="stylesheet" href="/concept/walkthrough.css" />
   <style>
     .opener { min-height: min(calc(100svh - 84px), 820px); display: flex; overflow: clip; --rib: #096977; }
     .opener > .wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding-block: 24px 80px; position: relative; z-index: 1; }
     .opener .lead { margin: 26px 0 32px; }
     .fan { position: relative; height: clamp(380px, 46vw, 560px); perspective: 1400px; }
     .fan .wide { --w: min(34vw, 420px); } .fan .tall { --w: min(17vw, 215px); }
-    .index { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; }
-    .index .wrap { display: flex; gap: 8px 26px; }
-    .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
-    .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
     .tool { --deal: 30; } .try .split { align-items: center; } .try .free-form { margin-top: 0; }
-    #btm { z-index: 2; margin-top: calc(-1 * var(--round)); } #btm .kicker { margin-bottom: 10px; }
+    #btm .kicker { margin-bottom: 10px; }
+    .who .split { align-items: center; } .who .rows { margin-top: 32px; } .who .rows > li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; } .who h3 { font-size: clamp(1.3rem, 1.9vw, 1.6rem); }
+    .who .shot img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .watch .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } .watch .gets { list-style: none; margin-top: 28px; border-top: 1px solid var(--rule); } .watch .gets li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
+    .ten ol { list-style: none; margin-top: clamp(32px, 4vw, 56px); border-top: 2px solid var(--ink); }
+    .ten li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 6fr); gap: 4px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+    .ten .when { font-weight: 600; color: var(--azure); } .ten h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); } .ten li p { color: var(--ink-soft); }
+    .cost .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 64px); }
+    .cost .three > div { border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; } .cost h3 { font-size: 1.3rem; }
+    .cost .big { font: 400 clamp(3.2rem, 6vw, 5.4rem)/1 var(--serif); letter-spacing: -.03em; margin: 14px 0 10px; } .cost .big small { font: 500 1rem var(--sans); letter-spacing: 0; margin-left: .4em; } .cost .btn { margin-top: 22px; } .cost .foot { margin-top: 36px; color: var(--ink-soft); max-width: 44em; }
+    .asks .split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .asks details { border-bottom: 1px solid var(--rule); } .asks details:first-child { border-top: 2px solid var(--ink); }
+    .asks summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 16px; align-items: baseline; padding: 18px 0; font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.25 var(--serif); }
+    .asks summary::-webkit-details-marker { display: none; } .asks summary::after { content: "+"; font: 400 1.4rem/1 var(--sans); color: var(--azure); text-align: right; } .asks details[open] summary::after { content: "\2212"; } .asks .a { padding: 0 40px 20px 0; color: var(--ink-soft); }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .ten li { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.3,.8,.3,1); transition-delay: calc(var(--i) * 90ms); }
+      .js .ten .is-in li { opacity: 1; transform: none; }
+    }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
@@ -44,14 +57,15 @@
     .coast { position: relative; z-index: 3; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; background: #171714; border-radius: var(--round) var(--round) 0 0; margin-top: -100svh; overflow: clip; }
     .coast img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .coast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,15,13,.92), rgba(15,15,13,.55) 45%, rgba(15,15,13,.12)); }
-    .coast .wrap { position: relative; z-index: 1; padding-block: 60px 72px; }
+    .coast { --rib: rgba(9,105,119,.62); } .coast .rib { z-index: 1; }
+    .coast .wrap { position: relative; z-index: 2; padding-block: 60px 72px; }
     .coast h2 { font-size: clamp(2.4rem, 6vw, 5.2rem); max-width: 12em; }
     .coast p { font-size: 1.2rem; margin: 18px 0 28px; }
     .coast .btn { background: #fff; border-color: #fff; color: #171714; }
     @media (max-width: 860px) {
       .opener > .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px 40px; }
       .fan { height: clamp(270px, 72vw, 440px); } .fan .wide { --w: min(62vw, 400px); } .fan .tall { --w: min(33vw, 215px); }
-      .index { display: none; }
+        .who .split, .watch .split, .asks .split, .cost .three { grid-template-columns: minmax(0, 1fr); } .who .shot { max-width: 420px; } .who .shot img { aspect-ratio: 5 / 4; } .ten li { grid-template-columns: minmax(0, 1fr); }
       .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
     @media (prefers-reduced-motion: reduce) { .coast { margin-top: calc(-1 * var(--round)); } }
@@ -101,7 +115,7 @@
     </section>
 
     <!-- The tools, one screen each. Empty anchors keep older links working. -->
-    <span id="tools"></span><span id="how"></span><span id="start"></span><span id="pricing"></span><span id="onboarding-nudges"></span>
+    <span id="tools"></span><span id="start"></span><span id="onboarding-nudges"></span>
     <section class="tool" id="nudges">
       <div class="stage on-azure" data-ribbon="l">
         <div class="wrap">
@@ -121,9 +135,68 @@
             <div class="go"><a class="btn" href="/onboarding-nudges">See how it works</a><span><a class="link" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>, $49 NZD per new hire</span></div>
           </div>
         </div>
-        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges" aria-current="true">Onboarding Nudges</a><a href="#score">Onboarding Score</a></div></nav>
       </div>
     </section>
+    <!-- Who it's for -->
+    <section class="sec cover on-paper who" id="who" data-ribbon="r">
+      <div class="wrap split">
+        <div>
+          <h2 class="sec-title">Who it&rsquo;s for</h2>
+          <ul class="rows">
+            <li><h3>You manage people, and someone new is starting</h3><p>You know to check in with them. When the week fills up, it&rsquo;s the easiest thing to skip.</p></li>
+            <li><h3>You run a business without an HR team</h3><p>You get a plan for the first 150 days, already in your calendar.</p></li>
+            <li><h3>You look after several managers</h3><p>Buy a Team pack and give each manager a code. They set up their own.</p></li>
+          </ul>
+        </div>
+        <figure class="shot"><img src="/images/home/mid-week-1200.jpg" srcset="/images/home/mid-week-800.jpg 800w, /images/home/mid-week-1200.jpg 1200w" sizes="(max-width: 960px) 100vw, 40vw" width="1200" height="1500" loading="lazy" decoding="async" alt="A laptop open on a wooden café table beside a small blue coffee, with a large mural of Albert Einstein on the wall behind." /></figure>
+      </div>
+    </section>
+
+    <!-- Watch it work -->
+    <section class="sec on-ink watch" id="how" data-ribbon="l">
+      <div class="wrap split">
+        <div>
+          <h2 class="sec-title">See how it works</h2>
+          <p class="sec-lead">This is the whole thing, from paying to the Day 12 reminder. Setting it up takes about two minutes.</p>
+          <ul class="gets" aria-label="What you get">
+            <li>Ten calendar reminders with your new hire&rsquo;s name in them</li>
+            <li>A guide with each one: what to do, and the words to use</li>
+            <li>A check-in email around Day 60</li>
+            <li>No app and no login</li>
+          </ul>
+        </div>
+        <div class="wt" data-walkthrough aria-label="Animated walkthrough: buying, setting up and receiving Onboarding Nudges"></div>
+      </div>
+    </section>
+
+    <!-- The ten -->
+    <section class="sec on-sheet ten" id="ten" data-ribbon="r">
+      <div class="wrap">
+        <h2 class="sec-title">What comes up, and when</h2>
+        <ol data-motion>
+          <li style="--i:0"><span class="when">One week before</span><h3>The Team Signal</h3></li>
+          <li style="--i:1"><span class="when">Day 1</span><h3>The Belonging Ritual</h3></li>
+          <li style="--i:2"><span class="when">End of week 1</span><h3>Clarity &amp; Connection Check</h3></li>
+          <li style="--i:3"><span class="when">Day 12</span><h3>The Pace Setter</h3></li>
+          <li style="--i:4"><span class="when">Day 25</span><h3>The Ethos Guard</h3></li>
+          <li style="--i:5"><span class="when">Month 2 to Day 150</span><h3>Five more</h3><p>You see all ten, with their dates and guides, when you get your calendar file.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Price -->
+    <section class="sec on-azure cost" id="pricing" data-ribbon="l">
+      <div class="wrap">
+        <h2 class="sec-title">What it costs</h2>
+        <div class="three">
+          <div><h3>One new hire</h3><p class="big">$49<small>NZD</small></p><p>Paid once.</p><a class="btn" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a></div>
+          <div><h3>Team 5</h3><p class="big">$220<small>NZD</small></p><p>Five new hires, $44 each.</p><a class="btn btn--line" href="https://buy.stripe.com/8x2fZa2jK1mcgxWatG0Ba0d">Buy Team 5</a></div>
+          <div><h3>Team 10</h3><p class="big">$390<small>NZD</small></p><p>Ten new hires, $39 each.</p><a class="btn btn--line" href="https://buy.stripe.com/aFacMYgaA7KA3La45i0Ba0e">Buy Team 10</a></div>
+        </div>
+        <p class="foot">Secure payment by Stripe. It isn&rsquo;t a subscription, so nothing renews. Recruiting for someone else? <a href="/agency">See the agency page</a>.</p>
+      </div>
+    </section>
+
     <section class="tool" id="score">
       <div class="stage on-sage" data-ribbon="l">
         <div class="wrap">
@@ -143,12 +216,11 @@
             <div class="go"><a class="btn" href="/quiz">Take the quiz</a><span>Under 60 seconds</span></div>
           </div>
         </div>
-        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#score" aria-current="true">Onboarding Score</a></div></nav>
       </div>
     </section>
 
     <!-- Who's behind it -->
-    <section class="sec cover founder on-paper" id="founder"><span id="believe"></span>
+    <section class="sec cover founder on-paper" id="founder" data-ribbon="r"><span id="believe"></span>
       <div class="wrap">
         <img src="/damian.jpg" alt="Damian Sicely, founder of HalpCraft" width="400" height="533" loading="lazy" />
         <div>
@@ -160,7 +232,39 @@
       </div>
     </section>
 
-    <section class="sec on-sheet try" id="free-nudge" data-ribbon="r">
+    <!-- Questions -->
+    <section class="sec on-sheet asks" id="questions" data-ribbon="l">
+      <div class="wrap split">
+        <div>
+          <h2 class="sec-title">Questions</h2>
+          <p class="sec-lead">Not covered here? Email <a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a>. A real person replies within 24 hours.</p>
+        </div>
+        <div>
+          <details>
+            <summary>Which calendars does it work with?</summary>
+            <div class="a"><p>Google Calendar, Outlook and Apple Calendar. You get one calendar file by email and import it once.</p></div>
+          </details>
+          <details>
+            <summary>Does my new hire see any of this?</summary>
+            <div class="a"><p>No. Only you see the reminders, and we never contact your new hire.</p></div>
+          </details>
+          <details>
+            <summary>My new hire works shifts. Does it still work?</summary>
+            <div class="a"><p>Yes. Choose the shift pattern during setup and your email includes a link to move any date to fit the roster before you import the calendar. Standard schedules skip weekends.</p></div>
+          </details>
+          <details>
+            <summary>How long does each one take?</summary>
+            <div class="a"><p>Most take 10 to 20 minutes. Day 1 is the longest at about an hour, and most of that is time spent with your new hire, which you&rsquo;d be spending anyway.</p></div>
+          </details>
+          <details>
+            <summary>What do you do with the details I enter?</summary>
+            <div class="a"><p>We use them to work out your dates, put your new hire&rsquo;s name in the reminders and email you the calendar file. See our <a href="/privacy">privacy policy</a> for the details.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec on-sage try" id="free-nudge" data-ribbon="r">
       <div class="wrap split">
         <div>
           <h2 class="sec-title">Not sure yet?</h2>
@@ -205,7 +309,7 @@
     </section>
 
     <!-- Close -->
-    <section class="coast photo">
+    <section class="coast photo" data-ribbon="l">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
       <div class="wrap">
         <h2>Got a new hire starting soon?</h2>
@@ -227,5 +331,6 @@
   </footer>
 
   <script src="/js/site.js" defer></script>
+  <script src="/concept/walkthrough.js" defer></script>
 </body>
 </html>

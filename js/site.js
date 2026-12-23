@@ -19,22 +19,37 @@ if (nav && tog) {
 const seenObs = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); seenObs.unobserve(e.target); } }), { threshold: .3 });
 $$('[data-motion]').forEach(e => seenObs ? seenObs.observe(e) : e.classList.add('is-in'));
 
-// ribbons, drawn in real pixels so their width never distorts
+// one ribbon runs down the whole page. Each section draws its own stretch in its own colour, and every stretch starts
+// where the last one left off. Paths are in real pixels so the width never distorts.
+$$('.site-foot').forEach(f => f.dataset.ribbon ||= 'end');
 const ribs = $$('[data-ribbon]').map(host => {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS(svg.namespaceURI, 'path');
   svg.setAttribute('class', 'rib'); svg.setAttribute('aria-hidden', 'true'); svg.append(path); host.prepend(svg);
-  return { host, svg, path, kind: host.dataset.ribbon, len: 0 };
+  return { host, svg, path, kind: host.dataset.ribbon, len: 0, key: '', drops: [] };
 });
-const lay = () => { for (const r of ribs) {
-  const w = r.svg.clientWidth, h = r.svg.clientHeight, X = f => w * f, Y = f => h * f, k = r.kind;
-  r.path.style.strokeWidth = k === 'open' ? clamp(w * .045, 22, 70) : clamp(w * .1, 44, 150);
-  r.path.setAttribute('d', k === 'open'
-    ? (w < 861 ? `M${X(1.1)} ${Y(.5)}C${X(.8)} ${Y(.56)} ${X(1.02)} ${Y(.88)} ${X(.7)} ${Y(.9)}S${X(.3)} ${Y(.9)} ${X(.2)} ${Y(1.1)}`
-               : `M${X(1.08)} ${Y(.2)}C${X(.86)} ${Y(.2)} ${X(.93)} ${Y(.86)} ${X(.7)} ${Y(.86)}S${X(.4)} ${Y(.78)} ${X(.28)} ${Y(1.12)}`)
-    : k === 'l' ? `M${X(.62)} ${-150}C${X(.62)} ${Y(.35)} ${X(.02)} ${Y(.2)} ${X(.08)} ${Y(.6)}S${X(.72)} ${Y(.62)} ${X(.8)} ${h + 150}`
-    : `M${X(.3)} ${-150}C${X(.3)} ${Y(.35)} ${X(.98)} ${Y(.2)} ${X(.92)} ${Y(.6)}S${X(.3)} ${Y(.62)} ${X(.2)} ${h + 150}`);
-  r.len = r.path.getTotalLength(); r.path.style.strokeDasharray = r.len;
+const lay = () => { let x = .3; for (const [i, r] of ribs.entries()) {
+  const w = r.svg.clientWidth, h = r.svg.clientHeight, from = x, open = r.kind === 'open', end = r.kind === 'end', pts = [];
+  if (!w || !h) continue;
+  // swing out to one side, then the other, as many times as the section is tall
+  const swings = end || h < w * .36 ? 0 : Math.max(1, Math.round(h / clamp(w * .62, 620, 1000)));
+  let left = r.kind === 'l'; const wide = w > 860, first = wide ? .14 : .57; // on a phone it comes in below the opening words
+  if (open) { pts.push([.93, h * (wide ? .5 : .74)]); x = .3; }
+  else { for (let k = 0; k < swings; k++) { pts.push([left ? .05 : .95, h * (k + .5) / swings]); left = !left; }
+    x = end ? (from < .5 ? .6 : .4) : swings ? (left ? .3 : .7) : from < .5 ? .7 : .3; }
+  const key = [w, h, from].join(); if (key === r.key) continue; r.key = key;
+  const over = i < ribs.length - 1 ? 30 : 0, foot = end ? h * .8 : h - over;
+  pts.push([x, foot]);
+  r.path.style.strokeWidth = clamp(w * .062, 32, 100);
+  let d, px, py;
+  if (open) { d = `M${w * 1.1} ${h * first}`; px = w * 1.1; py = h * first; } else { d = `M${w * from} -60V0`; px = w * from; py = 0; }
+  pts.forEach(([fx, y], k) => { const nx = w * fx, dy = y - py; d += k || !open ? `C${px} ${py + dy * .62} ${nx} ${y - dy * .62} ${nx} ${y}` : `C${w * .98} ${py} ${nx} ${y - dy * .6} ${nx} ${y}`; px = nx; py = y; });
+  if (!end) d += `V${h + 60}`;
+  r.path.setAttribute('d', d); r.len = r.path.getTotalLength(); r.path.style.strokeDasharray = `${r.len} ${r.len + 400}`;
+  r.drops = Array.from({ length: 61 }, (_, k) => r.path.getPointAtLength(r.len * k / 60).y);
 } };
+// how much of a stretch to draw for the pen to reach y
+const drawn = (r, y) => { const d = r.drops; if (y >= d[60]) return 1; if (y <= d[0]) return 0;
+  let k = 1; while (d[k] < y) k++; return (k - 1 + (y - d[k - 1]) / (d[k] - d[k - 1] || 1)) / 60; };
 
 // decks
 const decks = $$('.tool').map(el => ({ el, dir: el.classList.contains('rev') ? 1 : -1, stage: el.querySelector('.stage'), cards: $$('.deck .card', el), lis: $$('.beats li', el), on: 0, tall: !!el.querySelector('.deck .tall') }));
@@ -50,9 +65,12 @@ const step = () => {
   const W = innerWidth, H = innerHeight;
   fan.forEach((c, i) => { const s = still ? 0 : clamp(scrollY / 600), q = [[-14, -24, -9], [27, -6, 8], [-6, 17, -3]][i], m = (i + 1) * 4;
     c.style.transform = `translate(-50%,-50%) translate(${q[0] * (1 + s) * W / (W > 860 ? 260 : 140) + tx * m}px,${q[1] * (1 + s * .8) * W / (W > 860 ? 210 : 130) + ty * m}px) rotate(${q[2] * (1 + s)}deg)`; });
-  for (const r of ribs) { const el = r.host.closest('.tool') || r.host, b = el.getBoundingClientRect();
+  // the pen sits low on the screen, reaches the bottom as the page ends, and keeps moving while a deck is pinned
+  const room = document.documentElement.scrollHeight - H, pen = H * (.78 + .4 * (room > 40 ? clamp(scrollY / room) ** 3 : 1));
+  for (const r of ribs) { const b = r.host.getBoundingClientRect();
     if (b.bottom < -H || b.top > H * 2) continue;
-    r.path.style.strokeDashoffset = r.len * (1 - (still ? 1 : r.kind === 'open' ? clamp(.72 + scrollY / 900) : clamp(.3 + (H - b.top) / (b.height + H * .2) * .8))); }
+    const d = decks.find(d => d.stage === r.host), pin = d ? clamp(-d.el.getBoundingClientRect().top / span(d)) * H * .4 : 0;
+    r.path.style.strokeDashoffset = r.len * (1 - (still ? 1 : drawn(r, pen - b.top + pin))); }
   for (const d of decks) { const top = d.el.getBoundingClientRect().top, n = d.cards.length;
     if (top > H * 1.5 || top + d.el.offsetHeight < -H) continue;
     const pos = still ? 0 : clamp(-top / span(d)) * n, k = still ? 0 : Math.min(n - 1, Math.floor(pos) + ease(clamp((pos % 1 - .5) / .5)));

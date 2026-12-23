@@ -58,7 +58,7 @@ h1, .display { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; }
 .site-nav .btn { min-height: 46px; padding-inline: 20px; order: 1; }
 
 /* footer */
-.site-foot { position: relative; z-index: 3; background: #171714; color: rgba(243,239,231,.86); padding: 64px 0 36px; font-size: 16px; }
+.site-foot { --rib: #0B4651; overflow: clip; position: relative; z-index: 3; background: #171714; color: rgba(243,239,231,.86); padding: 64px 0 36px; font-size: 16px; }
 .site-foot .wrap { display: grid; grid-template-columns: minmax(0, 5fr) repeat(3, minmax(0, 2.4fr)); gap: 36px; }
 .site-foot img { height: 50px; width: auto; }
 .site-foot h2 { font-size: 1.25rem; margin-bottom: 8px; color: #F3EFE7; }
@@ -79,7 +79,8 @@ h1, .display { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; }
 .sec { padding: var(--space) 0 calc(var(--space) + var(--round)); position: relative; z-index: 1; overflow: clip; }
 .sec + .sec, .tool + .sec, .sec + .tool .stage { border-radius: var(--round) var(--round) 0 0; }
 .sec + .sec { margin-top: calc(-1 * var(--round)); }
-.sec > .wrap { position: relative; z-index: 1; }
+.sec + .tool { margin-top: calc(-1 * var(--round)); }
+.sec > .wrap, .site-foot > .wrap { position: relative; z-index: 1; }
 .rib { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .rib path { fill: none; stroke: var(--rib); stroke-linecap: round; }
 #trail { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 70; }
@@ -150,7 +151,7 @@ h1, .display { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; }
 .tool { scroll-margin-top: 0; position: relative; z-index: 1; height: calc((var(--n, 3) * var(--deal, 77) + 200) * 1svh); }
 .tool + .tool, .cover { margin-top: -100svh !important; }
 .cover { min-height: 100svh; }
-.cover, .cover ~ .sec { z-index: 2; }
+.cover, .cover ~ .sec, .cover ~ .tool { z-index: 2; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: clip; border-radius: var(--round) var(--round) 0 0; display: flex; align-items: center; }
 .stage > .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 80px); align-items: center; position: relative; z-index: 1; }
 .rev .stage > .wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -171,10 +172,10 @@ h1, .display { font-size: clamp(2.5rem, 5.6vw, 5rem); line-height: 1.02; }
 
 /* the walkthrough player's controls sit on the page's ground */
 .wt-frame { border: 0 !important; border-radius: 16px !important; box-shadow: 0 30px 60px -24px rgba(0,0,0,.5); }
-.on-azure .wt-cap, .on-azure .wt-cap b { color: #F7F3EA; }
-.on-azure .wt-play { color: #F7F3EA; border-color: #F7F3EA; }
-.on-azure .wt-steps button { background: rgba(247,243,234,.35); }
-.on-azure .wt-steps button[aria-current="true"] { background: #F7F3EA; }
+.on-azure .wt-cap, .on-azure .wt-cap b, .on-ink .wt-cap, .on-ink .wt-cap b { color: #F7F3EA; }
+.on-azure .wt-play, .on-ink .wt-play { color: #F7F3EA; border-color: #F7F3EA; }
+.on-azure .wt-steps button, .on-ink .wt-steps button { background: rgba(247,243,234,.35); }
+.on-azure .wt-steps button[aria-current="true"], .on-ink .wt-steps button[aria-current="true"] { background: #F7F3EA; }
 
 /* forms */
 .free-form { display: flex; gap: 10px; margin-top: 22px; max-width: 520px; }

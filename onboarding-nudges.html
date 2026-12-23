@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/concept/walkthrough.css" />
   <link rel="stylesheet" href="/css/site.css" />
   <style>
+    .tool { --deal: 30; }
     .hero { padding-top: clamp(28px, 4vw, 56px); }
     .hero h1 { max-width: 20ch; }
     .hero-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(36px, 5vw, 80px); align-items: start; margin-top: clamp(28px, 3.4vw, 48px); }
@@ -33,6 +34,17 @@
     .hero-more { margin-top: 18px; font-size: 16px; }
     .demo-cap { margin-bottom: 14px; font: italic 400 1.15rem/1.3 var(--serif); }
     .stage .info h2 { font-size: clamp(1.7rem, 3.2vw, 3rem); }
+
+    /* ── 01 THE PROBLEM ── */
+    .problem-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .mgr-week { list-style: none; margin-top: clamp(32px, 4vw, 52px); border-top: 1px solid var(--rule); }
+    .mgr-week li { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+    .mgr-week b { font: 600 15px var(--sans); color: var(--ink-mute); }
+    .mgr-week span { font: 400 clamp(1.25rem, 1.9vw, 1.6rem)/1.25 var(--serif); letter-spacing: -.01em; color: var(--ink-soft); }
+    .mgr-week li.gone span { color: var(--ink); }
+    .mgr-week li.gone span s { text-decoration-color: var(--azure); text-decoration-thickness: 2px; }
+    #problem .claim { margin-top: 28px; font-size: 1.12rem; color: var(--ink-soft); max-width: 32em; }
+    #problem .claim strong { color: var(--ink); font-weight: 600; }
 
     /* ── 03 THE SEQUENCE: time you can see ── */
     .ruler { position: relative; margin: clamp(56px, 7vw, 96px) 14px 0; height: 96px; }
@@ -165,6 +177,8 @@
       .js .ruler .dot { opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .45s cubic-bezier(.3,1.5,.5,1); }
       .js .ruler.is-in .fill { transform: scaleX(1); }
       .js .ruler.is-in .dot { opacity: 1; transform: none; transition-delay: calc(var(--d) * 1.8s); }
+      .js .mgr-week li.gone s { text-decoration-color: transparent; transition: text-decoration-color .5s ease .6s; }
+      .js .mgr-week.is-in li.gone s { text-decoration-color: var(--azure); }
     }
 
 
@@ -172,13 +186,14 @@
     .start-grid { align-items: start; }
     .price strong { white-space: nowrap; }
     .price span { display: inline-block; }
+    .sec-title + .problem-grid, .receive-grid { margin-top: 0; }
     .receive-grid { margin-top: clamp(40px, 5vw, 72px); }
     .faq summary, .faq-head h2 { font-family: var(--serif); }
     .faq-head h2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); font-weight: 400; } .faq-head { border: 0; padding: 0 0 20px; }
     @media (max-width: 1100px) { .ruler .quiet { display: none; } }
     @media (max-width: 960px) {
-      .hero-grid, .receive-grid, .moments-grid, .start-grid, .sample, .journey { grid-template-columns: minmax(0, 1fr); }
-      .cal { position: static; } .faq { columns: 1; }
+      .hero-grid, .problem-grid, .receive-grid, .moments-grid, .start-grid, .sample, .journey { grid-template-columns: minmax(0, 1fr); }
+      #problem .shot { max-width: 460px; } .cal { position: static; } .faq { columns: 1; }
     }
     @media (max-width: 700px) {
       .ruler { height: 74px; margin-inline: 8px; }
@@ -191,6 +206,7 @@
       .named .nm, .named .bar, .named .go, .named .in { grid-column: 2; } .named .go, .named .in { justify-self: start; margin-top: 6px; }
       .part, .part--locked { grid-template-columns: minmax(0, 1fr); } .part--locked .lockt { justify-self: start; margin-top: 8px; }
       .part .acts--locked li { flex-wrap: wrap; }
+      .mgr-week li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
       .packs-list li { grid-template-columns: minmax(0, 1fr); } .packs-list .btn { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
       .faq .a { padding-right: 0; }
     }
@@ -239,7 +255,8 @@
 
     <section class="sec on-paper" id="receive" data-ribbon="l">
       <div class="wrap">
-                <h2 class="sec-title" id="receiveTitle">See the Day 12 reminder.</h2>
+        <p class="kicker">An example</p>
+        <h2 class="sec-title" id="receiveTitle">See the Day 12 reminder.</h2>
         <p class="sec-lead">Two weeks in, it&rsquo;s easy to get busy and forget to ask how your new hire is going. This is what comes up in your calendar.</p>
         <div class="receive-grid">
           <div class="cal">
@@ -287,10 +304,10 @@
             <h2>How to set it up</h2>
             <p class="tag">It takes about two minutes, and there&rsquo;s no app or login.</p>
             <ol class="beats">
-              <li><b>Buy</b><div><p>$49 NZD for one new hire, or a Team pack for several. Checkout by Stripe.</p></div></li>
-              <li><b>Tell us who and when</b><div><p>Your new hire&rsquo;s name, their start date, standard or shift pattern, and what time you want the reminders.</p></div></li>
-              <li><b>Import one file</b><div><p>We email you a calendar file. Open it once and all ten reminders are in your calendar. They skip weekends, or you can move the dates to suit shifts.</p></div></li>
-              <li><b>Follow each one when it comes up</b><div><p>Your calendar alerts you 15 minutes before each one.</p></div></li>
+              <li class="on"><button type="button">Buy</button><div><p>$49 NZD for one new hire, or a Team pack for several. Checkout by Stripe.</p></div></li>
+              <li><button type="button">Tell us who and when</button><div><p>Your new hire&rsquo;s name, their start date, standard or shift pattern, and what time you want the reminders.</p></div></li>
+              <li><button type="button">Import one file</button><div><p>We email you a calendar file. Open it once and all ten reminders are in your calendar. They skip weekends, or you can move the dates to suit shifts.</p></div></li>
+              <li><button type="button">Follow each one when it comes up</button><div><p>Your calendar alerts you 15 minutes before each one.</p></div></li>
             </ol>
             
           </div>
@@ -298,9 +315,10 @@
       </div>
     </section>
 
-    <section class="sec on-azure" id="pricing" data-ribbon="l">
+    <section class="sec on-azure cover" id="pricing" data-ribbon="l">
       <div class="wrap">
-                <h2 class="sec-title" id="startTitle">What it costs</h2>
+        <p class="kicker">Paid once, no subscription</p>
+        <h2 class="sec-title" id="startTitle">What it costs</h2>
         <div class="start-grid">
           <div class="one">
             <p class="big">$49<small>NZD</small></p>
@@ -343,9 +361,32 @@
       </div>
     </section>
 
+    <section class="sec on-paper" id="problem" data-ribbon="r">
+      <div class="wrap">
+        <p class="kicker">Why a reminder helps</p>
+        <div class="problem-grid">
+          <div>
+            <h2 class="sec-title" id="problemTitle">A busy week gets in the way.</h2>
+            <ul class="mgr-week" data-motion aria-label="A manager's week">
+              <li><b>Monday</b><span>Rosters, and a supplier who won&rsquo;t call back.</span></li>
+              <li><b>Tuesday</b><span>The inbox.</span></li>
+              <li><b>Wednesday</b><span>Three things due by Friday.</span></li>
+              <li class="gone"><b>Thursday</b><span><s>Check in with the new starter.</s></span></li>
+            </ul>
+            <p class="claim">You know to check in with a new starter. When the week fills up, it&rsquo;s the easiest thing to skip.</p>
+          </div>
+          <figure class="shot">
+            <div class="frame"><img src="/images/home/mid-week-1200.jpg" srcset="/images/home/mid-week-800.jpg 800w, /images/home/mid-week-1200.jpg 1200w" sizes="(max-width: 960px) 100vw, 40vw" width="1200" height="1500" loading="lazy" decoding="async" alt="A laptop open on a wooden café table beside a small blue coffee, with a large mural of Albert Einstein on the wall behind." /></div>
+            <figcaption>Mid-week, inbox open</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="sec on-ink" id="sequence" data-ribbon="r">
       <div class="wrap">
-                <h2 class="sec-title" id="seqTitle">When the ten reminders arrive.</h2>
+        <p class="kicker">From the week before to Day 150</p>
+        <h2 class="sec-title" id="seqTitle">When the ten reminders arrive.</h2>
         <p class="sec-lead">Five come by Day 25. The other five are spread out to Day 150.</p>
         <div class="ruler" data-motion aria-hidden="true"><span class="axis"></span><span class="fill"></span><span class="quiet" style="left:10.19%">five in the first 25 days</span><span class="quiet" style="left:64.97%">five more to Day 150</span><span class="dot" style="left:0.0%;--d:0.00">1</span><span class="dot" style="left:4.46%;--d:0.04">2</span><span class="dot" style="left:7.64%;--d:0.08">3</span><span class="dot here" style="left:12.1%;--d:0.12">4</span><span class="dot" style="left:20.38%;--d:0.20">5</span><span class="dot lock" style="left:29.94%;--d:0.30"></span><span class="dot lock" style="left:55.41%;--d:0.55"></span><span class="dot lock" style="left:68.15%;--d:0.68"></span><span class="dot lock" style="left:84.08%;--d:0.84"></span><span class="dot lock" style="left:100.0%;--d:1.00"></span><span class="dot mail" style="left:42.68%;--d:0.43"></span><span class="tick first" style="left:0">Week before</span><span class="tick mid" style="left:23.57%">Month 1</span><span class="tick mid" style="left:42.68%">Month 2</span><span class="tick mid" style="left:61.78%">Month 3</span><span class="tick mid" style="left:80.89%">Month 4</span><span class="tick last" style="left:100%">Day 150</span></div>
         <p class="ruler-key" aria-hidden="true"><span><i></i>A reminder in your calendar</span><span><i class="m"></i>Day 60 check-in email</span></p>
@@ -377,7 +418,8 @@
 
     <section class="sec on-sheet moments" id="why" data-ribbon="r">
       <div class="wrap">
-                <div class="moments-grid">
+        <p class="kicker">The same four parts each time</p>
+        <div class="moments-grid">
           <div>
             <h2 class="display" id="whyTitle">What&rsquo;s in each guide.</h2>
           </div>

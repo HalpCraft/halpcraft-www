@@ -29,6 +29,8 @@
     .top .shot img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; box-shadow: 0 30px 60px -24px rgba(0,0,0,.5); }
     .top .shot figcaption { background: var(--paper); border-radius: 10px; padding: 6px 12px; width: fit-content; }
     .seen .display { font-size: clamp(2.1rem, 4.6vw, 4.2rem); max-width: 22ch; line-height: 1.08; }
+    .pull { margin-top: 32px; font: italic 400 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--serif); color: var(--azure); max-width: 16em; }
+    .belief { font-size: clamp(1.8rem, 3.9vw, 3.6rem); line-height: 1.12; max-width: 26ch; }
     .more { margin-top: 32px; }
     @media (max-width: 860px) { .top .shot { justify-self: start; max-width: 300px; } }
   </style>
@@ -73,18 +75,29 @@
 
     <section class="sec on-sheet" data-ribbon="l">
       <div class="wrap">
+        <p class="kicker">How I built it</p>
         <div class="split">
-          <h2 class="sec-title">How I built it</h2>
+          <div>
+            <h2 class="sec-title">I&rsquo;m an executive leader, not a developer.</h2>
+            <p class="pull">The best solutions are almost always the simplest ones.</p>
+          </div>
           <div class="prose">
-            <p>I&rsquo;m an executive leader with an MBA. I&rsquo;ve spent about two decades working on business problems and backing the people solving them.</p>
-            <p>I&rsquo;m not a developer, so I used AI to help me design and build HalpCraft.</p>
+            <p>I have an MBA, and I&rsquo;ve spent about two decades working on business problems and backing the people solving them.</p>
+            <p>I used AI to help me design and build HalpCraft.</p>
             <p>I kept it simple because managers are already busy. Onboarding Nudges works in the calendar you already use, so there&rsquo;s no new app to learn.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec on-paper" data-ribbon="r">
+    <section class="sec on-azure" data-ribbon="r">
+      <div class="wrap">
+        <p class="kicker">What I believe</p>
+        <h2 class="belief">If a manager gets a reminder on the right day, they&rsquo;ll almost always do the right thing by their people.</h2>
+      </div>
+    </section>
+
+    <section class="sec on-paper" data-ribbon="l">
       <div class="wrap">
         <h2 class="sec-title">What we make</h2>
         <ol class="rows">
@@ -95,7 +108,7 @@
       </div>
     </section>
 
-    <section class="sec on-sage last" data-ribbon="l">
+    <section class="sec on-sage last" data-ribbon="r">
       <div class="wrap">
         <h2 class="sec-title">Got a question?</h2>
         <p class="sec-lead">Email <a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a> and we&rsquo;ll reply within 24 hours.</p>

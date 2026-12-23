@@ -36,16 +36,34 @@ const lay = () => { for (const r of ribs) {
   r.len = r.path.getTotalLength(); r.path.style.strokeDasharray = r.len;
 } };
 
-// decks: each fan of cards is dealt once, as it comes into view
-for (const el of $$('.tool')) {
-  const cards = $$('.deck .card', el), n = cards.length, tall = !!el.querySelector('.deck .tall');
-  const deal = () => cards.forEach((c, i) => { const o = i - (n - 1) / 2;
-    c.style.transform = 'translate(-50%,-50%) ' + (tall ? `translate(${o * 34}%,${o * 7}%) rotate(${o * 5}deg) scale(.72)` : `translate(${o * 14}%,${o * 88 / Math.max(1, n - 1)}%) scale(${n > 3 ? .5 : .62})`); });
-  cards.forEach((c, i) => { c.style.zIndex = 9 - i; });
-  if (still || !seenObs) { deal(); continue; }
-  cards.forEach(c => { c.style.transform = 'translate(-50%,-50%) scale(.62)'; });
-  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); cards.forEach((c, i) => { c.style.transition = `transform .8s cubic-bezier(.2,.8,.2,1) ${i * .08}s`; }); deal(); } }, { threshold: .25 }).observe(el.querySelector('.deck'));
-}
+// decks
+const decks = $$('.tool').map(el => ({ el, dir: el.classList.contains('rev') ? 1 : -1, stage: el.querySelector('.stage'), cards: $$('.deck .card', el), lis: $$('.beats li', el), on: 0, tall: !!el.querySelector('.deck .tall') }));
+const span = d => d.el.offsetHeight - d.stage.offsetHeight * 2;
+const pageTop = el => el.getBoundingClientRect().top + scrollY;
+for (const d of decks) d.el.addEventListener('click', e => {
+  const b = e.target.closest('.beats button'); if (!b || still) return;
+  scrollTo({ top: pageTop(d.el) + span(d) * (d.lis.indexOf(b.closest('li')) + .2) / d.cards.length, behavior: 'smooth' });
+});
+const fan = $$('.fan .card');
+let mx = 0, my = 0, tx = 0, ty = 0, seen = false;
+const step = () => {
+  const W = innerWidth, H = innerHeight;
+  fan.forEach((c, i) => { const s = still ? 0 : clamp(scrollY / 600), q = [[-14, -24, -9], [27, -6, 8], [-6, 17, -3]][i], m = (i + 1) * 4;
+    c.style.transform = `translate(-50%,-50%) translate(${q[0] * (1 + s) * W / (W > 860 ? 260 : 140) + tx * m}px,${q[1] * (1 + s * .8) * W / (W > 860 ? 210 : 130) + ty * m}px) rotate(${q[2] * (1 + s)}deg)`; });
+  for (const r of ribs) { const el = r.host.closest('.tool') || r.host, b = el.getBoundingClientRect();
+    if (b.bottom < -H || b.top > H * 2) continue;
+    r.path.style.strokeDashoffset = r.len * (1 - (still ? 1 : r.kind === 'open' ? clamp(.72 + scrollY / 900) : clamp(.3 + (H - b.top) / (b.height + H * .2) * .8))); }
+  for (const d of decks) { const top = d.el.getBoundingClientRect().top, n = d.cards.length;
+    if (top > H * 1.5 || top + d.el.offsetHeight < -H) continue;
+    const pos = still ? 0 : clamp(-top / span(d)) * n, k = still ? 0 : Math.min(n - 1, Math.floor(pos) + ease(clamp((pos % 1 - .5) / .5)));
+    d.cards.forEach((c, i) => { const x = i - k, u = clamp(-x); let t;
+      if (still) { const o = i - (n - 1) / 2; t = d.tall ? `translate(${o * 34}%,${o * 7}%) rotate(${o * 5}deg) scale(.72)` : `translate(${o * 14}%,${o * 88 / (n - 1)}%) scale(${n > 3 ? .5 : .62})`; }
+      else if (x >= 0) t = `translate(${-d.dir * x * (d.tall ? 11 : 4.5)}%,${-x * (d.tall ? 2 : 8)}%) rotate(${-d.dir * x * (d.tall ? 5 : 2.6)}deg) scale(${1 - x * .07})`;
+      else t = `translate(${d.dir * u * W * .8}px,${-u * 18}%) rotate(${d.dir * u * 24}deg)`;
+      c.style.transform = 'translate(-50%,-50%) ' + t + (still || x > .6 ? '' : ` rotateY(${tx * 5}deg) rotateX(${-ty * 5}deg)`);
+      c.style.zIndex = 9 - i; c.style.visibility = u >= 1 ? 'hidden' : 'visible'; });
+    const on = Math.round(k); if (on !== d.on) { d.on = on; d.lis.forEach((l, i) => l.classList.toggle('on', i === on)); } }
+};
 
 // "Try one free" forms
 for (const form of $$('[data-free-nudge]')) form.addEventListener('submit', async e => {
@@ -59,17 +77,6 @@ for (const form of $$('[data-free-nudge]')) form.addEventListener('submit', asyn
     form.hidden = true; form.style.display = 'none'; box.querySelector('[data-note]').hidden = true; box.querySelector('[data-ok]').hidden = false;
   } catch { err.hidden = false; btn.disabled = false; }
 });
-
-const fan = $$('.fan .card');
-let mx = 0, my = 0, tx = 0, ty = 0, seen = false;
-const step = () => {
-  const W = innerWidth, H = innerHeight;
-  fan.forEach((c, i) => { const s = still ? 0 : clamp(scrollY / 600), q = [[-14, -24, -9], [27, -6, 8], [-6, 17, -3]][i], m = (i + 1) * 4;
-    c.style.transform = `translate(-50%,-50%) translate(${q[0] * (1 + s) * W / (W > 860 ? 260 : 140) + tx * m}px,${q[1] * (1 + s * .8) * W / (W > 860 ? 210 : 130) + ty * m}px) rotate(${q[2] * (1 + s)}deg)`; });
-  for (const r of ribs) { const b = r.host.getBoundingClientRect();
-    if (b.bottom < -H || b.top > H * 2) continue;
-    r.path.style.strokeDashoffset = r.len * (1 - (still ? 1 : r.kind === 'open' ? clamp(.72 + scrollY / 900) : clamp(.3 + (H - b.top) / (b.height + H * .2) * .8))); }
-};
 
 // the ribbon that follows the mouse: a chain of points, thin at the tail
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !still;

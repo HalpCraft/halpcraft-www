@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Between Two Minds | HalpCraft</title>
-  <meta name="description" content="Between Two Minds is a private online journal in three books: one for self-doubt, one for looking back on something that happened, and one for writing freely." />
+  <meta name="description" content="Between Two Minds by HalpCraft: a private place to write your own story, in three books. Answer the imposter voice, look back on what happened, or free write." />
   <link rel="canonical" href="https://www.halpcraft.com/between-two-minds" />
   <meta name="theme-color" content="#F3EFE7" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="HalpCraft" />
   <meta property="og:title" content="Between Two Minds | HalpCraft" />
-  <meta property="og:description" content="A private online journal in three books: self-doubt, looking back, and writing freely." />
+  <meta property="og:description" content="Write your own story, in three books: imposter syndrome, productive reflection and free writing." />
   <meta property="og:url" content="https://www.halpcraft.com/between-two-minds" />
   <meta property="og:image" content="https://www.halpcraft.com/logos/halpcraft-og.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -29,11 +29,12 @@
     .hero h1 { font-size: clamp(2.9rem, 7.6vw, 6.8rem); }
     .hero .lead { margin: 20px auto 28px; text-wrap: balance; }
     .hero .actions { justify-content: center; }
-    .need { margin-top: 18px; }
     .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); gap: clamp(14px, 4vw, 56px); justify-content: center; margin-top: clamp(40px, 5vw, 64px); }
     .shelf .bk { height: auto; aspect-ratio: 3 / 4; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
     .shelf a { display: block; text-decoration: none; perspective: 1400px; border-radius: 10px; }
     .shelf a:hover .bk { transform: rotateY(-14deg) translateY(-6px); }
+    .claim { font: 400 clamp(1.5rem, 2.5vw, 2.2rem)/1.2 var(--serif); }
+    .what .split { margin-top: clamp(36px, 5vw, 72px); }
     .trio { flex-direction: row; gap: 5%; align-items: center; justify-content: center; background: #EDE8DC; }
     .trio .bk { flex: 1; height: auto; aspect-ratio: 3 / 4; }
     .face .pnl p { font-size: 1.25em; } .face .pnl span { font-size: max(.72em, 9px); }
@@ -99,11 +100,10 @@
 
     <section class="sec on-paper hero" data-ribbon="l">
       <div class="wrap">
-        <p class="kicker">A private online journal in three books</p>
+        <p class="kicker">Write your own story</p>
         <h1>Between Two Minds</h1>
-        <p class="lead">Two Minds is for self-doubt. Look Back is for something that happened. Blank Pages is for anything else.</p>
+        <p class="lead">A private place to write, in three books. Answer the voice that says you got lucky, make sense of something that happened, or start with a blank page.</p>
         <div class="actions"><a class="btn" href="https://btm.halpcraft.com/">Start writing</a><a class="link" href="#how">How it works</a></div>
-        <p class="label need">It&rsquo;s free while in development. To write, you need an account: just an email and a password.</p>
         <div class="shelf">
           <a href="#two-minds" aria-label="Book one: Two Minds, imposter syndrome"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></a>
           <a href="#look-back" aria-label="Book two: Look Back, productive reflection"><div class="bk bk--back"><q>What worked, and what comes next.</q><b style="font-size:15.5cqw">Look Back</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-back"/></svg><span class="bk-foot"><i>Productive reflection</i><span><span>Book two</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></a>
@@ -112,7 +112,20 @@
       </div>
     </section>
 
-    <!-- How it works -->
+    <section class="sec on-sheet what" data-ribbon="r">
+      <div class="wrap">
+        <h2 class="display">Some days the hardest conversation is the one in your own head.</h2>
+        <div class="split">
+          <p class="claim">You already know the voice. It tells you to wait, to double-check, to carry it all yourself.</p>
+          <div class="prose">
+            <p>Between Two Minds gives you somewhere to answer it. Every entry is a new page in your own story, about work, home or anything in between.</p>
+            <p>It isn&rsquo;t a personality test and it isn&rsquo;t homework. It&rsquo;s a few minutes of clear thinking, written down, so you can see it for what it is.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works: pins to the screen and deals its cards -->
     <section class="tool" id="how">
       <div class="stage on-sage" data-ribbon="l">
         <div class="wrap">
@@ -122,12 +135,12 @@
             <div class="card wide"><div class="face spread"><div><small>Page 4</small><h3>Two Minds</h3><div class="pnl "><span>What was going on</span><p>Presenting to the board next week.</p></div><div class="pnl "><span>Carried forward</span><p>Lead with the risk.</p></div></div><div><small>Page 5</small><h3>Look Back</h3><div class="pnl pnl--back"><span>What happened</span><p>Quarterly review with the team.</p></div><div class="pnl pnl--back"><span>Next step</span><p>Send the summary.</p></div></div></div></div>
           </div>
           <div class="info">
-            <h2>How it works</h2>
-            <p class="tag">Each entry is one page, as long or short as you like.</p>
+            <h2>One page at a time.</h2>
+            <p class="tag">Write as much or as little as you like.</p>
             <ol class="beats">
-              <li><b>Choose a book</b><div><p>Two Minds, Look Back or Blank Pages, depending on what&rsquo;s on your mind.</p></div></li>
-              <li><b>Write a page</b><div><p>Answer a few questions, or write freely. If you don&rsquo;t like a question, swap it.</p></div></li>
-              <li><b>Read it back</b><div><p>Your pages are kept in order, so you can see which doubts keep coming back and what helped.</p></div></li>
+              <li class="on"><button type="button">Choose a book</button><div><p>Two Minds when the imposter voice is loud. Look Back when something needs making sense of. Blank Pages when you just need to get it out.</p></div></li>
+              <li><button type="button">Write a page</button><div><p>Each book offers a few good questions, or none at all. If one doesn&rsquo;t land, swap it for another.</p></div></li>
+              <li><button type="button">Read your story back</button><div><p>Every page is kept in order. Over time you&rsquo;ll see which voice turns up most, and what keeps working.</p></div></li>
             </ol>
             <div class="go"><a class="btn" href="https://btm.halpcraft.com/">Start writing</a></div>
           </div>
@@ -135,13 +148,13 @@
       </div>
     </section>
 
-    <section class="sec on-azure bookrow" id="two-minds" data-ribbon="r">
+    <section class="sec on-azure bookrow cover" id="two-minds" data-ribbon="r">
       <div class="wrap">
         <div class="split">
           <div>
-            <p class="kicker">Book one, for self-doubt</p>
+            <p class="kicker">Book one, imposter syndrome</p>
             <h2 class="sec-title">Two Minds</h2>
-            <div class="prose"><p>For when you feel like you got lucky, don&rsquo;t belong, or are about to be found out. Some people call it imposter syndrome.</p><p>Pick a hero, the part of you that knows what it&rsquo;s doing, and a villain, the voice that doubts you. The questions change depending on which two you pick.</p><p>Three questions take about 3 minutes. Seven take about 10.</p></div>
+            <div class="prose"><p>For when a voice says you got lucky, you don&rsquo;t belong, or someone is about to find you out.</p><p>Choose your hero, the part of you that knows what it&rsquo;s doing. Then choose the voice pushing back. Each pairing changes the questions, and you write the chapter where you answer it.</p><p>Pick a quick page of three questions in about 3 minutes, or go deeper with seven in about 10.</p></div>
             <a class="btn" href="https://btm.halpcraft.com/">Start writing</a>
           </div>
           <div class="page page--mind">
@@ -164,9 +177,9 @@
             <div class="pnl pnl--back"><span>One next step</span><p>Something small and specific you will actually do.</p></div>
           </div>
           <div>
-            <p class="kicker">Book two, for looking back</p>
+            <p class="kicker">Book two, productive reflection</p>
             <h2 class="sec-title">Look Back</h2>
-            <div class="prose"><p>For something that happened at work or at home, like a meeting, a decision or a hard conversation.</p><p>Write what worked, what you&rsquo;d change, what you learned and one next step.</p></div>
+            <div class="prose"><p>Something happened, at work or at home. A meeting, a conversation, a decision, a day.</p><p>Write down what worked, what you&rsquo;d change and what you learned, then end the page with one next step.</p></div>
             <a class="btn" href="https://btm.halpcraft.com/">Start writing</a>
           </div>
         </div>
@@ -177,9 +190,9 @@
       <div class="wrap">
         <div class="split">
           <div>
-            <p class="kicker">Book three, for anything else</p>
+            <p class="kicker">Book three, free write</p>
             <h2 class="sec-title">Blank Pages</h2>
-            <div class="prose"><p>A blank page. Write whatever you like.</p><p>If you get stuck, ask for a question to start you off.</p></div>
+            <div class="prose"><p>No structure and no questions. Start anywhere, in your own words.</p><p>If the page stays blank, ask for a nudge to get going.</p></div>
             <a class="btn" href="https://btm.halpcraft.com/">Start writing</a>
           </div>
           <div class="page page--free">
@@ -190,31 +203,11 @@
       </div>
     </section>
 
-    <section class="sec on-paper" data-ribbon="r">
-      <div class="wrap">
-        <div class="split">
-          <div>
-            <h2 class="sec-title">When to use it</h2>
-            <p class="sec-lead">It works best soon after something happens, while you still remember the details.</p>
-          </div>
-          <ul class="moments">
-            <li>After a conversation that went badly.</li>
-            <li>Before a decision you keep putting off.</li>
-            <li>When something small keeps bothering you.</li>
-            <li>At the end of a long week.</li>
-          </ul>
-        </div>
-        <ul class="rows">
-          <li><h3>Private to your account</h3><p>You can look around without signing up. To write, you need an account, so your pages are there next time you sign in.</p></li>
-          <li><h3>Your face on the covers</h3><p>Add a photo and it goes on the cover of all three books. The photo stays on your device.</p></li>
-        </ul>
-      </div>
-    </section>
-
     <section class="sec on-ink cast" id="cast" data-ribbon="l">
       <div class="wrap">
-                <h2 class="sec-title">The ten characters in Two Minds</h2>
-        <h3>Heroes, the part of you that knows what it&rsquo;s doing</h3>
+        <p class="kicker">The cast of Two Minds</p>
+        <h2 class="sec-title">Five heroes. Five villains. All of them you.</h2>
+        <h3>The part of you that turned up</h3>
         <ul tabindex="0" aria-label="The heroes">
           <li><img loading="lazy" decoding="async" src="/images/btm/horizon.webp" alt="Horizon" width="480" height="480" /><h4>Horizon</h4><p>Sees what things could be, and gets other people to see it too.</p><q>People move when you show them the picture. So show them.</q></li>
           <li><img loading="lazy" decoding="async" src="/images/btm/lens.webp" alt="The Lens" width="480" height="480" /><h4>The Lens</h4><p>Cuts through the noise and names what is actually going on.</p><q>You can see it. Say it plainly and the rest will catch up.</q></li>
@@ -222,7 +215,7 @@
           <li><img loading="lazy" decoding="async" src="/images/btm/forge.webp" alt="The Forge" width="480" height="480" /><h4>The Forge</h4><p>Steps up when it is heavy. Holds a line nobody else is holding.</p><q>You have carried worse than this and it held. Hold the line.</q></li>
           <li><img loading="lazy" decoding="async" src="/images/btm/signal.webp" alt="The Signal" width="480" height="480" /><h4>The Signal</h4><p>Reads people, and says the true thing out loud.</p><q>Your read is usually right. Back it and say it.</q></li>
         </ul>
-        <h3>Villains, the voice that doubts you</h3>
+        <h3>The voice pushing back</h3>
         <ul tabindex="0" aria-label="The villains">
           <li><img loading="lazy" decoding="async" src="/images/btm/mirage.webp" alt="The Mirage" width="480" height="480" /><h4>The Mirage</h4><p>Keeps the real version of you somewhere up ahead, so this one never counts.</p><q>You will be the real thing once the next one is done.</q></li>
           <li><img loading="lazy" decoding="async" src="/images/btm/fog.webp" alt="The Fog" width="480" height="480" /><h4>The Fog</h4><p>Makes being certain the price of being allowed to speak.</p><q>You do not know enough yet. Someone else knows more.</q></li>
@@ -230,14 +223,35 @@
           <li><img loading="lazy" decoding="async" src="/images/btm/furnace.webp" alt="The Furnace" width="480" height="480" /><h4>The Furnace</h4><p>Turns proving you deserve it into the job. Stopping feels like being caught.</p><q>If you put it down, they will see.</q></li>
           <li><img loading="lazy" decoding="async" src="/images/btm/echo.webp" alt="The Echo" width="480" height="480" /><h4>The Echo</h4><p>Keeps you agreeable so nobody looks too closely.</p><q>Do not make this harder than it needs to be.</q></li>
         </ul>
-        <p class="foot-line">The villains are habits that capable people fall into, at work and at home. Naming one makes it easier to answer.</p>
+        <p class="foot-line">The villains aren&rsquo;t other people. They&rsquo;re the habits capable people carry, at work and at home. Naming one makes it easier to answer.</p>
+      </div>
+    </section>
+
+    <section class="sec on-paper" data-ribbon="r">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 class="sec-title">Whenever something keeps replaying.</h2>
+            <p class="sec-lead">It works best close to the moment, while it still has a hold on you.</p>
+          </div>
+          <ul class="moments">
+            <li>After a conversation that didn&rsquo;t go the way you wanted.</li>
+            <li>Before a decision you keep circling.</li>
+            <li>When something small is taking up a lot of room.</li>
+            <li>At the end of a long week, to put it down.</li>
+          </ul>
+        </div>
+        <ul class="rows">
+          <li><h3>Private to your account</h3><p>You can look around first. Writing a page needs an account, just your email and a password, so your story is there the next time you sign in.</p></li>
+          <li><h3>Your face on the covers</h3><p>Add your own photo and it becomes the portrait on all three books. It stays on your device.</p></li>
+        </ul>
       </div>
     </section>
 
     <section class="sec on-azure last" data-ribbon="l">
       <div class="wrap">
-        <h2 class="display">Write your first page.</h2>
-        <p class="sec-lead">It takes about 3 minutes.</p>
+        <h2 class="display">The story you tell yourself shapes the next page.</h2>
+        <p class="sec-lead">Write a kinder draft.</p>
         <div class="actions"><a class="btn" href="https://btm.halpcraft.com/">Start writing</a><a class="link" href="/about">Who&rsquo;s behind it</a></div>
       </div>
     </section>

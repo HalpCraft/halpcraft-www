@@ -30,8 +30,12 @@
     .opener .lead { margin: 26px 0 32px; }
     .fan { position: relative; height: clamp(380px, 46vw, 560px); perspective: 1400px; }
     .fan .wide { --w: min(34vw, 420px); } .fan .tall { --w: min(17vw, 215px); }
-    .also { padding-block: clamp(56px, 7vw, 96px) calc(clamp(56px, 7vw, 96px) + var(--round)); } .also-row { display: flex; gap: clamp(28px, 5vw, 72px); align-items: center; } .also-book { flex: none; width: clamp(110px, 15vw, 190px); aspect-ratio: 3 / 4; } .also h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); } .also .lead { margin: 12px 0 18px; }
-    .try .split { align-items: center; } .try .free-form { margin-top: 0; }
+    .index { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; }
+    .index .wrap { display: flex; gap: 8px 26px; }
+    .index a { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; opacity: .8; border-block: 2px solid transparent; }
+    .index a[aria-current] { opacity: 1; border-bottom-color: currentColor; }
+    .indev { z-index: 3; } .indev .wrap { display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline; padding-block: 34px; } .indev .kicker { margin: 0; }
+    .tool { --deal: 30; } .try { display: flex; align-items: center; } .try .split { align-items: center; } .try .free-form { margin-top: 0; }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
@@ -47,6 +51,7 @@
     @media (max-width: 860px) {
       .opener > .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px 40px; }
       .fan { height: clamp(270px, 72vw, 440px); } .fan .wide { --w: min(62vw, 400px); } .fan .tall { --w: min(33vw, 215px); }
+      .index { display: none; }
       .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
   </style>
@@ -106,16 +111,17 @@
             <h2>Onboarding Nudges</h2>
             <p class="tag">Ten calendar reminders for your new hire&rsquo;s first 150 days.</p>
             <ol class="beats">
-              <li><b>It lands in your calendar</b><div><p>We email you one calendar file. Open it and all ten reminders are in your calendar.</p></div></li>
-              <li><b>It tells you what to do and say</b><div><p>Each reminder links to a short guide. Most take 10 to 20 minutes.</p></div></li>
-              <li><b>It keeps going to Day 150</b><div><p>Five come by Day 25. The other five are spread out to Day 150.</p></div></li>
+              <li class="on"><button type="button">It lands in your calendar</button><div><p>We email you one calendar file. Open it and all ten reminders are in your calendar.</p></div></li>
+              <li><button type="button">It tells you what to do and say</button><div><p>Each reminder links to a short guide. Most take 10 to 20 minutes.</p></div></li>
+              <li><button type="button">It keeps going to Day 150</button><div><p>Five come by Day 25. The other five are spread out to Day 150.</p></div></li>
             </ol>
             <div class="go"><a class="btn" href="/onboarding-nudges">See how it works</a><span><a class="link" href="https://buy.stripe.com/cNi9AM9Mcgh60yYcBO0Ba0c">Buy now</a>, $49 NZD per new hire</span></div>
           </div>
         </div>
+        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges" aria-current="true">Onboarding Nudges</a><a href="#score">Onboarding Score</a></div></nav>
       </div>
     </section>
-    <section class="sec on-paper try" id="free-nudge" data-ribbon="r">
+    <section class="sec cover on-paper try" id="free-nudge" data-ribbon="r">
       <div class="wrap split">
         <div>
           <h2 class="sec-title">Try one free.</h2>
@@ -146,18 +152,19 @@
             <h2>Onboarding Score</h2>
             <p class="tag">Five yes or no questions about your last new hire.</p>
             <ol class="beats">
-              <li><b>What it asks</b><div><p>Things like whether their logins were ready, and whether you checked in during week one.</p></div></li>
-              <li><b>What you get</b><div><p>A score out of five, and a list of what you missed.</p></div></li>
-              <li><b>What it costs</b><div><p>Nothing. We ask for your email before we show your score, and send you one free reminder.</p></div></li>
+              <li class="on"><button type="button">What it asks</button><div><p>Things like whether their logins were ready, and whether you checked in during week one.</p></div></li>
+              <li><button type="button">What you get</button><div><p>A score out of five, and a list of what you missed.</p></div></li>
+              <li><button type="button">What it costs</button><div><p>Nothing. We ask for your email before we show your score, and send you one free reminder.</p></div></li>
             </ol>
             <div class="go"><a class="btn" href="/quiz">Take the quiz</a><span>Under 60 seconds</span></div>
           </div>
         </div>
+        <nav class="index" aria-label="Jump to a tool"><div class="wrap"><a href="#nudges">Onboarding Nudges</a><a href="#score" aria-current="true">Onboarding Score</a></div></nav>
       </div>
     </section>
 
     <!-- Who's behind it -->
-    <section class="sec founder on-paper" id="founder"><span id="believe"></span>
+    <section class="sec cover founder on-paper" id="founder"><span id="believe"></span>
       <div class="wrap">
         <img src="/damian.jpg" alt="Damian Sicely, founder of HalpCraft" width="400" height="533" loading="lazy" />
         <div>
@@ -169,21 +176,6 @@
       </div>
     </section>
 
-    <!-- Also from HalpCraft -->
-    <section class="sec on-sheet also" id="btm" data-ribbon="r">
-      <div class="wrap">
-        <div class="also-row">
-          <div class="also-book" aria-hidden="true"><div class="bk bk--mind"><q>The voice says you got lucky. Write back.</q><b style="font-size:15cqw">Two Minds</b><svg><use href="#bust"/></svg><svg class="line"><use href="#m-mind"/></svg><span class="bk-foot"><i>Imposter syndrome</i><span><span>Book one</span><img src="/logos/halpcraft-mark-on-light.png" alt="" /><span>Written by you</span></span></span></div></div>
-          <div>
-            <p class="kicker">Also from HalpCraft</p>
-            <h2>Between Two Minds</h2>
-            <p class="lead">A private online journal for when something&rsquo;s on your mind. It&rsquo;s free while in development.</p>
-            <a class="link" href="/between-two-minds">See Between Two Minds</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Close -->
     <section class="coast photo">
       <img src="/images/home/nz-coast-2000.jpg" srcset="/images/home/nz-coast-1000.jpg 1000w, /images/home/nz-coast-2000.jpg 2000w" sizes="100vw" width="2000" height="1000" loading="lazy" decoding="async" alt="Sunset behind an island off the New Zealand coast, framed by a tree and flax in silhouette." />
@@ -191,6 +183,14 @@
         <h2>Try one before you buy.</h2>
         <p>We&rsquo;ll put one reminder in your calendar for 9am tomorrow.</p>
         <a class="btn" href="#free-nudge">Try one free</a>
+      </div>
+    </section>
+
+    <!-- In development -->
+    <section class="indev on-ink" id="btm">
+      <div class="wrap">
+        <p class="kicker">In development</p>
+        <p>Between Two Minds is a private online journal. It&rsquo;s free while in development. <a class="link" href="/between-two-minds">Take a look</a></p>
       </div>
     </section>
   </main>

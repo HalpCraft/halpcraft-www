@@ -36,19 +36,12 @@
     .who .split { align-items: center; } .who .rows { margin-top: 32px; } .who .rows > li { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 20px 0; } .who h3 { font-size: clamp(1.3rem, 1.9vw, 1.6rem); }
     .who .shot img { aspect-ratio: 4 / 5; object-fit: cover; }
     .watch .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } .watch .gets { list-style: none; margin-top: 28px; border-top: 1px solid var(--rule); } .watch .gets li { padding: 12px 0; border-bottom: 1px solid var(--rule); color: var(--ink-soft); }
-    .ten ol { list-style: none; margin-top: clamp(32px, 4vw, 56px); border-top: 2px solid var(--ink); }
-    .ten li { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 6fr); gap: 4px 28px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
-    .ten .when { font-weight: 600; color: var(--azure); } .ten h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); } .ten li p { color: var(--ink-soft); }
     .cost .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 64px); }
     .cost .three > div { border-top: 2px solid var(--ink); padding-top: 20px; display: flex; flex-direction: column; align-items: flex-start; } .cost h3 { font-size: 1.3rem; }
     .cost .big { font: 400 clamp(3.2rem, 6vw, 5.4rem)/1 var(--serif); letter-spacing: -.03em; margin: 14px 0 10px; } .cost .big small { font: 500 1rem var(--sans); letter-spacing: 0; margin-left: .4em; } .cost .btn { margin-top: 22px; } .cost .foot { margin-top: 36px; color: var(--ink-soft); max-width: 44em; }
     .asks .split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .asks details { border-bottom: 1px solid var(--rule); } .asks details:first-child { border-top: 2px solid var(--ink); }
     .asks summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 24px; gap: 16px; align-items: baseline; padding: 18px 0; font: 400 clamp(1.15rem, 1.6vw, 1.4rem)/1.25 var(--serif); }
     .asks summary::-webkit-details-marker { display: none; } .asks summary::after { content: "+"; font: 400 1.4rem/1 var(--sans); color: var(--azure); text-align: right; } .asks details[open] summary::after { content: "\2212"; } .asks .a { padding: 0 40px 20px 0; color: var(--ink-soft); }
-    @media (prefers-reduced-motion: no-preference) {
-      .js .ten li { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.3,.8,.3,1); transition-delay: calc(var(--i) * 90ms); }
-      .js .ten .is-in li { opacity: 1; transform: none; }
-    }
     .founder { display: flex; align-items: center; }
     .founder .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 96px); align-items: center; }
     .founder img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
@@ -65,7 +58,7 @@
     @media (max-width: 860px) {
       .opener > .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 20px 40px; }
       .fan { height: clamp(270px, 72vw, 440px); } .fan .wide { --w: min(62vw, 400px); } .fan .tall { --w: min(33vw, 215px); }
-        .who .split, .watch .split, .asks .split, .cost .three { grid-template-columns: minmax(0, 1fr); } .who .shot { max-width: 420px; } .who .shot img { aspect-ratio: 5 / 4; } .ten li { grid-template-columns: minmax(0, 1fr); }
+        .who .split, .watch .split, .asks .split, .cost .three { grid-template-columns: minmax(0, 1fr); } .who .shot { max-width: 420px; } .who .shot img { aspect-ratio: 5 / 4; }
       .founder .wrap { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 320px; }
     }
     @media (prefers-reduced-motion: reduce) { .coast { margin-top: calc(-1 * var(--round)); } }
@@ -166,21 +159,6 @@
           </ul>
         </div>
         <div class="wt" data-walkthrough aria-label="Animated walkthrough: buying, setting up and receiving Onboarding Nudges"></div>
-      </div>
-    </section>
-
-    <!-- The ten -->
-    <section class="sec on-sheet ten" id="ten" data-ribbon="r">
-      <div class="wrap">
-        <h2 class="sec-title">What comes up, and when</h2>
-        <ol data-motion>
-          <li style="--i:0"><span class="when">One week before</span><h3>The Team Signal</h3></li>
-          <li style="--i:1"><span class="when">Day 1</span><h3>The Belonging Ritual</h3></li>
-          <li style="--i:2"><span class="when">End of week 1</span><h3>Clarity &amp; Connection Check</h3></li>
-          <li style="--i:3"><span class="when">Day 12</span><h3>The Pace Setter</h3></li>
-          <li style="--i:4"><span class="when">Day 25</span><h3>The Ethos Guard</h3></li>
-          <li style="--i:5"><span class="when">Month 2 to Day 150</span><h3>Five more</h3><p>You see all ten, with their dates and guides, when you get your calendar file.</p></li>
-        </ol>
       </div>
     </section>
 

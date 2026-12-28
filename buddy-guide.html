@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Buddy Guide: helping a new starter settle in | HalpCraft</title>
+  <meta name="description" content="A free one-page guide to who does what when someone new starts: the manager, the buddy, or one person doing both." />
+  <link rel="canonical" href="https://www.halpcraft.com/buddy-guide" />
+  <meta name="theme-color" content="#F3EFE7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HalpCraft" />
+  <meta property="og:title" content="The Buddy Guide | HalpCraft" />
+  <meta property="og:description" content="A free one-page guide to who does what when someone new starts." />
+  <meta property="og:url" content="https://www.halpcraft.com/buddy-guide" />
+  <meta property="og:image" content="https://www.halpcraft.com/logos/halpcraft-og.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/logos/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <style>
+    .bg-hero { padding-block: clamp(40px, 7vw, 96px) clamp(28px, 4vw, 48px); }
+    .bg-hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); max-width: 16em; }
+    .bg-hero h1 em { font-style: normal; color: var(--azure); }
+    .bg-hero .lead { margin: 22px 0 28px; }
+    .bg-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .bg-sec { padding-block: clamp(28px, 4vw, 52px); }
+    .bg-sec h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 18px; }
+    .setups { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .setups div { background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 22px; }
+    .setups b { display: block; margin-bottom: 6px; }
+    .setups p { color: var(--ink-soft); font-size: 16px; }
+    .wdw { width: 100%; border-collapse: collapse; font-size: 16px; }
+    .wdw th, .wdw td { text-align: left; vertical-align: top; padding: 14px 12px; border-bottom: 1px solid var(--rule); }
+    .wdw thead th { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); }
+    .wdw thead th.b { color: var(--azure); }
+    .wdw tbody th { width: 9em; font-weight: 600; }
+    .wdw td { color: var(--ink-soft); }
+    .nd { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #096977; border-radius: 6px; padding: 3px 9px; }
+    .key { display: flex; gap: 10px; align-items: baseline; margin-top: 14px; color: var(--ink-mute); font-size: 15px; }
+    .key .nd { margin: 0; }
+    .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
+    .hats { background: #171714; color: #F3EFE7; border-radius: 16px; padding: clamp(22px, 3vw, 34px); }
+    .hats h2 { color: #F3EFE7; }
+    .hats li { margin: 0 0 12px 1.1em; color: rgba(243,239,231,.86); }
+    .hats li b { color: #F3EFE7; }
+    .side ol { margin-left: 1.2em; color: var(--ink-soft); } .side ol li { margin-bottom: 8px; }
+    .side p { color: var(--ink-soft); }
+    .side h2 + ol { margin-bottom: 28px; }
+    .bg-cta { border-top: 1.5px solid var(--ink); padding-top: 28px; display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; }
+    @media (max-width: 820px) {
+      .setups, .two { grid-template-columns: 1fr; }
+      .wdw thead { display: none; }
+      .wdw tr { display: block; border-bottom: 1px solid var(--rule); padding: 10px 0; }
+      .wdw th, .wdw td { display: block; border: 0; padding: 4px 0; width: auto; }
+      .wdw td:nth-of-type(1)::before { content: "Manager: "; font-weight: 600; color: var(--ink); }
+      .wdw td:nth-of-type(2)::before { content: "Buddy: "; font-weight: 600; color: #096977; }
+    }
+  </style>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="HalpCraft home"><img src="/logos/halpcraft-logo-on-light.png" alt="HalpCraft" width="1935" height="480" fetchpriority="high" /></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <a class="btn cta" href="/downloads/HalpCraft-Buddy-Guide.pdf" download>Download PDF</a>
+      <nav id="navLinks" aria-label="Main">
+        <a href="/onboarding-nudges">Onboarding Nudges</a>
+        <a href="/quiz">Onboarding Score</a>
+        <a href="/between-two-minds">Between Two Minds</a>
+        <a href="/about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="bg-hero"><div class="wrap">
+      <p class="kicker">Free guide</p>
+      <h1>The Buddy Guide: <em>helping a new starter settle in</em></h1>
+      <p class="lead">Every new starter needs two kinds of support. The role: expectations, feedback and the bigger conversations, which sit with their manager. The everyday: where things are, who does what and how things really work here, which sits with a buddy. Little and often beats one long welcome, so the more often the buddy catches up, the better.</p>
+      <div class="bg-actions"><a class="btn" href="/downloads/HalpCraft-Buddy-Guide.pdf" download>Download the one-page PDF</a><span class="label">Free. No email needed. Print it or send it to your buddy.</span></div>
+    </div></section>
+
+    <section class="bg-sec"><div class="wrap">
+      <h2>Who&rsquo;s the buddy in your team?</h2>
+      <div class="setups">
+        <div><b>A teammate</b><p>The manager and the buddy split the work, using the table below.</p></div>
+        <div><b>The manager</b><p>Common in small teams. You cover both columns, without doing anything twice. See &ldquo;Wearing both hats&rdquo;.</p></div>
+        <div><b>It changes by shift or site</b><p>Pick one main buddy for the first two weeks, then hand over by name.</p></div>
+      </div>
+    </div></section>
+
+    <section class="bg-sec"><div class="wrap">
+      <h2>Who does what</h2>
+      <table class="wdw">
+        <thead><tr><th></th><th>Manager: the role</th><th class="b">Buddy: the everyday</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Before Day 1</th><td>Tells the team who&rsquo;s starting, picks and briefs the buddy, gets the desk and kit ready, and decides what to say first.<br><span class="nd">Nudge 1 &middot; 7 days before</span></td><td>Knows when and where they arrive. Clears time for the first morning and a lunch that week.</td></tr>
+<tr><th scope="row">Day 1</th><td>Meets them at the door, introduces the team, and over a coffee talks through what the first few weeks look like.<br><span class="nd">Nudge 2 &middot; Day 1</span></td><td>Shows them around: kitchen, bathrooms, parking, where things live. Helps with logins and wifi. Takes them to lunch.</td></tr>
+<tr><th scope="row">Weeks 1 and 2</th><td>A short check-in at the end of week one: what went well, what&rsquo;s coming, what to go over again.<br><span class="nd">Nudges 3 and 4 &middot; Days 5 and 12</span></td><td>Five minutes a day: &ldquo;What was the most confusing thing today?&rdquo; Shares the unwritten rules.</td></tr>
+<tr><th scope="row">Weeks 3 to 13</th><td>Regular one-to-ones on pace, values and feedback, and a clear conversation before the 90-day mark.<br><span class="nd">Nudges 5 to 7 &middot; Days 25 to 80</span></td><td>A 10 to 15 minute catch-up each week, aiming for at least eight by Day 90. Brings them to meetings and introduces people beyond the team.</td></tr>
+<tr><th scope="row">Any time</th><td>Gives feedback and makes the calls.</td><td>Answers the small questions without making them feel slow, and passes on wins.</td></tr>
+        </tbody>
+      </table>
+      <p class="key"><span class="nd">Nudge</span><span><a class="link" href="/onboarding-nudges">Onboarding Nudges</a> puts these manager moments in your calendar on the right day, with what to say. Nudges 8 to 10 carry on to Day 150.</span></p>
+    </div></section>
+
+    <section class="bg-sec"><div class="wrap two">
+      <div class="hats">
+        <h2>Wearing both hats</h2>
+        <ul>
+          <li><b>Do each thing once.</b> One welcome, one walk-around and one lunch cover both columns.</li>
+          <li><b>Keep the two kinds of chat apart.</b> The daily five minutes is the buddy hat. Planned one-to-ones about the work are the manager hat.</li>
+          <li><b>Say which hat you&rsquo;re wearing.</b> &ldquo;This isn&rsquo;t a performance chat. I just want to know how it&rsquo;s going.&rdquo;</li>
+          <li><b>Got the nudges?</b> They cover the manager column, so use this page for the buddy side.</li>
+          <li><b>Lend them a second face.</b> Ask a teammate to do one lunch and a few introductions, so there&rsquo;s someone else they can ask.</li>
+        </ul>
+      </div>
+      <div class="side">
+        <h2>Three questions for buddy catch-ups</h2>
+        <ol>
+          <li>&ldquo;What&rsquo;s been the most confusing thing so far?&rdquo;</li>
+          <li>&ldquo;Who haven&rsquo;t you met yet that you&rsquo;d like to?&rdquo;</li>
+          <li>&ldquo;Is there anything you&rsquo;ve been unsure about asking?&rdquo;</li>
+        </ol>
+        <h2>What a buddy isn&rsquo;t</h2>
+        <p>Not their manager, not their trainer, and not there to report on them. What they share stays between you, unless they seem really unhappy, talk about leaving, or something isn&rsquo;t safe. Then have a quiet word with their manager.</p>
+      </div>
+    </div></section>
+
+    <section class="bg-sec"><div class="wrap">
+      <div class="bg-cta">
+        <p class="lead" style="margin:0">Want the manager side in your calendar? Onboarding Nudges sends ten short prompts across a new hire&rsquo;s first 150 days.</p>
+        <a class="btn" href="/onboarding-nudges">See Onboarding Nudges</a>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
+      <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/buddy-guide">The Buddy Guide</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
+      <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
+    </div>
+  </footer>
+
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /setup
+Disallow: /redeem
+Disallow: /team-setup
+
+Sitemap: https://www.halpcraft.com/sitemap.xml

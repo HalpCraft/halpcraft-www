@@ -3,6 +3,16 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/login",
+      "destination": "https://app.halpcraft.com/signin",
+      "permanent": false
+    },
+    {
+      "source": "/signin",
+      "destination": "https://app.halpcraft.com/signin",
+      "permanent": false
+    },
+    {
       "source": "/welcome",
       "destination": "/",
       "permanent": true

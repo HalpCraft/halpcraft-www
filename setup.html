@@ -54,6 +54,13 @@
         </div>
 
         <div class="form-field">
+          <label class="form-label" for="password">Choose a password</label>
+          <p class="form-sublabel" id="passwordHint">You'll use it with your email to sign in and see where you're up to. At least 10 characters.</p>
+          <input class="form-input" type="password" id="password" name="password" autocomplete="new-password" minlength="10" maxlength="200" aria-describedby="passwordHint" required />
+          <label class="role-opt"><input type="checkbox" onchange="document.getElementById('password').type = this.checked ? 'text' : 'password'" /> Show password</label>
+        </div>
+
+        <div class="form-field">
           <label class="form-label" for="employeeName">New hire's name</label>
           <input class="form-input" type="text" id="employeeName" name="employeeName" placeholder="Alex Johnson" required />
         </div>
@@ -92,6 +99,7 @@
 
       <a href="#" class="btn-download" id="downloadBtn">Download calendar file</a>
       <p class="compat-note">It works with Google Calendar, Outlook and Apple Calendar.</p>
+      <p class="small-note" id="accountNote" style="display:none"></p>
 
       <div class="divider-line"></div>
 
@@ -130,7 +138,7 @@
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
       <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/buddy-guide">The Buddy Guide</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
-      <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h2>Already bought?</h2><ul><li><a href="https://app.halpcraft.com/signin">Sign in</a></li><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
   </footer>
@@ -151,6 +159,7 @@
 
       const managerName  = document.getElementById('managerName').value.trim();
       const managerEmail = document.getElementById('managerEmail').value.trim();
+      const password     = document.getElementById('password').value;
       const employeeName = document.getElementById('employeeName').value.trim();
       const startDate    = document.getElementById('startDate').value;
       const startTime    = document.getElementById('startTime').value || '09:00';
@@ -163,6 +172,10 @@
         showError('Please fill in all required fields.');
         return;
       }
+      if (password.length < 10) {
+        showError('Please choose a password with at least 10 characters.');
+        return;
+      }
 
       btn.disabled = true;
       btn.innerHTML = 'Setting up<span class="loading-dots"><span>.</span><span>.</span><span>.</span></span>';
@@ -171,8 +184,9 @@
       try {
         const res = await fetch(`${API_BASE}/api/setup`, {
           method: 'POST',
+          credentials: 'include', // lets the app sign the buyer in
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId: SESSION_ID, managerName, managerEmail, employeeName, startDate, workPattern, startTime }),
+          body: JSON.stringify({ sessionId: SESSION_ID, managerName, managerEmail, password, employeeName, startDate, workPattern, startTime }),
         });
 
         const data = await res.json();
@@ -190,6 +204,8 @@
         // Wire up download button with returned URL
         document.getElementById('downloadBtn').href = data.downloadUrl;
 
+        accountNote(data.account);
+
         // Transition to step 2
         document.getElementById('step1').style.display = 'none';
         document.getElementById('step2').classList.remove('step-hidden');
@@ -201,6 +217,20 @@
         showError(err.message);
       }
     });
+
+    // What happened with the buyer's sign-in, said plainly on the next step.
+    function accountNote(status) {
+      const el = document.getElementById('accountNote');
+      const link = (href, text) => Object.assign(document.createElement('a'), { href, textContent: text });
+      if (status === 'created' || status === 'linked') {
+        el.append('Next time, ', link('https://app.halpcraft.com/signin', 'sign in'), status === 'linked' ? ' with your email and password. We added this to the account you already had.' : ' with your email and the password you just chose.');
+      } else if (status === 'confirm') {
+        el.append('That email already has an account, and the password didn\u2019t match. We\u2019ve emailed you a link to choose a new one and add this purchase.');
+      } else if (status === 'failed') {
+        el.append('Your purchase is set up, but we couldn\u2019t save your password. You can ', link('https://app.halpcraft.com/signin?forgot', 'choose one here'), '.');
+      }
+      el.style.display = el.textContent ? '' : 'none';
+    }
 
     function showError(msg) {
       const el = document.getElementById('errorMsg');

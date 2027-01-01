@@ -51,10 +51,16 @@
           <input class="form-input" type="email" id="buyerEmail" name="buyerEmail" placeholder="jane@company.com" required />
         </div>
         <div class="form-field">
+          <label class="form-label" for="password">Choose a password</label>
+          <p class="form-sublabel" id="passwordHint">You'll use it with your email to see how your managers are going. At least 10 characters.</p>
+          <input class="form-input" type="password" id="password" name="password" autocomplete="new-password" minlength="10" maxlength="200" aria-describedby="passwordHint" required />
+          <label class="role-opt"><input type="checkbox" onchange="document.getElementById('password').type = this.checked ? 'text' : 'password'" /> Show password</label>
+        </div>
+        <div class="form-field">
           <span class="form-label">Who are the codes for?</span>
           <label class="role-opt"><input type="radio" name="role" value="owner" checked /> Managers in my own business</label>
           <label class="role-opt"><input type="radio" name="role" value="recruiter" /> Clients I've placed someone with (recruiter)</label>
-          <span class="role-help">You'll get a private overview link either way. Employers also see each manager's check-ins and notes. Recruiters see which codes are used and how many reminders are done, never how a hire is going.</span>
+          <span class="role-help">You'll get a private overview either way. Employers also see each manager's check-ins and notes. Recruiters see which codes are used and how many reminders are done, never how a hire is going.</span>
         </div>
         <button type="submit" class="btn-primary" id="submitBtn">Get my codes</button>
         <div class="error-msg" id="errorMsg"></div>
@@ -69,6 +75,7 @@
       <div class="codes-list" id="codesList"></div>
 
       <p class="page-sub" style="display:none"><a id="overviewLink" href="#" style="color:inherit;text-decoration:underline">Open your team overview</a> to see which codes are used and how each one is going. We've emailed you this link too.</p>
+      <p class="small-note" id="accountNote" style="display:none"></p>
 
       <div class="divider-line"></div>
 
@@ -104,7 +111,7 @@ Enter your code and your new hire's details, and you'll get a calendar file with
       <a class="logo" href="/" aria-label="HalpCraft home"><img loading="lazy" src="/logos/halpcraft-logo-on-dark.png" alt="HalpCraft" width="1875" height="480" /></a>
       <div><h2>Products</h2><ul><li><a href="/onboarding-nudges">Onboarding Nudges</a></li><li><a href="/quiz">Onboarding Score</a></li><li><a href="/buddy-guide">The Buddy Guide</a></li><li><a href="/agency">For agencies</a></li><li><a href="/between-two-minds">Between Two Minds</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="/about">About</a></li><li><a href="mailto:hello@halpcraft.com">hello@halpcraft.com</a></li></ul></div>
-      <div><h2>Already bought?</h2><ul><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
+      <div><h2>Already bought?</h2><ul><li><a href="https://app.halpcraft.com/signin">Sign in</a></li><li><a href="/redeem">Redeem a code</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
       <p class="base">&copy; 2026 HalpCraft. Made in New Zealand. Better leaders, better workplaces.</p>
     </div>
   </footer>
@@ -150,11 +157,16 @@ Enter your code and your new hire's details, and you'll get a calendar file with
       e.preventDefault();
       const buyerName  = document.getElementById('buyerName').value.trim();
       const buyerEmail = document.getElementById('buyerEmail').value.trim();
+      const password   = document.getElementById('password').value;
       const btn        = document.getElementById('submitBtn');
       const errEl      = document.getElementById('errorMsg');
 
       if (!alreadyIssued && (!buyerName || !buyerEmail)) {
-        showError('Please fill in both fields.');
+        showError('Please fill in your name and email.');
+        return;
+      }
+      if (!alreadyIssued && password.length < 10) {
+        showError('Please choose a password with at least 10 characters.');
         return;
       }
 
@@ -165,8 +177,9 @@ Enter your code and your new hire's details, and you'll get a calendar file with
       try {
         const res = await fetch(`${API_BASE}/api/codes`, {
           method: 'POST',
+          credentials: 'include', // lets the app sign the buyer in
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ sessionId: SESSION_ID, buyerName, buyerEmail, role: (document.querySelector('input[name="role"]:checked') || {}).value || 'owner' }),
+          body: JSON.stringify({ sessionId: SESSION_ID, buyerName, buyerEmail, password: alreadyIssued ? undefined : password, role: (document.querySelector('input[name="role"]:checked') || {}).value || 'owner' }),
         });
 
         const data = await res.json();
@@ -185,6 +198,7 @@ Enter your code and your new hire's details, and you'll get a calendar file with
         }
 
         renderCodes(data.codes, buyerName);
+        accountNote(data.account);
         if (data.overviewUrl && /^https:\/\/app\.halpcraft\.com\//.test(data.overviewUrl)) {
           const ov = document.getElementById('overviewLink');
           ov.href = data.overviewUrl;
@@ -200,6 +214,20 @@ Enter your code and your new hire's details, and you'll get a calendar file with
         showError(err.message);
       }
     });
+
+    // What happened with the buyer's sign-in, said plainly on the next step.
+    function accountNote(status) {
+      const el = document.getElementById('accountNote');
+      const link = (href, text) => Object.assign(document.createElement('a'), { href, textContent: text });
+      if (status === 'created' || status === 'linked') {
+        el.append('Next time, ', link('https://app.halpcraft.com/signin', 'sign in'), status === 'linked' ? ' with your email and password. We added this to the account you already had.' : ' with your email and the password you just chose.');
+      } else if (status === 'confirm') {
+        el.append('That email already has an account, and the password didn\u2019t match. We\u2019ve emailed you a link to choose a new one and add this purchase.');
+      } else if (status === 'failed') {
+        el.append('Your purchase is set up, but we couldn\u2019t save your password. You can ', link('https://app.halpcraft.com/signin?forgot', 'choose one here'), '.');
+      }
+      el.style.display = el.textContent ? '' : 'none';
+    }
 
     function showError(msg) {
       const el = document.getElementById('errorMsg');
